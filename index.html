@@ -1653,6 +1653,311 @@
       display: block;
     }
 
+    /* Clickable Hero Stat Buttons */
+    .stat-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 13px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.16s ease, border-color 0.16s ease;
+    }
+
+    .stat-btn:hover {
+      background: var(--forest-soft);
+      border-color: rgba(74, 124, 89, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .stat-btn:active { transform: translateY(1px) scale(0.98); }
+
+    .stat-lbl .arrow {
+      color: var(--forest);
+      font-weight: 700;
+      margin-left: 2px;
+    }
+
+    /* Clickable Candy / Gacha Button in Growth Strip */
+    .candy-gacha-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 11px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #FBE6A2, #F3C969);
+      border: 1px solid #D9A23D;
+      color: #422F08;
+      font-size: 0.78rem;
+      font-weight: 700;
+      box-shadow: 0 2px 0 rgba(176, 126, 28, 0.35), 0 3px 8px rgba(232, 185, 96, 0.28);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .candy-gacha-btn:hover { transform: translateY(-1px); box-shadow: 0 3px 0 rgba(176, 126, 28, 0.35), 0 5px 12px rgba(232, 185, 96, 0.38); }
+    .candy-gacha-btn:active { transform: translateY(1px); }
+
+    /* History Vocab & Challenge Pages */
+    .history-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .history-search {
+      flex: 1;
+      min-width: 170px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 0.86rem;
+      outline: none;
+    }
+
+    .history-search:focus { border-color: var(--forest); }
+
+    .filter-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--paper);
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .filter-pill.active {
+      background: var(--forest);
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .h-vocab-item {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .challenge-tl-card {
+      padding: 14px 16px;
+      border-radius: 15px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--forest);
+      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .score-badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--sun-soft);
+      color: #6B4D0C;
+      border: 1px solid rgba(232, 185, 96, 0.55);
+    }
+
+    /* Gacha Wallet & Draw Buttons */
+    .gacha-wallet {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #FBF4DE 0%, #E7F2EA 100%);
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .wallet-count {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin: 4px 0 12px;
+    }
+
+    .gacha-btns-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .gacha-draw-btn {
+      padding: 12px 8px;
+      border-radius: 15px;
+      background: linear-gradient(145deg, var(--forest), var(--sky));
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.4;
+      box-shadow: 0 5px 14px rgba(74, 124, 89, 0.26);
+      border: 1px solid rgba(56, 97, 69, 0.35);
+      transition: transform 0.14s ease, opacity 0.16s ease;
+    }
+
+    .gacha-draw-btn.ten {
+      background: linear-gradient(145deg, #D99B2B, #E8B960);
+      color: #3D2B08;
+      border-color: #B87E16;
+      box-shadow: 0 5px 14px rgba(217, 155, 43, 0.34);
+    }
+
+    .gacha-draw-btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .gacha-draw-btn:disabled { opacity: 0.5; box-shadow: none; }
+
+    .gacha-short-hint {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    /* Reveal Modal Cards */
+    .reveal-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+      gap: 10px;
+      max-height: 55vh;
+      overflow-y: auto;
+      margin: 12px 0;
+      padding: 4px;
+    }
+
+    .reveal-card {
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      background: var(--paper-card);
+      border: 2px solid var(--border);
+      animation: cardPop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+      position: relative;
+    }
+
+    .reveal-card.secret {
+      border-color: #E0A82E;
+      background: linear-gradient(145deg, #FFF7D6, #FFE69C);
+      box-shadow: 0 0 18px rgba(232, 185, 96, 0.65);
+    }
+
+    @keyframes cardPop {
+      0% { opacity: 0; transform: rotateY(90deg) scale(0.7); }
+      100% { opacity: 1; transform: rotateY(0deg) scale(1); }
+    }
+
+    .rc-badge {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 999px;
+    }
+
+    .rc-badge.new { background: var(--forest); color: #fff; }
+    .rc-badge.dup { background: #E4DCCB; color: var(--ink-muted); }
+
+    /* 100-Card Collection Grid (3 Columns) */
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .col-card {
+      border-radius: 14px;
+      border: 1.5px solid var(--border);
+      padding: 10px 7px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      min-height: 132px;
+      background: var(--paper);
+      position: relative;
+      transition: transform 0.14s ease;
+    }
+
+    .col-card.owned {
+      background: var(--paper-card);
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(74, 100, 79, 0.08);
+    }
+
+    .col-card.owned:hover { transform: translateY(-2px); }
+
+    .col-card.owned.secret {
+      border: 2px solid #E2A92C;
+      background: linear-gradient(155deg, #FFFBE4 0%, #FCE8A6 100%);
+      animation: secretGlow 2.4s ease-in-out infinite;
+    }
+
+    @keyframes secretGlow {
+      0%, 100% { box-shadow: 0 0 8px rgba(232, 185, 96, 0.45); }
+      50% { box-shadow: 0 0 18px rgba(232, 185, 96, 0.85); }
+    }
+
+    .col-card.locked-secret {
+      background: linear-gradient(155deg, #3D3642, #2A2530);
+      border-color: #7D6846;
+      color: #EAD6A4;
+    }
+
+    .col-num {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .col-card.locked-secret .col-num { color: #CBB37A; }
+
+    .col-count {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--forest);
+      color: #fff;
+    }
+
+    .col-name {
+      font-size: 0.74rem;
+      font-weight: 700;
+      line-height: 1.28;
+      color: var(--forest-dark);
+    }
+
+    .col-card.locked .col-name { color: #9A9285; }
+    .col-card.locked-secret .col-name { color: #EAD6A4; }
+
+    @media (max-width: 680px) {
+      .gacha-btns-row { grid-template-columns: 1fr; }
+      .collection-grid { gap: 7px; }
+      .col-card { min-height: 122px; padding: 8px 5px; }
+      .col-name { font-size: 0.68rem; }
+    }
+
     /* Active card highlight during 🎧 Vocab Playlist */
     .flip-card.playing-now .flip-face {
       border-color: var(--sun);
@@ -2284,7 +2589,7 @@
           <span class="lamp" id="lamp-chat" title="夥伴聊天打卡">聊</span>
         </div>
         <span id="growth-vocab-text">📚 累積掌握 0 字</span>
-        <span id="growth-stars-text">🍬 0 顆</span>
+        <button type="button" class="candy-gacha-btn" id="btn-open-gacha">🍬 <span id="growth-stars-text">0</span> 顆｜🎁 抽卡圖鑑 ▸</button>
       </div>
     </div>
 
@@ -2302,18 +2607,18 @@
         </div>
       </div>
       <div class="hero-stats">
-        <div class="stat-item">
+        <button type="button" class="stat-btn" id="stat-btn-today" title="前往今日生字卡">
           <span class="stat-val" id="stat-today-words">6 字</span>
-          <span class="stat-lbl">今日實用生字</span>
-        </div>
-        <div class="stat-item">
+          <span class="stat-lbl">今日實用生字<span class="arrow">▸</span></span>
+        </button>
+        <button type="button" class="stat-btn" id="stat-btn-learned" title="查看我的歷史生字庫">
           <span class="stat-val" id="stat-learned-total">0 字</span>
-          <span class="stat-lbl">累積已學字庫</span>
-        </div>
-        <div class="stat-item">
+          <span class="stat-lbl">累積已學字庫<span class="arrow">▸</span></span>
+        </button>
+        <button type="button" class="stat-btn" id="stat-btn-score" title="查看歷史小挑戰成績單">
           <span class="stat-val" id="stat-quiz-score">0 / 6</span>
-          <span class="stat-lbl">小挑戰得分</span>
-        </div>
+          <span class="stat-lbl">小挑戰得分<span class="arrow">▸</span></span>
+        </button>
       </div>
     </section>
 
@@ -2592,7 +2897,94 @@
         <div id="chat-notes-list"></div>
       </div>
     </section>
+    <!-- STANDALONE PAGE: 📚 我的歷史生字庫 -->
+    <section class="tab-panel" id="panel-vocab-history" role="tabpanel" style="padding-bottom:110px;">
+      <div class="back-bar">
+        <button type="button" class="btn-ghost" data-back-home="vocab">⬅ 返回主頁</button>
+      </div>
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">📚 我的歷史生字庫</h2>
+            <p class="section-desc" id="h-vocab-count-desc">彙整所有累積學過的生字，可依不熟標記篩選或搜尋。</p>
+          </div>
+        </div>
+        <div class="history-toolbar">
+          <input type="search" class="history-search" id="h-vocab-search" placeholder="搜尋英文單字或中文解釋...">
+          <button type="button" class="filter-pill active" id="h-filter-all">全部單字</button>
+          <button type="button" class="filter-pill" id="h-filter-weak">⭐ 不熟生字</button>
+        </div>
+        <div id="h-vocab-list"></div>
+      </div>
+    </section>
+
+    <!-- STANDALONE PAGE: 🏆 歷史小挑戰成績單 -->
+    <section class="tab-panel" id="panel-challenge-history" role="tabpanel" style="padding-bottom:110px;">
+      <div class="back-bar">
+        <button type="button" class="btn-ghost" data-back-home="vocab">⬅ 返回主頁</button>
+      </div>
+      <div class="section-card">
+        <div class="section-head">
+          <div>
+            <h2 class="section-title">🏆 歷史小挑戰成績單</h2>
+            <p class="section-desc">按時間軸回顧每一次每日小挑戰的分數與曾經答錯的弱點單字。</p>
+          </div>
+        </div>
+        <div id="challenge-history-list"></div>
+      </div>
+    </section>
+
+    <!-- STANDALONE PAGE: 🎴 吉卜力夢幻收藏圖鑑 -->
+    <section class="tab-panel" id="panel-gacha" role="tabpanel" style="padding-bottom:110px;">
+      <div class="back-bar">
+        <button type="button" class="btn-ghost" data-back-home="vocab">⬅ 返回主頁</button>
+      </div>
+      <div class="section-card">
+        <div class="gacha-wallet">
+          <div style="font-size:0.86rem;font-weight:700;color:var(--ink-muted);">我的金平糖錢包</div>
+          <div class="wallet-count" id="gacha-wallet-count">🍬 0 顆</div>
+          <div class="gacha-btns-row">
+            <button type="button" class="gacha-draw-btn" id="btn-draw-1">
+              ✨ 單抽（20 顆）<span class="gacha-short-hint" id="hint-draw-1">➔ 抽 1 張</span>
+            </button>
+            <button type="button" class="gacha-draw-btn" id="btn-draw-3">
+              🌟 三連抽（50 顆）<span class="gacha-short-hint" id="hint-draw-3">➔ 抽 3 張</span>
+            </button>
+            <button type="button" class="gacha-draw-btn ten" id="btn-draw-8">
+              👑 豪華八連抽（100 顆）<span class="gacha-short-hint" id="hint-draw-8">➔ 抽 8 張</span>
+            </button>
+          </div>
+          <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:10px;">
+            機率說明：傳說隱藏卡（#091–#100）0.05% · 一般卡（#001–#090）99.95% · 同池已擁有卡重複機率 50%
+          </div>
+        </div>
+
+        <div class="section-head" style="margin-bottom:6px;">
+          <div>
+            <h2 class="section-title" id="collection-progress-title">📖 我的收藏圖鑑（已收集 0 / 100 張｜隱藏卡 0 / 10 張）</h2>
+            <p class="section-desc">點擊已解鎖的卡片可以放大欣賞詳細意境。</p>
+          </div>
+        </div>
+        <div class="collection-grid" id="collection-grid"></div>
+      </div>
+    </section>
   </main>
+
+  <!-- Gacha Draw Reveal Modal -->
+  <div class="overlay" id="gacha-reveal-modal" role="dialog" aria-modal="true" aria-labelledby="gacha-reveal-title">
+    <div class="modal-card" style="max-width:560px;text-align:center;">
+      <h2 class="modal-title" id="gacha-reveal-title" style="justify-content:center;">✨ 吉卜力魔法抽卡結果！</h2>
+      <div class="reveal-grid" id="gacha-reveal-grid"></div>
+      <div class="modal-actions" style="justify-content:center;">
+        <button type="button" class="btn-primary" id="btn-close-reveal">收進圖鑑</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Detail Modal -->
+  <div class="overlay" id="card-detail-modal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:360px;text-align:center;" id="card-detail-body"></div>
+  </div>
 
   <!-- Floating Wooden Speech Control Bar -->
   <div class="wood-player" role="region" aria-label="英文朗讀控制列">
@@ -2710,6 +3102,8 @@
         WEAK_STREAKS: "weak_streaks",
         GROWTH: "ghibli_growth",
         CHECKIN_PREFIX: "ghibli_checkin_",
+        CHALLENGE_HISTORY: "challenge_history",
+        COLLECTED_CARDS: "collected_cards",
         LESSON_PREFIX: "ghibli_lesson_",
         CHAT_PREFIX: "ghibli_chat_v2_",
         ACCENT: "ghibli_accent",
@@ -3038,7 +3432,10 @@
         chatHasNewSummary: false,
         viewingDate: getTodayKey(),
         checkins: { vocab: false, grammar: false, reading: false, chat: false, rewarded: false },
-        isPlayingVocabList: false
+        isPlayingVocabList: false,
+        challengeHistory: [],
+        collectedCards: {},
+        hVocabFilter: "all"
       };
 
       // Load weak_vocab, weak_streaks & growth safely
@@ -3061,6 +3458,16 @@
           };
         }
       } catch (e) {}
+
+      // Load challenge_history & collected_cards safely
+      try {
+        const ch = JSON.parse(storageGet(STORAGE_KEYS.CHALLENGE_HISTORY, "[]"));
+        if (Array.isArray(ch)) state.challengeHistory = ch;
+      } catch (e) { state.challengeHistory = []; }
+      try {
+        const cc = JSON.parse(storageGet(STORAGE_KEYS.COLLECTED_CARDS, "{}"));
+        if (cc && typeof cc === "object" && !Array.isArray(cc)) state.collectedCards = cc;
+      } catch (e) { state.collectedCards = {}; }
 
       // Load learned vocab safely
       try {
@@ -3512,7 +3919,9 @@ Constraints:
         $("growth-tree-badge").textContent = getTreeStage(g.totalDays || 0);
         $("growth-streak-text").textContent = `🔥 連續學習 ${g.streak || 0} 天`;
         $("growth-vocab-text").textContent = `📚 累積掌握 ${state.learnedVocab.length} 字`;
-        $("growth-stars-text").textContent = `🍬 ${g.stars || 0} 顆`;
+        $("growth-stars-text").textContent = String(g.stars || 0);
+        if ($("gacha-wallet-count")) $("gacha-wallet-count").textContent = `🍬 ${g.stars || 0} 顆`;
+        updateGachaButtons();
         $("lamp-vocab").classList.toggle("lit", !!state.checkins.vocab);
         $("lamp-grammar").classList.toggle("lit", !!state.checkins.grammar);
         $("lamp-reading").classList.toggle("lit", !!state.checkins.reading);
@@ -3938,8 +4347,19 @@ Constraints:
         if (answered === total && total > 0) {
           if (!state.quizRewardedToday) {
             state.quizRewardedToday = true;
+            const wrongWords = state.quizItems
+              .filter(q => (state.quizAnswers[q.id] || "").toLowerCase() !== q.word.toLowerCase())
+              .map(q => q.word);
+            state.challengeHistory.unshift({
+              date: state.today,
+              time: new Date().toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" }),
+              score: correct,
+              total,
+              wrongWords
+            });
+            storageSet(STORAGE_KEYS.CHALLENGE_HISTORY, JSON.stringify(state.challengeHistory));
             markCheckin("vocab");
-          recordDailyQuizCompletion(correct);
+            recordDailyQuizCompletion(correct);
           }
           summary.style.display = "flex";
           $("quiz-summary-title").textContent = correct === total
@@ -4791,6 +5211,363 @@ STRICT RULES:
         showToast("已開啟全新話題並重置回合數 🌿");
       }
 
+      // Full 100-Card Ghibli-Inspired Collection Database (#001-#090 Normal/Rare, #091-#100 Secret Rare)
+      const CARD_THEMES = [
+        ["#E8F3EB", "#8BB89A", "#4A7C59"],
+        ["#E3F1EF", "#7EB4AA", "#3D736B"],
+        ["#FBF2DC", "#E8B960", "#A67724"],
+        ["#EAE8F5", "#9B96C9", "#524E87"],
+        ["#FBE9E5", "#DF968B", "#9A4E43"],
+        ["#E5EFF8", "#88B0D4", "#3B6B99"]
+      ];
+      const NORMAL_TITLES = [
+        ["森林裡的煤炭精靈", "Forest Soot Sprite", "⚫"],
+        ["晨霧中的木造茶屋", "Misty Wooden Teahouse", "🍵"],
+        ["石板路上的小蝸牛", "Snail on the Stone Path", "🐌"],
+        ["風車山丘的蒲公英", "Dandelion Windmill Hill", "🌼"],
+        ["鐵道平交道的海風", "Sea Breeze by the Crossing", "🚃"],
+        ["陽光灑落的麵包店", "Sunlit Corner Bakery", "🥐"],
+        ["青苔石階的綠青蛙", "Mossy Step Tree Frog", "🐸"],
+        ["午後窗邊的橘貓咪", "Orange Cat on the Sill", "🐈"],
+        ["老樟樹下的木長椅", "Wooden Bench Under Camphor", "🌳"],
+        ["雨滴輕敲的玻璃窗", "Raindrops on Windowpane", "🌧️"],
+        ["田埂邊的螢火微光", "Fireflies by the Rice Field", "✨"],
+        ["海角燈塔的暖橘燈", "Warm Cape Lighthouse", "🗼"],
+        ["山間小溪的紙船夢", "Paper Boat on the Brook", "⛵"],
+        ["黃昏郵筒與明信片", "Dusk Postbox & Postcard", "📮"],
+        ["屋頂曬乾的亞麻布", "Sun-Dried Linen on Roof", "🧺"],
+        ["松林深處的小蘑菇", "Tiny Pinewood Mushroom", "🍄"],
+        ["玻璃瓶裡的金平糖", "Star Candies in Glass Jar", "🍬"],
+        ["雲端飄過的白羽雀", "White Bird Above Clouds", "🕊️"],
+        ["舊書店裡的黃銅燈", "Brass Lamp in Bookshop", "📖"],
+        ["庭院角落的紫陽花", "Hydrangea Corner", "💠"],
+        ["晨露未乾的野莓園", "Dewy Berry Garden", "🫐"],
+        ["山谷盡頭的紅屋頂", "Red Roof Across Valley", "🏡"],
+        ["風鈴輕響的木廊下", "Wind Chime on Veranda", "🎐"],
+        ["稻穗低垂的金色田", "Golden Autumn Rice Field", "🌾"],
+        ["小站月台的藍行李", "Blue Suitcase on Platform", "🧳"],
+        ["茶壺冒起的白蒸氣", "Steaming Iron Kettle", "🫖"],
+        ["石橋下遊過的錦鯉", "Koi Beneath Stone Bridge", "🐟"],
+        ["林間空地的野餐布", "Picnic Cloth in Clearing", "🥪"],
+        ["半夜亮著的街角燈", "Corner Lamp at Midnight", "🏮"],
+        ["秋風捲起的銀杏葉", "Ginkgo Leaves in Breeze", "🍂"],
+        ["山坡上的黑色腳踏車", "Bicycle on Green Slope", "🚲"],
+        ["木桌上的手寫日記", "Handwritten Diary Desk", "📓"],
+        ["清晨開花的牽牛花", "Morning Glory Bloom", "🌺"],
+        ["漁港旁曬網的小屋", "Harbor Net-Mending Hut", "⚓"],
+        ["雪夜裡冒煙的煙囪", "Snowy Night Chimney", "❄️"],
+        ["草原上奔跑的小羊", "Lamb on Rolling Meadow", "🐑"],
+        ["書包掛著的小木牌", "Wooden Charm on Satchel", "🏷️"],
+        ["傍晚雲層的玫瑰金", "Rose-Gold Evening Clouds", "🌅"],
+        ["竹籬笆旁的白山茶", "White Camellia by Fence", "🌸"],
+        ["溪邊洗菜的木水盆", "Wooden Basin by Creek", "💧"],
+        ["樹洞裡藏著的松果", "Pinecone in Tree Hollow", "🌰"],
+        ["巷弄轉角的花束攤", "Flower Cart at the Corner", "💐"],
+        ["午睡時蓋的碎花被", "Floral Quilt for Napping", "🛌"],
+        ["閣樓裡的古老望遠鏡", "Attic Brass Telescope", "🔭"],
+        ["夏夜陽台的西瓜盤", "Watermelon on Balcony", "🍉"],
+        ["微風吹過的麥浪聲", "Whispering Wheat Waves", "🌿"],
+        ["木架上的手繪茶碗", "Hand-Painted Tea Bowls", "🥣"],
+        ["雨後天邊的雙彩虹", "Double Rainbow After Rain", "🌈"],
+        ["小島岸邊的白貝殼", "White Shell on Island", "🐚"],
+        ["山徑上的苔蘚石燈", "Mossy Lantern on Trail", "🪨"],
+        ["烤得香脆的蜂蜜餅", "Crisp Honey Biscuit", "🍪"],
+        ["車站鐘樓的整點響", "Station Clock Tower", "🕰️"],
+        ["藍天下的白紙風車", "Paper Pinwheel in Sky", "🪁"],
+        ["露營燈旁的小木琴", "Kalimba by Camp Lantern", "🎵"],
+        ["咖啡館的手沖濾杯", "Pour-Over Coffee Dripper", "☕"],
+        ["窗台盆栽的小多肉", "Potted Succulent on Sill", "🪴"],
+        ["秋日陽台曬的柿餅", "Drying Persimmons", "🍊"],
+        ["河畔飛翔的白鷺鷥", "Egret Over Quiet River", "🦢"],
+        ["草地上停著的紅蜻蜓", "Red Dragonfly on Grass", "🪲"],
+        ["古老木門的黃銅鎖", "Brass Lock on Oak Door", "🔑"],
+        ["清晨市集的藤編籃", "Woven Market Basket", "🧺"],
+        ["霧中隱約的遠山影", "Distant Misty Peaks", "⛰️"],
+        ["燈下縫補的彩色線", "Colored Thread by Lamp", "🧵"],
+        ["果園裡熟透的青蘋果", "Ripe Green Orchard Apple", "🍏"],
+        ["書頁間夾的乾楓葉", "Pressed Maple Bookmark", "🍁"],
+        ["沙灘寫下的小問候", "Greeting Written on Sand", "🏖️"],
+        ["屋簷下築巢的小燕", "Swallow Nest Under Eaves", "🐦"],
+        ["山屋牆上的布穀鐘", "Cuckoo Clock on Wall", "⏰"],
+        ["溫泉池面飄的柚子", "Yuzu in Warm Spring", "🍋"],
+        ["森林學校的黑板字", "Forest School Chalkboard", "🖍️"],
+        ["夜航船隻的綠信號", "Harbor Ferry Green Light", "⛴️"],
+        ["草帽上綁的藍絲帶", "Straw Hat Blue Ribbon", "👒"],
+        ["窗前搖曳的迷迭香", "Rosemary in Breeze", "🌿"],
+        ["石階縫裡的小雛菊", "Daisy in Stone Crack", "🌼"],
+        ["廚房架上的香料罐", "Glass Spice Jars Shelf", "🫙"],
+        ["雨傘尖滴落的水珠", "Raindrop off Umbrella", "☂️"],
+        ["夕陽染紅的單車道", "Sunset Bike Lane", "🌇"],
+        ["老樹根旁的小白兔", "White Rabbit by Roots", "🐇"],
+        ["木盤上的抹茶大福", "Matcha Mochi on Tray", "🍡"],
+        ["小鎮廣場的噴水池", "Town Square Fountain", "⛲"],
+        ["雲海之上的小熱氣球", "Balloon Above Cloud Sea", "🎈"],
+        ["手織毛衣的暖米色", "Cream Knit Sweater", "🧶"],
+        ["夜間電車的窗內燈", "Night Train Window Glow", "🚋"],
+        ["檸檬汽水的細氣泡", "Fizzy Lemonade Glass", "🥤"],
+        ["松針覆蓋的安靜路", "Pine-Needle Footpath", "🌲"],
+        ["陶藝師的轉盤釉色", "Potter's Wheel Glaze", "🏺"],
+        ["清晨湖面的薄白霧", "Dawn Mist on the Lake", "🌫️"],
+        ["木箱裡的黑膠唱片", "Vinyl Records in Crate", "💿"],
+        ["星空帳篷的暖黃光", "Warm Tent Under Stars", "⛺"],
+        ["清晨第一班渡輪鐘", "First Morning Ferry Bell", "🔔"]
+      ];
+      const SECRET_TITLES = [
+        ["星空下的空中城堡", "Sky Castle Under Stars", "🏰"],
+        ["月光海上的幽靈船", "Moonlit Sea Ship", "🚢"],
+        ["雲端疾馳的貓巴士", "Catbus Above Clouds", "🚌"],
+        ["翡翠森的巨樹守護", "Guardian of Emerald Wood", "🌳"],
+        ["流星雨下的魔女掃", "Witch Broom Meteor Night", "🧹"],
+        ["金光水面的神隱站", "Golden Sea Train Stop", "🚊"],
+        ["太陽鳥與黃金之谷", "Sunbird of Golden Valley", "🦅"],
+        ["水晶湖底的星之鑰", "Star Key in Crystal Lake", "🗝️"],
+        ["永恆之風的玻璃島", "Glass Isle of Eternal Wind", "🏝️"],
+        ["吉卜力夢幻全滿星", "Studio Dream Finale", "👑"]
+      ];
+
+      const CARD_CATALOG = [
+        ...NORMAL_TITLES.map((t, i) => ({
+          id: String(i + 1).padStart(3, "0"),
+          num: i + 1,
+          name_zh: t[0],
+          name_en: t[1],
+          icon: t[2],
+          rarity: "normal",
+          palette: CARD_THEMES[i % CARD_THEMES.length]
+        })),
+        ...SECRET_TITLES.map((t, i) => ({
+          id: String(i + 91).padStart(3, "0"),
+          num: i + 91,
+          name_zh: t[0],
+          name_en: t[1],
+          icon: t[2],
+          rarity: "secret",
+          palette: ["#FFF3C4", "#E6B43C", "#8A5E08"]
+        }))
+      ];
+
+      function cardSvgBadge(card, size = 56) {
+        const [bg, mid, dark] = card.palette;
+        const sparkle = card.rarity === "secret"
+          ? `<circle cx="14" cy="14" r="2.2" fill="#FFFDF0"/><circle cx="50" cy="16" r="1.8" fill="#FFFDF0"/><path d="M52 44l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#FFF9D6"/>`
+          : "";
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true">
+            <defs>
+              <linearGradient id="cg_${card.id}" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="${bg}"/>
+                <stop offset="100%" stop-color="${mid}"/>
+              </linearGradient>
+            </defs>
+            <circle cx="32" cy="32" r="29" fill="url(#cg_${card.id})" stroke="${dark}" stroke-width="${card.rarity === "secret" ? "2.6" : "1.8"}"/>
+            <text x="32" y="40" text-anchor="middle" font-size="26">${card.icon}</text>
+            ${sparkle}
+          </svg>
+        `;
+      }
+
+      // Exact requested probability engine: 0.05% Secret Rare + 50% duplicate within pool
+      function drawSingleCard() {
+        const isSecret = Math.random() < 0.0005;
+        const pool = CARD_CATALOG.filter(c => c.rarity === (isSecret ? "secret" : "normal"));
+        const owned = pool.filter(c => (state.collectedCards[c.id] || 0) > 0);
+        const unowned = pool.filter(c => !(state.collectedCards[c.id] || 0));
+
+        let picked;
+        if (owned.length === 0) {
+          picked = unowned[Math.floor(Math.random() * unowned.length)];
+        } else if (unowned.length === 0) {
+          picked = owned[Math.floor(Math.random() * owned.length)];
+        } else {
+          const drawDup = Math.random() < 0.5;
+          const sub = drawDup ? owned : unowned;
+          picked = sub[Math.floor(Math.random() * sub.length)];
+        }
+
+        const wasNew = !(state.collectedCards[picked.id] > 0);
+        state.collectedCards[picked.id] = (state.collectedCards[picked.id] || 0) + 1;
+        return { card: picked, isNew: wasNew };
+      }
+
+      function updateGachaButtons() {
+        const stars = state.growth.stars || 0;
+        const cfg = [
+          { id: "btn-draw-1", hintId: "hint-draw-1", cost: 20, count: 1 },
+          { id: "btn-draw-3", hintId: "hint-draw-3", cost: 50, count: 3 },
+          { id: "btn-draw-8", hintId: "hint-draw-8", cost: 100, count: 8 }
+        ];
+        cfg.forEach(c => {
+          const btn = $(c.id);
+          const hint = $(c.hintId);
+          if (!btn || !hint) return;
+          const enough = stars >= c.cost;
+          btn.disabled = !enough;
+          hint.textContent = enough ? `➔ 抽 ${c.count} 張` : `還差 ${c.cost - stars} 顆糖`;
+        });
+      }
+
+      function performGachaDraw(cost, count) {
+        if ((state.growth.stars || 0) < cost) {
+          showToast(`金平糖不足，還差 ${cost - (state.growth.stars || 0)} 顆喔！`);
+          return;
+        }
+        state.growth.stars -= cost;
+        const results = [];
+        for (let i = 0; i < count; i++) {
+          results.push(drawSingleCard());
+        }
+        storageSet(STORAGE_KEYS.GROWTH, JSON.stringify(state.growth));
+        storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
+        renderGrowthStrip();
+        renderGachaGallery();
+
+        const grid = $("gacha-reveal-grid");
+        grid.innerHTML = results.map((r, idx) => `
+          <div class="reveal-card ${r.card.rarity === "secret" ? "secret" : ""}" style="animation-delay:${idx * 0.08}s;">
+            <span class="rc-badge ${r.isNew ? "new" : "dup"}">${r.isNew ? "🆕 NEW!" : "♻️ 重複"}</span>
+            <div style="margin-top:10px;">${cardSvgBadge(r.card, 52)}</div>
+            <div class="col-num">#${r.card.id}${r.card.rarity === "secret" ? " ✨隱藏" : ""}</div>
+            <div class="col-name">${escapeHtml(r.card.name_zh)}</div>
+            <div style="font-size:0.65rem;color:var(--ink-muted);margin-top:2px;">${escapeHtml(r.card.name_en)}</div>
+          </div>
+        `).join("");
+        $("gacha-reveal-modal").classList.add("show");
+      }
+
+      function renderGachaGallery() {
+        const ownedCount = CARD_CATALOG.filter(c => (state.collectedCards[c.id] || 0) > 0).length;
+        const secretOwned = CARD_CATALOG.filter(c => c.rarity === "secret" && (state.collectedCards[c.id] || 0) > 0).length;
+        $("collection-progress-title").textContent = `📖 我的收藏圖鑑（已收集 ${ownedCount} / 100 張｜隱藏卡 ${secretOwned} / 10 張）`;
+        $("gacha-wallet-count").textContent = `🍬 ${state.growth.stars || 0} 顆`;
+        updateGachaButtons();
+
+        const grid = $("collection-grid");
+        grid.innerHTML = CARD_CATALOG.map(c => {
+          const cnt = state.collectedCards[c.id] || 0;
+          if (cnt > 0) {
+            return `
+              <button type="button" class="col-card owned ${c.rarity === "secret" ? "secret" : ""}" data-card-id="${c.id}">
+                <span class="col-count">x${cnt}</span>
+                <span class="col-num">#${c.id}</span>
+                ${cardSvgBadge(c, 48)}
+                <span class="col-name">${escapeHtml(c.name_zh)}</span>
+              </button>
+            `;
+          }
+          if (c.rarity === "secret") {
+            return `
+              <div class="col-card locked-secret">
+                <span class="col-num">#${c.id}</span>
+                <span style="font-size:1.6rem;">🔒</span>
+                <span class="col-name">神秘隱藏卡</span>
+              </div>
+            `;
+          }
+          return `
+            <div class="col-card locked">
+              <span class="col-num">#${c.id}</span>
+              <span style="font-size:1.5rem;opacity:0.35;">✦</span>
+              <span class="col-name">#${c.id} ???</span>
+            </div>
+          `;
+        }).join("");
+
+        grid.querySelectorAll("[data-card-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const card = CARD_CATALOG.find(x => x.id === btn.getAttribute("data-card-id"));
+            if (!card) return;
+            const cnt = state.collectedCards[card.id] || 0;
+            $("card-detail-body").innerHTML = `
+              <div style="margin-bottom:8px;">${cardSvgBadge(card, 92)}</div>
+              <div style="font-size:0.8rem;font-weight:700;color:var(--sky);">#${card.id} ${card.rarity === "secret" ? "· ✨ 傳說隱藏卡" : "· 典藏水彩卡"}</div>
+              <h3 style="margin:6px 0 4px;font-size:1.25rem;color:var(--forest-dark);">${escapeHtml(card.name_zh)}</h3>
+              <div style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:10px;">${escapeHtml(card.name_en)}</div>
+              <div style="font-size:0.82rem;font-weight:700;color:#6B4D0C;background:var(--sun-soft);display:inline-block;padding:4px 12px;border-radius:999px;">已擁有 x${cnt} 張</div>
+              <div class="modal-actions" style="justify-content:center;margin-top:16px;">
+                <button type="button" class="btn-primary" id="btn-close-card-detail">關閉</button>
+              </div>
+            `;
+            $("btn-close-card-detail").addEventListener("click", () => $("card-detail-modal").classList.remove("show"));
+            $("card-detail-modal").classList.add("show");
+          });
+        });
+      }
+
+      // Render Standalone Page: 📚 我的歷史生字庫
+      function renderVocabHistoryPage() {
+        const kw = ($("h-vocab-search")?.value || "").trim().toLowerCase();
+        const onlyWeak = state.hVocabFilter === "weak";
+        let items = state.learnedVocab.slice().reverse();
+        if (onlyWeak) items = items.filter(v => state.weakVocab.includes((v.word || "").toLowerCase()));
+        if (kw) {
+          items = items.filter(v =>
+            (v.word || "").toLowerCase().includes(kw) ||
+            (v.meaning_zh || "").toLowerCase().includes(kw)
+          );
+        }
+        $("h-vocab-count-desc").textContent = `共累積 ${state.learnedVocab.length} 個已學單字（目前顯示 ${items.length} 個，不熟生字 ${state.weakVocab.length} 個）。`;
+        const box = $("h-vocab-list");
+        if (!items.length) {
+          box.innerHTML = `<div class="h-vocab-item" style="justify-content:center;color:var(--ink-muted);">找不到符合條件的生字。</div>`;
+          return;
+        }
+        box.innerHTML = items.map(v => {
+          const isWeak = state.weakVocab.includes((v.word || "").toLowerCase());
+          return `
+            <div class="h-vocab-item">
+              <div style="flex:1;min-width:180px;">
+                <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                  <strong style="font-size:1.02rem;color:var(--forest-dark);">${escapeHtml(v.word)}</strong>
+                  <span style="font-size:0.78rem;color:var(--ink-muted);">${escapeHtml(v.ipa || "")}</span>
+                  ${v.pos ? `<span class="quiz-tag new" style="font-size:0.68rem;">${escapeHtml(v.pos)}</span>` : ""}
+                </div>
+                <div style="font-size:0.86rem;color:var(--ink);margin-top:3px;">${escapeHtml(v.meaning_zh || "")}</div>
+                <div style="font-size:0.72rem;color:var(--ink-muted);margin-top:2px;">學習日期：${escapeHtml(v.learned_date || state.today)}</div>
+              </div>
+              <div style="display:flex;align-items:center;gap:6px;">
+                <button type="button" class="mini-speak-btn" data-hv-speak="${escapeHtml(v.word)}" title="朗讀單字">🔊</button>
+                <button type="button" class="star-weak-btn ${isWeak ? "is-weak" : ""}" style="position:static;" data-hv-weak="${escapeHtml(v.word)}">${isWeak ? "⭐ 不熟" : "☆ 標記"}</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+        box.querySelectorAll("[data-hv-speak]").forEach(btn => {
+          btn.addEventListener("click", () => speakText(btn.getAttribute("data-hv-speak")));
+        });
+        box.querySelectorAll("[data-hv-weak]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            toggleWeakVocab(btn.getAttribute("data-hv-weak"));
+            renderVocabHistoryPage();
+          });
+        });
+      }
+
+      // Render Standalone Page: 🏆 歷史小挑戰成績單
+      function renderChallengeHistoryPage() {
+        const box = $("challenge-history-list");
+        if (!state.challengeHistory.length) {
+          box.innerHTML = `<div class="challenge-tl-card" style="color:var(--ink-muted);text-align:center;">還沒有小挑戰成績紀錄喔！完成一次「每日小挑戰」就會自動記在這裡。</div>`;
+          return;
+        }
+        box.innerHTML = state.challengeHistory.map(r => `
+          <div class="challenge-tl-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:0.9rem;color:var(--forest-dark);">📅 ${escapeHtml(r.date)} ${r.time ? `<span style="font-weight:500;color:var(--ink-muted);font-size:0.78rem;">${escapeHtml(r.time)}</span>` : ""}</strong>
+              <span class="score-badge">🏆 ${r.score} / ${r.total}</span>
+            </div>
+            ${Array.isArray(r.wrongWords) && r.wrongWords.length ? `
+              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                <span style="font-size:0.76rem;color:var(--ink-muted);font-weight:700;">當時答錯：</span>
+                ${r.wrongWords.map(w => `<button type="button" class="scroll-pill vocab" style="padding:3px 9px;font-size:0.74rem;" data-ch-speak="${escapeHtml(w)}">🔊 ${escapeHtml(w)}</button>`).join("")}
+              </div>
+            ` : `<div style="font-size:0.8rem;color:var(--forest);font-weight:700;">🌟 全數答對，太棒了！</div>`}
+          </div>
+        `).join("");
+        box.querySelectorAll("[data-ch-speak]").forEach(btn => {
+          btn.addEventListener("click", () => speakText(btn.getAttribute("data-ch-speak")));
+        });
+      }
+
       // Vocab Bank Modal
       function openVocabBank() {
         const list = $("vocab-bank-list");
@@ -5014,6 +5791,8 @@ STRICT RULES:
             weak_vocab: state.weakVocab,
             weak_streaks: state.weakStreaks,
             ghibli_growth: state.growth,
+            challenge_history: state.challengeHistory,
+            collected_cards: state.collectedCards,
             ghibli_accent: state.accent,
             ghibli_rate: state.rate,
             today_date: state.today,
@@ -5056,6 +5835,14 @@ STRICT RULES:
             if (d.ghibli_growth && typeof d.ghibli_growth === "object") {
               state.growth = d.ghibli_growth;
               storageSet(STORAGE_KEYS.GROWTH, JSON.stringify(state.growth));
+            }
+            if (Array.isArray(d.challenge_history)) {
+              state.challengeHistory = d.challenge_history;
+              storageSet(STORAGE_KEYS.CHALLENGE_HISTORY, JSON.stringify(state.challengeHistory));
+            }
+            if (d.collected_cards && typeof d.collected_cards === "object") {
+              state.collectedCards = d.collected_cards;
+              storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
             }
             if (d.today_lesson && d.today_date) {
               storageSet(STORAGE_KEYS.LESSON_PREFIX + d.today_date, JSON.stringify(d.today_lesson));
@@ -5152,9 +5939,50 @@ STRICT RULES:
           showToast("已載入預設森林課程，隨時可點右上角 ⚙️ 補填金鑰。");
         });
         $("vocab-modal-close").addEventListener("click", () => $("vocab-modal").classList.remove("show"));
+        $("btn-close-reveal").addEventListener("click", () => $("gacha-reveal-modal").classList.remove("show"));
+
+        // Clickable Hero Stats -> Linked Pages
+        $("stat-btn-today").addEventListener("click", () => switchTab("vocab", true));
+        $("stat-btn-learned").addEventListener("click", () => {
+          renderVocabHistoryPage();
+          switchTab("vocab-history", true);
+        });
+        $("stat-btn-score").addEventListener("click", () => {
+          renderChallengeHistoryPage();
+          switchTab("challenge-history", true);
+        });
+        $("btn-open-gacha").addEventListener("click", () => {
+          renderGachaGallery();
+          switchTab("gacha", true);
+        });
+
+        // Back-to-home buttons
+        document.querySelectorAll("[data-back-home]").forEach(btn => {
+          btn.addEventListener("click", () => switchTab(btn.getAttribute("data-back-home") || "vocab", true));
+        });
+
+        // Vocab History Search & Filters
+        $("h-vocab-search").addEventListener("input", renderVocabHistoryPage);
+        $("h-filter-all").addEventListener("click", () => {
+          state.hVocabFilter = "all";
+          $("h-filter-all").classList.add("active");
+          $("h-filter-weak").classList.remove("active");
+          renderVocabHistoryPage();
+        });
+        $("h-filter-weak").addEventListener("click", () => {
+          state.hVocabFilter = "weak";
+          $("h-filter-weak").classList.add("active");
+          $("h-filter-all").classList.remove("active");
+          renderVocabHistoryPage();
+        });
+
+        // Gacha Draw Buttons
+        $("btn-draw-1").addEventListener("click", () => performGachaDraw(20, 1));
+        $("btn-draw-3").addEventListener("click", () => performGachaDraw(50, 3));
+        $("btn-draw-8").addEventListener("click", () => performGachaDraw(100, 8));
 
         // Close modals on backdrop click
-        [$("api-modal"), $("vocab-modal")].forEach(ov => {
+        [$("api-modal"), $("vocab-modal"), $("gacha-reveal-modal"), $("card-detail-modal")].forEach(ov => {
           ov.addEventListener("click", (e) => {
             if (e.target === ov) ov.classList.remove("show");
           });
