@@ -2617,7 +2617,7 @@
       <p class="modal-text">
         貼上你的免費 <strong>Google Gemini API Key</strong>，小屋就會每天自動為你生成全新的 A2–B1 英語課程、插畫與即時對話夥伴。金鑰只會安全儲存在你自己的瀏覽器（<code>localStorage</code>）中。
       </p>
-      <input type="password" class="api-input" id="api-key-input" placeholder="貼上 AIzaSy... 開頭的 Gemini API Key" autocomplete="off">
+      <input type="password" class="api-input" id="api-key-input" placeholder="貼上 AQ. 或 AIzaSy... 開頭的 Gemini API Key" autocomplete="off">
       <p style="font-size:0.78rem;color:var(--ink-muted);line-height:1.55;">
         還沒有金鑰？前往
         <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Google AI Studio 免費申請</a>
@@ -2678,6 +2678,7 @@
       </div>
       <h2 class="modal-title" style="justify-content:center;">煤炭屎鬼正在搬運今日單字書...</h2>
       <p class="modal-text" id="loading-subtext" style="margin-bottom:0;">正在為你調配今天的水彩主題與 A2–B1 英語故事，大約需要 5–10 秒。</p>
+      <p id="loading-error-detail" style="display:none;margin-top:10px;padding:7px 10px;border-radius:10px;background:var(--danger-soft);color:#8A332A;font-size:0.75rem;line-height:1.45;word-break:break-word;"></p>
       <div id="loading-error-actions" style="display:none;margin-top:16px;justify-content:center;gap:10px;flex-wrap:wrap;">
         <button type="button" class="btn-primary" id="btn-retry-gen">🔄 重新嘗試</button>
         <button type="button" class="btn-ghost" id="btn-use-default-gen">🌿 載入預設課程</button>
@@ -3239,31 +3240,41 @@
         $("speed-toggle-btn").textContent = state.rate <= 0.8 ? "🐢 0.75x" : "🐰 1.0x";
       }
 
-      // Gemini API helper with 15-second timeout protection
+      // Gemini API helper supporting both legacy AIza (?key=) and new AQ. (x-goog-api-key header) with 15s timeout
       async function callGemini(body, timeoutMs = 15000) {
-        const key = state.apiKey.trim();
-        if (!key) throw new Error("NO_API_KEY");
-        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`;
+        const savedApiKey = state.apiKey.trim();
+        if (!savedApiKey) throw new Error("NO_API_KEY");
+        const isLegacyKey = savedApiKey.startsWith("AIza");
+        const baseUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+        const url = isLegacyKey
+          ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}`
+          : baseUrl;
+        const headers = { "Content-Type": "application/json" };
+        if (!isLegacyKey) {
+          headers["x-goog-api-key"] = savedApiKey;
+        }
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
           const res = await fetch(url, {
             method: "POST",
-            headers: { "Content-Type": "application/json" },
+            headers,
             body: JSON.stringify(body),
             signal: controller.signal
           });
           if (!res.ok) {
-            let errText = `HTTP ${res.status}`;
+            let errMsg = res.statusText || "Unknown error";
             try {
               const j = await res.json();
-              if (j && j.error && j.error.message) errText = j.error.message;
+              if (j && j.error) {
+                errMsg = [j.error.status, j.error.message].filter(Boolean).join(" — ") || errMsg;
+              }
             } catch (_) {}
-            throw new Error(errText);
+            throw new Error(`HTTP ${res.status}: ${errMsg}`);
           }
           return await res.json();
         } catch (err) {
-          if (err && err.name === "AbortError") throw new Error("TIMEOUT_15S");
+          if (err && err.name === "AbortError") throw new Error("TIMEOUT_15S: 連線超過 15 秒未回應");
           throw err;
         } finally {
           clearTimeout(timer);
@@ -3303,6 +3314,8 @@
         const pickedTheme = LESSON_THEMES[Math.floor(Math.random() * LESSON_THEMES.length)];
         const pickedAdultScenario = ADULT_SCENARIOS[Math.floor(Math.random() * ADULT_SCENARIOS.length)];
         $("loading-error-actions").style.display = "none";
+        $("loading-error-detail").style.display = "none";
+        $("loading-error-detail").textContent = "";
         $("loading-subtext").textContent = `主題靈感：「${pickedTheme}」— 正在繪製水彩故事與生字卡...`;
         $("loading-modal").classList.add("show");
 
@@ -3442,10 +3455,13 @@ Constraints:
           return true;
         } catch (err) {
           console.error("Lesson generation failed:", err);
-          const isTimeout = err && err.message === "TIMEOUT_15S";
+          const rawErr = (err && err.message) ? String(err.message) : String(err);
+          const isTimeout = rawErr.startsWith("TIMEOUT_15S");
           $("loading-subtext").textContent = isTimeout
             ? "⏳ 連線超過 15 秒未回應，你可以點下方按鈕重試，或先載入預設森林課程。"
-            : "⚠️ 暫時無法連線至 Gemini（請確認網路或 API 額度），你可以重試或先使用預設課程。";
+            : "⚠️ 暫時無法連線至 Gemini（請確認金鑰、模型或網路狀態），你可以重試或先使用預設課程。";
+          $("loading-error-detail").textContent = `詳細原因：${rawErr}`;
+          $("loading-error-detail").style.display = "block";
           $("loading-error-actions").style.display = "flex";
           return false;
         }
@@ -4754,7 +4770,8 @@ STRICT RULES:
           renderChatNotesPage();
         } catch (err) {
           console.error("Chat v2 error:", err);
-          showToast("連線暫時不穩，請再試一次。");
+          const chatErr = (err && err.message) ? String(err.message) : String(err);
+          showToast(`連線失敗：${chatErr}`, 4800);
         } finally {
           sendBtn.disabled = false;
           sendBtn.textContent = "傳送";
