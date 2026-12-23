@@ -1819,6 +1819,55 @@
     .gacha-draw-btn:hover:not(:disabled) { transform: translateY(-2px); }
     .gacha-draw-btn:disabled { opacity: 0.5; box-shadow: none; }
 
+    .candy-guide-details {
+      margin-bottom: 18px;
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 12px 14px;
+    }
+
+    .candy-guide-details summary {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .candy-guide-details summary::-webkit-details-marker { display: none; }
+
+    .candy-guide-list {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .candy-guide-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.82rem;
+      padding: 6px 10px;
+      border-radius: 10px;
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+    }
+
+    .candy-guide-row.done {
+      background: var(--forest-soft);
+      border-color: rgba(74, 124, 89, 0.28);
+      color: var(--forest-dark);
+    }
+
     .gacha-short-hint {
       display: block;
       font-size: 0.7rem;
@@ -2959,6 +3008,14 @@
           </div>
         </div>
 
+        <details class="candy-guide-details" id="candy-guide-details">
+          <summary>
+            <span>🍬 如何獲得更多金平糖？（每日最多 50 顆）</span>
+            <span style="font-size:0.76rem;color:var(--ink-muted);">點我展開 ▾</span>
+          </summary>
+          <div class="candy-guide-list" id="candy-guide-list"></div>
+        </details>
+
         <div class="section-head" style="margin-bottom:6px;">
           <div>
             <h2 class="section-title" id="collection-progress-title">📖 我的收藏圖鑑（已收集 0 / 100 張｜隱藏卡 0 / 10 張）</h2>
@@ -3102,6 +3159,7 @@
         WEAK_STREAKS: "weak_streaks",
         GROWTH: "ghibli_growth",
         CHECKIN_PREFIX: "ghibli_checkin_",
+        REWARD_PREFIX: "ghibli_rewards_",
         CHALLENGE_HISTORY: "challenge_history",
         COLLECTED_CARDS: "collected_cards",
         LESSON_PREFIX: "ghibli_lesson_",
@@ -3435,7 +3493,9 @@
         isPlayingVocabList: false,
         challengeHistory: [],
         collectedCards: {},
-        hVocabFilter: "all"
+        hVocabFilter: "all",
+        dailyRewards: { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, grandSlam: false },
+        flippedToday: new Set()
       };
 
       // Load weak_vocab, weak_streaks & growth safely
@@ -3892,26 +3952,122 @@ Constraints:
               chat: !!saved.chat,
               rewarded: !!saved.rewarded
             };
-            return;
+          } else {
+            state.checkins = { vocab: false, grammar: false, reading: false, chat: false, rewarded: false };
           }
-        } catch (e) {}
-        state.checkins = { vocab: false, grammar: false, reading: false, chat: false, rewarded: false };
+        } catch (e) {
+          state.checkins = { vocab: false, grammar: false, reading: false, chat: false, rewarded: false };
+        }
+
+        try {
+          const rw = JSON.parse(storageGet(STORAGE_KEYS.REWARD_PREFIX + state.today, "null"));
+          if (rw && typeof rw === "object") {
+            state.dailyRewards = {
+              vocabCards: !!rw.vocabCards,
+              quizAwarded: Number(rw.quizAwarded) || 0,
+              grammar: !!rw.grammar,
+              reading: !!rw.reading,
+              chat5: !!rw.chat5,
+              grandSlam: !!rw.grandSlam
+            };
+          } else {
+            state.dailyRewards = { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, grandSlam: false };
+          }
+        } catch (e) {
+          state.dailyRewards = { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, grandSlam: false };
+        }
+      }
+
+      function saveDailyRewards() {
+        storageSet(STORAGE_KEYS.REWARD_PREFIX + state.today, JSON.stringify(state.dailyRewards));
+      }
+
+      function awardCandies(amount, reasonText) {
+        if (!amount || amount <= 0) return;
+        state.growth.stars = (state.growth.stars || 0) + amount;
+        storageSet(STORAGE_KEYS.GROWTH, JSON.stringify(state.growth));
+        renderGrowthStrip();
+        renderCandyGuide();
+        showToast(`🍬 +${amount} 顆金平糖！${reasonText}`, 3400);
+      }
+
+      function markDailyStreakDay() {
+        const g = state.growth;
+        if (g.lastCompletedDate === state.today) return;
+        const yDate = new Date();
+        yDate.setDate(yDate.getDate() - 1);
+        const yKey = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, "0")}-${String(yDate.getDate()).padStart(2, "0")}`;
+        g.streak = g.lastCompletedDate === yKey ? (g.streak + 1) : 1;
+        g.totalDays = (g.totalDays || 0) + 1;
+        g.lastCompletedDate = state.today;
+        storageSet(STORAGE_KEYS.GROWTH, JSON.stringify(g));
+        renderGrowthStrip();
       }
 
       function markCheckin(key) {
         if (!["vocab", "grammar", "reading", "chat"].includes(key)) return;
-        if (state.checkins[key]) return;
-        state.checkins[key] = true;
-        storageSet(STORAGE_KEYS.CHECKIN_PREFIX + state.today, JSON.stringify(state.checkins));
-
-        const allFour = state.checkins.vocab && state.checkins.grammar && state.checkins.reading && state.checkins.chat;
-        if (allFour && !state.checkins.rewarded) {
-          state.checkins.rewarded = true;
+        let changed = false;
+        if (!state.checkins[key]) {
+          state.checkins[key] = true;
+          changed = true;
           storageSet(STORAGE_KEYS.CHECKIN_PREFIX + state.today, JSON.stringify(state.checkins));
-          recordDailyQuizCompletion(5);
-          showToast("🎉 今日「字・句・文・聊」4 燈全亮！小樹苗獲得滿滿養分！", 3800);
         }
-        renderGrowthStrip();
+
+        // Exact daily reward rules (once per day per task)
+        if (key === "vocab" && !state.dailyRewards.vocabCards) {
+          state.dailyRewards.vocabCards = true;
+          saveDailyRewards();
+          awardCandies(5, "完成生字學習");
+        } else if (key === "grammar" && !state.dailyRewards.grammar) {
+          state.dailyRewards.grammar = true;
+          saveDailyRewards();
+          awardCandies(5, "完成核心句子與文法學習");
+        } else if (key === "reading" && !state.dailyRewards.reading) {
+          state.dailyRewards.reading = true;
+          saveDailyRewards();
+          awardCandies(5, "完成短文閱讀");
+        } else if (key === "chat" && !state.dailyRewards.chat5) {
+          state.dailyRewards.chat5 = true;
+          saveDailyRewards();
+          awardCandies(10, "完成 5 回合夥伴聊天");
+        }
+
+        // 4-lamp Grand Slam bonus (+10 candies once per day)
+        const allFour = state.checkins.vocab && state.checkins.grammar && state.checkins.reading && state.checkins.chat;
+        if (allFour && !state.dailyRewards.grandSlam) {
+          state.dailyRewards.grandSlam = true;
+          state.checkins.rewarded = true;
+          saveDailyRewards();
+          storageSet(STORAGE_KEYS.CHECKIN_PREFIX + state.today, JSON.stringify(state.checkins));
+          markDailyStreakDay();
+          setTimeout(() => awardCandies(10, "每日 4 燈全亮大滿貫！"), 600);
+        }
+
+        if (changed) {
+          renderGrowthStrip();
+          renderCandyGuide();
+        }
+      }
+
+      function renderCandyGuide() {
+        const box = $("candy-guide-list");
+        if (!box) return;
+        const r = state.dailyRewards;
+        const rows = [
+          { label: "🃏 翻閱今日 6 張生字卡（點亮「字」燈）", pts: "+5 顆", done: r.vocabCards, status: r.vocabCards ? "✅ 已領取" : "⬜ 未完成" },
+          { label: "🎯 完成每日小挑戰（對 1 題 +2，滿分再 +3）", pts: `${r.quizAwarded}/15`, done: r.quizAwarded >= 15, status: r.quizAwarded >= 15 ? "✅ 滿分領齊" : r.quizAwarded > 0 ? `已領 ${r.quizAwarded} 顆` : "⬜ 未完成" },
+          { label: "📝 看過核心句子文法講解頁（點亮「句」燈）", pts: "+5 顆", done: r.grammar, status: r.grammar ? "✅ 已領取" : "⬜ 未完成" },
+          { label: "📖 閱讀基礎或日常社交短文（點亮「文」燈）", pts: "+5 顆", done: r.reading, status: r.reading ? "✅ 已領取" : "⬜ 未完成" },
+          { label: "💬 夥伴聊天聊滿 5 回合（點亮「聊」燈）", pts: "+10 顆", done: r.chat5, status: r.chat5 ? "✅ 已領取" : "⬜ 未完成" },
+          { label: "🌟 每日 4 燈全亮大滿貫獎勵", pts: "+10 顆", done: r.grandSlam, status: r.grandSlam ? "✅ 已領取" : "⬜ 未完成" }
+        ];
+        box.innerHTML = rows.map(row => `
+          <div class="candy-guide-row ${row.done ? "done" : ""}">
+            <span style="flex:1;min-width:0;">${row.label}</span>
+            <span style="font-weight:700;white-space:nowrap;">${row.pts}</span>
+            <span style="font-size:0.74rem;font-weight:700;white-space:nowrap;">${row.status}</span>
+          </div>
+        `).join("");
       }
 
       function renderGrowthStrip() {
@@ -4000,21 +4156,16 @@ Constraints:
       }
 
       function recordDailyQuizCompletion(correctCount) {
-        const g = state.growth;
-        const today = state.today;
-        const isFirstCompletionToday = g.lastCompletedDate !== today;
-
-        if (isFirstCompletionToday) {
-          const yDate = new Date();
-          yDate.setDate(yDate.getDate() - 1);
-          const yKey = `${yDate.getFullYear()}-${String(yDate.getMonth() + 1).padStart(2, "0")}-${String(yDate.getDate()).padStart(2, "0")}`;
-          g.streak = g.lastCompletedDate === yKey ? (g.streak + 1) : 1;
-          g.totalDays = (g.totalDays || 0) + 1;
-          g.lastCompletedDate = today;
-          g.stars = (g.stars || 0) + 10 + correctCount;
-          storageSet(STORAGE_KEYS.GROWTH, JSON.stringify(g));
-          renderGrowthStrip();
-          showToast(`🌱 今日小挑戰達成！獲得 ${10 + correctCount} 顆星星糖`, 3400);
+        markDailyStreakDay();
+        const earned = (correctCount * 2) + (correctCount >= 6 ? 3 : 0);
+        const prev = state.dailyRewards.quizAwarded || 0;
+        const diff = earned - prev;
+        if (diff > 0) {
+          state.dailyRewards.quizAwarded = earned;
+          saveDailyRewards();
+          awardCandies(diff, correctCount >= 6 ? "每日小挑戰 6/6 滿分！" : `每日小挑戰答對 ${correctCount}/6 題`);
+        } else {
+          renderCandyGuide();
         }
       }
 
@@ -4185,6 +4336,12 @@ Constraints:
               return;
             }
             card.classList.toggle("flipped");
+            if (card.classList.contains("flipped")) {
+              state.flippedToday.add(idx);
+              if (state.flippedToday.size >= (state.lesson.vocab || []).length) {
+                markCheckin("vocab");
+              }
+            }
           });
           card.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -4358,7 +4515,6 @@ Constraints:
               wrongWords
             });
             storageSet(STORAGE_KEYS.CHALLENGE_HISTORY, JSON.stringify(state.challengeHistory));
-            markCheckin("vocab");
             recordDailyQuizCompletion(correct);
           }
           summary.style.display = "flex";
@@ -5079,7 +5235,7 @@ Constraints:
 
         state.chatHistory.push({ role: "user", text: trimmed });
         state.chatTurnCount += 1;
-        markCheckin("chat");
+        if (state.chatTurnCount > 0 && state.chatTurnCount % 5 === 0) markCheckin("chat");
         renderChatMessages();
         updateChatStatusUI();
 
@@ -5440,6 +5596,7 @@ STRICT RULES:
         $("collection-progress-title").textContent = `📖 我的收藏圖鑑（已收集 ${ownedCount} / 100 張｜隱藏卡 ${secretOwned} / 10 張）`;
         $("gacha-wallet-count").textContent = `🍬 ${state.growth.stars || 0} 顆`;
         updateGachaButtons();
+        renderCandyGuide();
 
         const grid = $("collection-grid");
         grid.innerHTML = CARD_CATALOG.map(c => {
@@ -5621,8 +5778,8 @@ STRICT RULES:
           const isChat = tab === "chat" || tab === "chat-notes";
           woodBar.style.display = isChat ? "none" : "flex";
         }
-        // Trigger check-in lamps automatically
-        if (tab === "grammar" || tab === "grammar-deep" || tab === "time-markers") markCheckin("grammar");
+        // Trigger check-in lamps automatically according to rules
+        if (tab === "grammar-deep") markCheckin("grammar");
         if (tab === "reading" || tab === "reading-adult") markCheckin("reading");
         if (scrollTop) {
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5699,7 +5856,11 @@ STRICT RULES:
         // Flip all cards
         $("btn-flip-all").addEventListener("click", () => {
           state.allFlipped = !state.allFlipped;
-          document.querySelectorAll(".flip-card").forEach(c => c.classList.toggle("flipped", state.allFlipped));
+          document.querySelectorAll(".flip-card").forEach((c, i) => {
+            c.classList.toggle("flipped", state.allFlipped);
+            if (state.allFlipped) state.flippedToday.add(i);
+          });
+          if (state.allFlipped) markCheckin("vocab");
           $("btn-flip-all").textContent = state.allFlipped ? "🔄 全部翻回" : "🔄 全部翻面";
         });
 
