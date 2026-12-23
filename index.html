@@ -3245,7 +3245,7 @@
         const savedApiKey = state.apiKey.trim();
         if (!savedApiKey) throw new Error("NO_API_KEY");
         const isLegacyKey = savedApiKey.startsWith("AIza");
-        const baseUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent";
+        const baseUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
         const url = isLegacyKey
           ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}`
           : baseUrl;
