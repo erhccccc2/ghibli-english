@@ -1,0 +1,534 @@
+[
+  {
+    "id": 101,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      1,
+      2,
+      17,
+      26,
+      47
+    ],
+    "elementsSummary": "森林裡的煤炭精靈、晨霧中的木造茶屋、玻璃瓶裡的金平糖、茶壺冒起的白蒸氣、木架上的手繪茶碗",
+    "titleEn": "Morning Tea with Soot Sprites",
+    "titleZh": "煤炭精靈的晨霧茶會",
+    "storyEn": "Early mist wrapped around the wooden teahouse at the edge of the forest. Inside, an iron kettle sang softly, sending ribbons of white steam toward the low rafters. On the shelf, hand-painted tea bowls waited patiently for the first warm pour. Suddenly, tiny soot sprites tumbled out from behind the jar of colorful star candies. They giggled, lifted one bright sweet apiece, and rolled happily back into the quiet morning shadows before the sun climbed higher over the cedar trees.",
+    "storyZh": "清晨的薄霧輕輕環繞著森林邊緣的木造茶屋。屋裡，鐵茶壺輕聲歌唱，一縷縷白蒸氣緩緩飄向低矮的木樑。木架上，手繪茶碗靜靜等待著第一道溫熱的茶湯。忽然，幾隻小小的煤炭精靈從裝滿五彩金平糖的玻璃瓶後滾了出來。牠們咯咯笑著，各自捧起一顆亮晶晶的糖果，在陽光爬上杉樹梢前，開心地滾回了安靜的晨影裡。",
+    "imagePath": "images/stories/story_101.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm morning lighting filtering through mist, rich background details, no text. Inside a cozy wooden teahouse overlooking a foggy cedar forest, a steaming iron kettle rests on a low hearth beside hand-painted ceramic tea bowls on wooden shelves. On the counter, a clear glass jar filled with pastel star candies attracts tiny playful black soot sprites emerging from the shadows to carry colorful candies away, soft golden sunbeams, hand-painted gouache texture, heartwarming atmosphere."
+  },
+  {
+    "id": 102,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      3,
+      7,
+      10,
+      48,
+      76
+    ],
+    "elementsSummary": "石板路上的小蝸牛、青苔石階的綠青蛙、雨滴輕敲的玻璃窗、雨後天邊的雙彩虹、雨傘尖滴落的水珠",
+    "titleEn": "After the Gentle Rain",
+    "titleZh": "細雨過後的雙彩虹",
+    "storyEn": "All afternoon, soft raindrops tapped a sleepy rhythm against the glass windowpane. When the shower finally slowed, a young traveler stepped outside with a clear umbrella, watching silver drops fall from its tip onto the wet garden lane. On the stone path, a tiny snail began its careful journey past a mossy step where a bright green tree frog blinked happily. Looking up above the damp rooftops, everyone saw a glowing double rainbow stretching across the washed blue sky.",
+    "storyZh": "整個下午，輕柔的雨滴在玻璃窗上敲出讓人想睡的節奏。雨勢終於放緩時，一位旅人撐著雨傘走出門，看著晶亮的水珠從傘尖滴落到濕潤的花園小徑上。石板路上，一隻小蝸牛展開牠小心翼翼的旅程，慢慢爬過長滿青苔的石階；一隻翠綠的青蛙就在那裡眨著眼睛。抬頭望向微濕的屋頂上方，一道發光的雙彩虹正橫跨在洗淨的藍天之上。",
+    "imagePath": "images/stories/story_102.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm post-rain golden lighting, rich background details, no text. View from a garden cottage porch looking past a glass windowpane still dotted with raindrops toward a wet stone path. A person holds a slightly tilted umbrella with glistening water droplets falling from its tip. On the mossy stone steps sits a small green tree frog beside a tiny snail crawling along the stones. In the distant clearing sky over lush greenery, a luminous double rainbow arches softly across the clouds."
+  },
+  {
+    "id": 103,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      4,
+      18,
+      22,
+      31,
+      72
+    ],
+    "elementsSummary": "風車山丘的蒲公英、雲端飄過的白羽雀、山谷盡頭的紅屋頂、山坡上的黑色腳踏車、草帽上綁的藍絲帶",
+    "titleEn": "Windmill Hill Ride",
+    "titleZh": "風車山丘的單車風",
+    "storyEn": "A warm breeze raced across windmill hill, lifting hundreds of white dandelion seeds into the bright air. Near the crest, a black bicycle leaned quietly against the grass while a straw hat with a blue ribbon rested in the basket. From this high meadow, the red roofs of the valley village looked like tiny painted toys nestled among green trees. Far overhead, a graceful white bird glided effortlessly through soft drifting clouds, carrying the peaceful promise of a long summer afternoon.",
+    "storyZh": "溫暖的微風吹過風車山丘，把數百顆白色的蒲公英種子捲進明亮的空氣中。靠近山坡頂端，一輛黑色腳踏車安靜地停靠在草地上，車籃裡放著一頂綁著藍絲帶的草帽。從這片高高的草地望下去，山谷盡頭的紅屋頂就像藏在綠樹間的小小彩繪玩具。遠高的天空中，一隻優雅的白羽雀在柔軟的浮雲間輕鬆滑翔，彷彿帶著漫長夏日午後的寧靜約定。",
+    "imagePath": "images/stories/story_103.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, bright warm sunlit lighting, rich background details, no text. A breezy green windmill hill dotted with floating white dandelion seeds. In the foreground, a classic black bicycle rests against the grass with a woven straw hat tied with a fluttering blue ribbon inside the basket. Below the hillside lies a sweeping valley village with charming red-roofed cottages surrounded by trees. High above among fluffy cumulus clouds, a white bird glides gracefully through the cerulean sky."
+  },
+  {
+    "id": 104,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      5,
+      12,
+      34,
+      49,
+      66
+    ],
+    "elementsSummary": "鐵道平交道的海風、海角燈塔的暖橘燈、漁港旁曬網的小屋、小島岸邊的白貝殼、沙灘寫下的小問候",
+    "titleEn": "Postcard from the Sea Crossing",
+    "titleZh": "海邊平交道的問候",
+    "storyEn": "Every evening, a salty sea breeze swept gently through the little railway crossing beside the bay. Down along the shore, fishermen packed their ropes beside the old net-mending hut while the cape lighthouse flickered to life with a warm orange glow. A girl wandered across the quiet sand, picking up a smooth white shell shaped like a tiny fan. With a piece of driftwood, she carefully wrote a simple greeting on the beach, smiling as gentle waves raced toward it.",
+    "storyZh": "每天傍晚，帶著鹹味的海風都會輕輕吹過海灣旁的小小鐵道平交道。沿著海岸，漁夫們在舊曬網小屋旁收好繩索，而海角的燈塔也點亮了溫暖的橘色燈光。一位女孩在安靜的沙灘上散步，拾起一枚像小扇子一樣光滑的白貝殼。她用一根浮木，在沙灘上認真寫下一句簡單的問候，微笑著看溫柔的海浪朝文字輕輕湧來。",
+    "imagePath": "images/stories/story_104.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, golden hour coastal lighting, rich background details, no text. A nostalgic seaside railway crossing overlooking a tranquil bay at sunset. In the middle distance stand a weathered wooden net-mending hut by a small fishing harbor and a white cape lighthouse glowing with warm orange light on a rocky cliff. In the foreground on the sandy cove shore, a pale white seashell lies beside simple wave-like doodles traced in the sand as gentle sea foam rolls in."
+  },
+  {
+    "id": 105,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      6,
+      8,
+      51,
+      55,
+      75
+    ],
+    "elementsSummary": "陽光灑落的麵包店、午後窗邊的橘貓咪、烤得香脆的蜂蜜餅、咖啡館的手沖濾杯、廚房架上的香料罐",
+    "titleEn": "Sunlight and Honey Biscuits",
+    "titleZh": "陽光、橘貓與蜂蜜餅",
+    "storyEn": "Golden afternoon light poured straight through the front window of the sunlit corner bakery. Along the warm sill, a plump orange cat curled into a sleepy circle, twitching one ear whenever the door chime rang softly. Behind the counter, glass spice jars sparkled in neat rows beside a ceramic pour-over coffee dripper releasing a rich, comforting aroma. The baker pulled a fresh tray of crisp honey biscuits from the oven, filling the cozy little room with sweetness and quiet joy.",
+    "storyZh": "金黃色的午後陽光直接灑進街角麵包店的落地窗。溫暖的窗台上，一隻圓滾滾的橘貓蜷成睡眼惺忪的毛球，每當門鈴輕響便抖動一下耳朵。櫃檯後方，一整排玻璃香料罐閃閃發光，旁邊的手沖咖啡濾杯正飄出濃郁又安心的香氣。麵包師傅從烤爐端出剛出爐的香脆蜂蜜餅，讓整間溫暖的小屋都溢滿了甜蜜與平靜的喜悅。",
+    "imagePath": "images/stories/story_105.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm golden afternoon sunlight pouring through windows, rich background details, no text. Inside a charming sunlit corner bakery cafe, an orange tabby cat naps peacefully on the warm wooden windowsill. On the counter sits a ceramic pour-over coffee dripper steaming gently beside a plate of crisp golden honey biscuits. Behind the counter, wooden kitchen shelves display rows of colorful glass spice jars catching the warm dust-mote sunbeams, inviting cozy storytelling atmosphere."
+  },
+  {
+    "id": 106,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      9,
+      28,
+      45,
+      78,
+      84
+    ],
+    "elementsSummary": "老樟樹下的木長椅、林間空地的野餐布、夏夜陽台的西瓜盤、老樹根旁的小白兔、檸檬汽水的細氣泡",
+    "titleEn": "Picnic Under the Camphor Tree",
+    "titleZh": "老樟樹下的夏日時光",
+    "storyEn": "On the warmest Saturday of July, friends spread a checkered picnic cloth in a shaded clearing beneath a giant old camphor tree. Beside the weathered wooden bench sat a chilled plate of sweet watermelon slices and tall glasses of fizzy lemonade rising with sparkling bubbles. Laughter drifted gently across the grass until everyone grew quiet at once. Peeking shyly from behind the gnarled tree roots, a tiny white rabbit sniffed the cool breeze before hopping swiftly toward the clover patch.",
+    "storyZh": "七月最溫暖的星期六，朋友們在一棵巨大的老樟樹下、樹影涼爽的林間空地鋪開了格紋野餐布。舊木長椅旁放著一盤冰涼香甜的西瓜，還有一杯杯冒著細小氣泡的檸檬汽水。笑聲在草地上輕輕飄散，直到大家忽然同時安靜下來。原來一隻小小的小白兔正害羞地從盤根錯節的老樹根後探出頭，聞了聞涼風，才敏捷地跳向三葉草叢。",
+    "imagePath": "images/stories/story_106.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, dappled warm summer afternoon lighting, rich background details, no text. A serene forest clearing beneath a towering ancient camphor tree with thick mossy roots. Next to a rustic wooden bench, a checkered picnic blanket holds a plate of bright red watermelon slices and tall glasses of fizzy lemonade shimmering with tiny bubbles. Near the massive tree roots, a curious little white rabbit peeks out softly into the sunlit meadow dotted with white clover."
+  },
+  {
+    "id": 107,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      11,
+      13,
+      27,
+      50,
+      87
+    ],
+    "elementsSummary": "田埂邊的螢火微光、山間小溪的紙船夢、石橋下遊過的錦鯉、山徑上的苔蘚石燈、清晨湖面的薄白霧",
+    "titleEn": "Paper Boats and Fireflies",
+    "titleZh": "溪邊紙船與螢火光",
+    "storyEn": "As dawn mist still drifted thinly across the quiet lake, a gentle brook wound past a mossy stone lantern along the mountain trail. Beneath an arched stone bridge, colorful koi swam slowly in clear circles like floating autumn leaves. Two children knelt on the bank and released a tiny white paper boat carrying their secret wishes downstream. When twilight arrived, soft golden fireflies rose from the nearby rice fields, lighting the little vessel as it drifted peacefully into the evening.",
+    "storyZh": "當清晨的薄白霧仍淡淡飄浮在安靜的湖面，一條溫柔的山間小溪正流過山徑旁的苔蘚石燈。拱形石橋下，色彩斑斕的錦鯉在清澈溪水中緩緩游著圈，像飄浮的秋葉。兩個孩子跪在溪邊，放下一艘載著小小心願的白色紙船順流而下。當暮色降臨，柔和的金色螢火微光從鄰近的田埂升起，溫柔照亮這艘慢慢漂向夜色的小船。",
+    "imagePath": "images/stories/story_107.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, magical twilight blending soft blue dusk with warm golden lantern glow, rich background details, no text. Along a mountain brook flowing out of a misty tranquil lake, an arched stone bridge spans clear water where bright koi swim below. On the mossy bank stands an ancient glowing stone lantern beside tiny golden fireflies dancing near the rice field edge. A delicate folded white paper boat floats gently down the sparkling current."
+  },
+  {
+    "id": 108,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      14,
+      19,
+      32,
+      65,
+      88
+    ],
+    "elementsSummary": "黃昏郵筒與明信片、舊書店裡的黃銅燈、木桌上的手寫日記、書頁間夾的乾楓葉、木箱裡的黑膠唱片",
+    "titleEn": "Autumn Letters in the Bookshop",
+    "titleZh": "舊書店的楓葉明信片",
+    "storyEn": "Just after dropping a postcard into the red dusk postbox outside, Nora ducked into her favorite secondhand bookshop. Inside, a warm brass lamp glowed above a sturdy wooden desk where she opened her handwritten diary. Carefully, she tucked a pressed red maple leaf between the pages to remember the crisp afternoon walk. In the quiet corner, an old wooden crate stood packed with classic vinyl records, while soft jazz floated gently through the dusty, fragrant air of well-loved stories.",
+    "storyZh": "剛把一張明信片投進外頭黃昏中的紅色郵筒，諾拉便走進了她最喜歡的舊書店。店裡，一盞溫暖的黃銅燈照亮了結實的木桌，她在那裡翻開自己的手寫日記。她小心翼翼地把一片乾燥的紅楓葉夾進書頁間，記住這個清爽的午後散步。安靜的角落裡，一個舊木箱裝滿了經典黑膠唱片，溫柔的爵士樂正輕輕飄蕩在充滿書香的空氣中。",
+    "imagePath": "images/stories/story_108.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm amber evening lamp lighting, rich background details, no text. Inside a cozy nostalgic secondhand bookshop looking out through a front window toward a vintage red postbox at dusk with a postcard tucked near the slot. On a worn wooden desk sits an open handwritten diary beneath a glowing brass desk lamp, with a delicate pressed red maple leaf resting between the pages. Beside the desk stands a wooden crate full of vintage vinyl records."
+  },
+  {
+    "id": 109,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      15,
+      23,
+      39,
+      57,
+      73
+    ],
+    "elementsSummary": "屋頂曬乾的亞麻布、風鈴輕響的木廊下、竹籬笆旁的白山茶、秋日陽台曬的柿餅、窗前搖曳的迷迭香",
+    "titleEn": "Veranda Breeze in Autumn",
+    "titleZh": "木廊下的秋日曬風",
+    "storyEn": "Autumn sunlight warmed the old wooden veranda where a glass wind chime sang whenever the breeze passed. Above the eaves, soft linen sheets dried on the roof line, fluttering gently like white sails against the clear sky. Along the balcony tray, sweet orange persimmons cured slowly in the crisp air beside potted rosemary swaying lazily by the window. Beyond the low bamboo fence, a single white camellia bloomed quietly, reminding everyone that simple household chores hold a gentle kind of magic.",
+    "storyZh": "秋日陽光溫暖了古老的木廊，每當微風拂過，玻璃風鈴便輕聲響起。屋簷上方，柔軟的亞麻布在屋頂晾曬，在晴朗的藍天下像白帆一樣輕輕飄揚。陽台竹篩上，香甜的柿餅正隨著清爽的空氣慢慢曬乾，旁邊窗前的迷迭香也在微風中慵懶搖曳。低矮的竹籬笆外，一朵白山茶靜靜綻放，彷彿提醒著大家，平凡的日常瑣事裡也藏著溫柔的魔法。",
+    "imagePath": "images/stories/story_109.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, crisp golden autumn daylight, rich background details, no text. A serene Japanese-inspired wooden house veranda with a delicate glass wind chime hanging under the eaves. On a sunny balcony rack, bright orange persimmons dry neatly beside a terracotta pot of swaying rosemary on the windowsill. Up on the sunlit roof edge, clean white linen sheets flutter in the breeze. Beyond the bamboo fence along the garden path, white camellia blossoms glow against dark green leaves."
+  },
+  {
+    "id": 110,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      16,
+      41,
+      46,
+      59,
+      85
+    ],
+    "elementsSummary": "松林深處的小蘑菇、樹洞裡藏著的松果、微風吹過的麥浪聲、草地上停著的紅蜻蜓、松針覆蓋的安靜路",
+    "titleEn": "Secrets of the Pine Trail",
+    "titleZh": "松針小徑的秘密收藏",
+    "storyEn": "Following a quiet footpath thickly carpeted with golden pine needles, Ken listened to the soft whisper of nearby wheat waves drifting from the valley. Near an ancient trunk, he discovered three plump pinecones carefully hidden inside a dry tree hollow, probably saved by a busy squirrel. Beneath the cool ferns grew a cluster of tiny speckled mushrooms glowing gently in the filtered sunlight. Just before turning home, a bright red dragonfly hovered over the meadow grass and rested lightly on his sleeve.",
+    "storyZh": "沿著一條厚厚鋪滿金色松針的安靜小路，阿健聽見山谷裡傳來微風吹過麥浪的輕柔沙沙聲。在一棵古老樹幹旁，他發現三顆飽滿的松果被小心地藏在乾燥的樹洞裡，大概是忙碌的小松鼠存下來的。涼爽的蕨類植物下，長著一小叢帶著斑點的小蘑菇，在透過樹葉的陽光下微微發亮。就在準備回家前，一隻鮮紅的蜻蜓在草地上停駐，輕輕落在了他的袖口。",
+    "imagePath": "images/stories/story_110.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, dappled warm golden forest lighting, rich background details, no text. A peaceful woodland footpath covered in soft pine needles winding along the edge of a golden whispering wheat field. Beside the trail stands an old pine tree with a small hollow holding neatly tucked pinecones. At the mossy base grow clusters of cute tiny red-and-cream forest mushrooms. In the sunlit grassy foreground, a delicate red dragonfly rests softly on a tall blade of grass."
+  },
+  {
+    "id": 111,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      20,
+      21,
+      33,
+      61,
+      74
+    ],
+    "elementsSummary": "庭院角落的紫陽花、晨露未乾的野莓園、清晨開花的牽牛花、清晨市集的藤編籃、石階縫裡的小雛菊",
+    "titleEn": "Morning Market Basket",
+    "titleZh": "清晨花園的藤編籃",
+    "storyEn": "Before the village awoke, Mia walked into the misty backyard carrying a sturdy woven market basket. Blue hydrangeas brightened the quiet courtyard corner while fresh morning glories opened wide toward the pale gold dawn. Tiny white daisies peeked bravely from the narrow cracks between the garden stone steps. She stepped carefully into the berry garden, where dark wild berries glistened with cool morning dew. Within ten quiet minutes, her woven basket brimmed with color, ready for the busy weekend morning market.",
+    "storyZh": "在村莊還沒完全甦醒前，米雅提著結實的藤編籃走進了薄霧瀰漫的後院。藍色的紫陽花點亮了安靜的庭院角落，清晨開花的牽牛花正迎著淡金色的曙光大大綻放。小小的小雛菊勇敢地從庭院石階的縫隙裡探出頭。她小心走進野莓園，那裡深紫色的野莓還閃耀著冰涼的晨露。不到十分鐘，她的藤編籃就裝滿了繽紛色彩，準備好迎接熱鬧的週末清晨市集。",
+    "imagePath": "images/stories/story_111.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, fresh golden-blue early morning light, rich background details, no text. A lush cottage courtyard garden in early dawn featuring blooming blue hydrangeas in the corner and climbing purple morning glories along a wooden trellis. Tiny white daisies grow out of the cracks in worn stone steps leading to a dewy berry garden patch. In the foreground rests a rustic woven market basket freshly filled with glistening dark berries dotted with morning dew."
+  },
+  {
+    "id": 112,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      24,
+      30,
+      36,
+      38,
+      77
+    ],
+    "elementsSummary": "稻穗低垂的金色田、秋風捲起的銀杏葉、草原上奔跑的小羊、傍晚雲層的玫瑰金、夕陽染紅的單車道",
+    "titleEn": "Rose-Gold Sunset Path",
+    "titleZh": "玫瑰金夕陽的秋日路",
+    "storyEn": "Late October painted the valley in unforgettable shades of honey and flame. Heavy heads of rice bowed gracefully across the golden autumn field while a playful autumn breeze spun bright yellow ginkgo leaves high above the lane. On a gentle grassy slope nearby, two fluffy white lambs bounded joyfully toward their wooden barn. Overhead, rose-gold evening clouds drifted lazily across the glowing horizon, casting a warm scarlet ribbon all along the quiet bike lane leading home to dinner.",
+    "storyZh": "十月下旬把整個山谷染成了令人難忘的蜂蜜色與暖橘色。低垂的稻穗在金色秋田中優雅彎下腰，調皮的秋風將亮黃色的銀杏葉高高捲起在小路之上。不遠處緩緩的草坡上，兩隻毛茸茸的小羊開心地朝木造穀倉奔跑。頭頂上，玫瑰金的傍晚雲層在發光的天際線懶洋洋地飄移，把整條安靜的單車道染成溫暖的紅暈，溫柔引導著大家回家吃晚餐。",
+    "imagePath": "images/stories/story_112.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, glowing rose-gold and crimson sunset lighting, rich background details, no text. A winding rural bike lane glowing softly red under the evening sun, cutting between golden autumn rice fields heavy with grain. Swirling bright yellow ginkgo leaves dance through the warm air from tall roadside trees. On a nearby rolling green meadow slope, two cheerful little white lambs run playfully. Dramatic rose-gold clouds stretch softly across the expansive twilight sky."
+  },
+  {
+    "id": 113,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      25,
+      37,
+      52,
+      71,
+      90
+    ],
+    "elementsSummary": "小站月台的藍行李、書包掛著的小木牌、車站鐘樓的整點響、夜航船隻的綠信號、清晨第一班渡輪鐘",
+    "titleEn": "The First Harbor Departure",
+    "titleZh": "清晨第一班渡輪的旅程",
+    "storyEn": "A crisp silver ring echoed from the station clock tower just as the town began to stir. On the quiet wooden platform waited a neat blue suitcase beside a school satchel decorated with a hand-carved wooden charm. Below the embankment lay the sleeping harbor, where the green signal light of a night boat blinked steadily through the cool dusk-blue air. Soon, the first morning ferry bell sounded across the sparkling bay, inviting every hopeful young traveler to step aboard a brand-new day.",
+    "storyZh": "當小鎮正要甦醒時，車站鐘樓傳來一聲清脆的整點鐘響。安靜的木造月台上，放著一只整齊的藍色行李箱，旁邊的書包上掛著一塊手雕小木牌。堤防下方是半睡的港口，一艘夜航船隻的綠色信號燈在涼爽的晨藍空氣中穩定閃爍。很快地，清晨第一班渡輪的鐘聲迴盪在波光粼粼的海灣上，溫柔邀請每位懷抱希望的旅人，一起踏上嶄新的一天。",
+    "imagePath": "images/stories/story_113.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, crisp pale dawn lighting blending cool blue with soft morning gold, rich background details, no text. A quiet coastal train station platform featuring an old stone clock tower overlooking a peaceful harbor bay below. Resting on the wooden bench are a vintage blue suitcase and a canvas satchel adorned with a small carved wooden charm. Out on the glistening water, a white morning ferry approaches with a brass deck bell while a distant boat shows a tiny green navigation light."
+  },
+  {
+    "id": 114,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      29,
+      44,
+      68,
+      83,
+      89
+    ],
+    "elementsSummary": "半夜亮著的街角燈、閣樓裡的古老望遠鏡、山屋牆上的布穀鐘、夜間電車的窗內燈、星空帳篷的暖黃光",
+    "titleEn": "Midnight Windows and Stars",
+    "titleZh": "午夜街燈與星空帳篷",
+    "storyEn": "Long after midnight settled over the valley, a lone corner street lamp cast a gentle golden puddle across the quiet alley. High inside the mountain cottage, the wooden cuckoo clock ticked peacefully while a curious boy peered through an antique brass telescope in the attic. Down in the valley below, a tiny night train glided silently past, its bright warm windows glowing like moving pearls. Beyond the meadow fence, a warm yellow camping tent shimmered quietly beneath a wide blanket of stars.",
+    "storyZh": "午夜靜靜籠罩山谷許久後，街角那盞孤單的燈籠仍在安靜的小巷裡灑下一灘溫柔金光。山屋高處的牆上，木造布穀鐘平靜地滴答作響，一個充滿好奇心的男孩正透過閣樓裡的古老黃銅望遠鏡望向夜空。山下，一列夜間電車無聲滑過，明亮溫暖的車窗像一串會移動的珍珠。草地籬笆外，一頂散發暖黃光芒的星空帳篷正安靜地閃耀在遼闊的星毯之下。",
+    "imagePath": "images/stories/story_114.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, enchanting deep indigo midnight sky lit by warm golden accents, rich background details, no text. View from a mountain cottage hillside where an open attic window reveals an antique brass telescope and a cozy wooden cuckoo clock on the warm interior wall. Down along the sleepy lane glows a single street corner lamp, while in the valley below a nostalgic night train glides across the hills with glowing yellow windows. On a nearby meadow ridge, a canvas camping tent radiates warm light beneath glittering stars."
+  },
+  {
+    "id": 115,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      35,
+      43,
+      63,
+      69,
+      82
+    ],
+    "elementsSummary": "雪夜裡冒煙的煙囪、午睡時蓋的碎花被、燈下縫補的彩色線、溫泉池面飄的柚子、手織毛衣的暖米色",
+    "titleEn": "Snowy Night Warmth",
+    "titleZh": "雪夜煙囪與柚子溫泉",
+    "storyEn": "Soft snowflakes drifted silently past the mountain cabin while pale woodsmoke curled warmly from its brick chimney. Inside by the table lamp, grandmother used bright spools of colored thread to mend the sleeve of a soft cream knit sweater. On the tatami corner lay a cozy floral quilt waiting for an early winter nap. Just outside behind the frosted sliding door, fresh yellow yuzu floated gently atop the steaming wooden hot spring, sending fragrant citrus clouds into the crisp snowy night.",
+    "storyZh": "柔軟的雪花靜靜飄過山中小屋，淡白色的木柴煙霧從磚造煙囪溫暖地捲向夜空。屋內的桌燈下，奶奶正拿著幾捲彩色棉線，細心縫補著一件暖米色的手織毛衣。榻榻米角落鋪著一床舒適的碎花被，等著冬天早早的午睡時光。就在磨砂拉門外頭，幾顆新鮮的黃色柚子輕輕飄浮在冒著熱氣的木造溫泉池面，把清新的柑橘香氣送進冷冽的雪夜裡。",
+    "imagePath": "images/stories/story_115.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, cozy winter contrast between cool blue snowy night and glowing warm amber interior, rich background details, no text. Cutaway-feeling cozy porch scene of a snowy wooden mountain cabin with gentle smoke rising from its chimney. Inside under warm lamp light lie spools of colored thread next to a folded cream knit sweater and a floral patchwork quilt. Just outside the sliding shoji door on a snow-dusted deck sits a steaming outdoor wooden hot spring bath with bright yellow yuzu floating on the water."
+  },
+  {
+    "id": 116,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      40,
+      42,
+      56,
+      64,
+      79
+    ],
+    "elementsSummary": "溪邊洗菜的木水盆、巷弄轉角的花束攤、窗台盆栽的小多肉、果園裡熟透的青蘋果、木盤上的抹茶大福",
+    "titleEn": "Green Apple and Matcha",
+    "titleZh": "青蘋果與花束小巷",
+    "storyEn": "Beside a clear courtyard stream, Leo rinsed fresh garden greens inside a smooth wooden basin while water sparkled around his wrists. Along the sunny lane corner just outside stood a cheerful little flower cart overflowing with daisies and lavender bundles. Up on the kitchen windowsill, tiny potted succulents soaked in the bright morning warmth. After finishing his chores, Leo sat happily by the open door to share ripe green orchard apples and soft matcha mochi arranged neatly on a carved wooden tray.",
+    "storyZh": "在清澈的庭院小溪旁，里歐把剛摘下的蔬菜放進光滑的木水盆裡清洗，水花在他的手腕周圍閃閃發光。就在外頭陽光灑落的巷弄轉角，停著一座可愛的花束小攤，裝滿了雛菊和薰衣草花束。廚房窗台上，幾盆小多肉植物正享受著溫暖的晨光。忙完家務後，里歐開心地坐在敞開的門邊，和大家分享擺在木盤上的熟透青蘋果與軟糯抹茶大福。",
+    "imagePath": "images/stories/story_116.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, bright refreshing spring morning light, rich background details, no text. Beside a clear stone-lined creek by a cottage kitchen garden sits a wooden basin filled with cool water and fresh greens. On the nearby sunlit cobblestone corner rests a charming wooden flower cart overflowing with colorful bouquets. Inside the open kitchen windowsill stand tiny potted succulents next to a carved wooden tray holding shiny ripe green apples and soft green matcha mochi sweets."
+  },
+  {
+    "id": 117,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      53,
+      54,
+      58,
+      62,
+      81
+    ],
+    "elementsSummary": "藍天下的白紙風車、露營燈旁的小木琴、河畔飛翔的白鷺鷥、霧中隱約的遠山影、雲海之上的小熱氣球",
+    "titleEn": "Pinwheels Above the Valley",
+    "titleZh": "霧山紙風車與熱氣球",
+    "storyEn": "Early morning hikers spread out on the grassy ridge overlooking distant misty peaks fading softly into the pale horizon. Beside a glowing camping lantern rested a tiny wooden kalimba, filling the quiet air with delicate bell-like notes. Nearby, a cheerful white paper pinwheel spun briskly against the wide cerulean sky. Down along the winding valley river, a graceful white egret glided silently above the reeds. Suddenly everyone pointed upward in wonder as a painted hot-air balloon drifted gently above the sea of clouds.",
+    "storyZh": "清晨的登山客在草坡山脊上歇息，遠眺霧中隱約的遠山輪廓慢慢淡入淡藍的天際線。一盞溫暖的露營燈旁放著小木琴，輕脆如鈴的音符在安靜的空氣中飄蕩。旁邊，一只輕巧的白紙風車在湛藍的天空下飛快旋轉。山下蜿蜒的河畔，一隻優雅的白鷺鷥正無聲飛越蘆葦叢。忽然大家驚喜地同時指向上方——一顆彩繪小熱氣球正緩緩漂浮在壯麗的雲海之上。",
+    "imagePath": "images/stories/story_117.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, expansive sunlit morning mountain sky, rich background details, no text. A breezy alpine meadow campsite overlooking distant misty blue mountain peaks and a white cloud sea. On a mossy log rest a softly glowing camp lantern and a small wooden kalimba beside a crisp white paper pinwheel spinning against the bright blue sky. Below near a winding silver river, a graceful white egret flies gently, while high above the cloud sea floats a colorful small hot-air balloon."
+  },
+  {
+    "id": 118,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      60,
+      67,
+      70,
+      80,
+      86
+    ],
+    "elementsSummary": "古老木門的黃銅鎖、屋簷下築巢的小燕、森林學校的黑板字、小鎮廣場的噴水池、陶藝師的轉盤釉色",
+    "titleEn": "The Potter and the Forest School",
+    "titleZh": "森林學校與陶藝師之門",
+    "storyEn": "Right across from the bubbling town square fountain stood a quiet workshop with an antique brass lock gleaming on its heavy oak door. Inside, a gentle potter spun wet clay upon a wooden wheel, brushing sky-blue glaze smoothly onto a tiny bowl. Above the doorway beneath the warm eaves, two swift swallows cared tirelessly for their neat mud nest. Just down the leafy path, the little forest school awaited tomorrow's students, with cheerful welcoming notes written across its dark green chalkboard.",
+    "storyZh": "正對著潺潺水聲的小鎮廣場噴水池，有一間安靜的手作工坊，厚重的古老木門上閃耀著黃銅鎖。屋裡，溫柔的陶藝師轉動著木製轉盤，把天藍色的釉彩均勻刷在一隻小碗上。門楣上方的溫暖屋簷下，兩隻輕快的小燕子正細心照顧著牠們整齊的泥巢。順著綠意盎然的小路往下走，小小的森林學校正靜靜等待明天的學生，深綠色的黑板上寫滿了親切的歡迎字樣。",
+    "imagePath": "images/stories/story_118.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm sunlit European-inspired storybook town lighting, rich background details, no text. A charming village square centered around a gentle stone water fountain. Opposite stands a sunlit studio with a carved old oak door featuring a shining brass lock and a tiny swallow nest tucked neatly under the tiled eaves. Through the wide open workshop window, a potter's wheel displays freshly glazed turquoise ceramic bowls. Nearby in an open timber pavilion sits a cozy forest school chalkboard with faint chalk doodles."
+  },
+  {
+    "id": 119,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      1,
+      14,
+      29,
+      71,
+      83
+    ],
+    "elementsSummary": "森林裡的煤炭精靈、黃昏郵筒與明信片、半夜亮著的街角燈、夜航船隻的綠信號、夜間電車的窗內燈",
+    "titleEn": "Night Express Mail",
+    "titleZh": "深夜電車與精靈郵差",
+    "storyEn": "When the bustling town finally turned quiet, the last night train rattled softly along the hill with warm golden light spilling from its windows. Beside the glowing street corner lamp stood the old dusk postbox, still holding one late postcard addressed across the sea. Down by the bay, a tiny ferry answered with a steady green harbor signal light. Before anyone noticed, two cheerful soot sprites hopped out quietly, carrying the forgotten postcard safely toward the night train's glowing mail car.",
+    "storyZh": "當熱鬧的小鎮終於安靜下來，末班夜間電車沿著山丘輕聲駛過，車窗灑出溫暖的金黃光芒。發光的街角路燈旁立著那座黃昏郵筒，裡面還留著一張要寄過大海的遲到明信片。山下的海灣邊，一艘小渡輪閃著穩定的綠色信號燈輕輕回應。在沒人注意的時候，兩隻開心的煤炭精靈悄悄跳了出來，小心捧著這張遺落的明信片，朝著夜間電車發光的郵政車廂奔去。",
+    "imagePath": "images/stories/story_119.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, whimsical twilight blue and warm golden lantern lighting, rich background details, no text. Along a quiet cobblestone hillside road at night, a glowing street corner lamp illuminates a vintage red postbox. Two adorable tiny black soot sprites carefully carry a cream postcard with a stamp along the curb toward a cozy glowing night train passing on an arched viaduct above the bay. In the misty harbor distance shines the soft green navigation light of a departing night ferry."
+  },
+  {
+    "id": 120,
+    "tier": "link",
+    "rewardCandies": 20,
+    "recipe": [
+      6,
+      17,
+      26,
+      47,
+      51
+    ],
+    "elementsSummary": "陽光灑落的麵包店、玻璃瓶裡的金平糖、茶壺冒起的白蒸氣、木架上的手繪茶碗、烤得香脆的蜂蜜餅",
+    "titleEn": "Afternoon Bakery Tea Party",
+    "titleZh": "麵包店裡的金平糖茶會",
+    "storyEn": "Every Friday at three, the sunlit corner bakery transformed into the warmest tiny tea parlor in town. On the round oak table sat a stout iron kettle sending gentle spirals of white steam up toward the ceiling. Nearby, a plate of crisp honey biscuits gleamed beside a clear glass jar filled with pastel star candies that sparkled like tiny jewels. Taking down two favorite hand-painted tea bowls from the wooden shelf, the baker poured fragrant amber tea and smiled, welcoming the peaceful weekend.",
+    "storyZh": "每個星期五下午三點，陽光灑落的街角麵包店就會變身為鎮上最溫暖的小小茶館。圓形橡木桌上放著胖胖的鐵茶壺，輕柔的白色蒸氣一路螺旋升向天花板。旁邊一盤香脆的蜂蜜餅金黃誘人，玻璃瓶裡的五彩金平糖更像小小寶石一樣閃閃發亮。麵包師傅從木架上取下兩只最愛的手繪茶碗，倒滿芬芳的琥珀色茶湯，微笑著迎接平靜的週末時光。",
+    "imagePath": "images/stories/story_120.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, rich warm golden afternoon sunbeams through leaded windows, rich background details, no text. Inside a beloved neighborhood corner bakery set up for a cozy Friday tea party. A round wooden table holds a steaming iron kettle, a plate of crisp golden honey biscuits, and a sparkling clear glass jar overflowing with pastel star candies. Against the paneled wall, open wooden shelves display delicate hand-painted ceramic tea bowls and freshly baked crusty loaves, warm nostalgic mood."
+  },
+  {
+    "id": 121,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      91,
+      4,
+      18,
+      44,
+      81
+    ],
+    "elementsSummary": "星空下的空中城堡（隱藏）、風車山丘的蒲公英、雲端飄過的白羽雀、閣樓裡的古老望遠鏡、雲海之上的小熱氣球",
+    "titleEn": "Above the Drifting Clouds",
+    "titleZh": "星空下尋找空中城堡",
+    "storyEn": "High on windmill hill, white dandelion seeds soared upward into the deep velvet evening sky. Peering closely through an antique brass telescope dragged outside from the attic, a young dreamer gasped at what waited far beyond the silver cloud sea. Floating silently among glittering stars rose the breathtaking sky castle, its ancient towers glowing softly in the moonlight. A painted hot-air balloon drifted nearby beneath a graceful white bird, as if inviting brave hearts to rise above the world and explore.",
+    "storyZh": "在風車山丘的高處，白色的蒲公英種子一路飄升進深絲絨般的夜空。透過從閣樓搬出來的古老黃銅望遠鏡仔細望去，年輕的夢想家驚訝得屏住了呼吸——在銀白色雲海的彼端、閃爍星辰之間，竟靜靜漂浮著一座令人嘆為觀止的空中城堡，古老的塔樓在月光下散發柔和光芒。一顆彩繪小熱氣球在優雅的白羽雀下方緩緩飄過，彷彿正邀請勇敢的心靈飛越世界去探索。",
+    "imagePath": "images/stories/story_121.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, awe-inspiring starry indigo night sky with luminous golden moonbeams, rich background details, no text. Atop a breezy grassy windmill hill covered in glowing white dandelion seeds sits an antique brass telescope pointed skyward. Above a magnificent swirling sea of clouds drifts a colossal ancient sky castle illuminated by starlight and soft castle lanterns. A delicate small hot-air balloon floats halfway up the sky while a luminous white bird glides gracefully past the clouds."
+  },
+  {
+    "id": 122,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      93,
+      10,
+      29,
+      76,
+      83
+    ],
+    "elementsSummary": "雲端疾馳的貓巴士（隱藏）、雨滴輕敲的玻璃窗、半夜亮著的街角燈、雨傘尖滴落的水珠、夜間電車的窗內燈",
+    "titleEn": "Catbus in the Rainy Night",
+    "titleZh": "雨夜街角的貓巴士奇遇",
+    "storyEn": "Raindrops tapped eagerly against the sleepy glass windowpane while midnight hush settled over the empty town. Down on the wet lane, a lone street corner lamp shone warmly on a traveler whose umbrella sent silver drops splashing onto the stones. Suddenly, bright warm lights flashed twice across the horizon—not from the ordinary night train passing smoothly along the bridge, but from a magnificent catbus racing joyfully across the clouds, grinning brightly as it whisked away into the starry rain.",
+    "storyZh": "雨滴急切地敲打著讓人想睡的玻璃窗，午夜的寂靜籠罩了空蕩蕩的小鎮。潮濕的小路上，街角那盞孤單的路燈溫暖照亮一位撐傘的旅人，晶亮的水珠正從傘尖滴落石板。忽然，天際線上閃過兩道明亮溫暖的燈光——那不是橋上平靜駛過的夜間電車，而是一輛宏偉的貓巴士正歡快地在雲端疾馳，咧著燦爛笑容飛快消失在星空細雨中。",
+    "imagePath": "images/stories/story_122.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, magical rainy night glowing with amber windows and misty streetlights, rich background details, no text. Seen past a rain-speckled glass windowpane looking out at a wet village road illuminated by a warm street corner lamp. A traveler holds an umbrella with water dripping from its tip, glancing upward in awe. While a cozy lit night train crosses a distant hill bridge, a giant grinning whimsical catbus with glowing yellow eyes leaps joyfully across the swirling night clouds overhead."
+  },
+  {
+    "id": 123,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      94,
+      1,
+      9,
+      16,
+      41
+    ],
+    "elementsSummary": "翡翠森的巨樹守護（隱藏）、森林裡的煤炭精靈、老樟樹下的木長椅、松林深處的小蘑菇、樹洞裡藏著的松果",
+    "titleEn": "Guardian of the Ancient Wood",
+    "titleZh": "翡翠森林的巨樹守護者",
+    "storyEn": "Deeper than any village map could reach lay the hushed heart of the emerald forest. Beside a mossy wooden bench beneath the ancient camphor canopy, clusters of tiny speckled mushrooms glowed softly along the roots. Inside a high dry tree hollow rested shiny pinecones treasured by woodland creatures, while playful soot sprites peeked shyly from behind the bark. Towering above them all stood the gentle giant guardian spirit of the emerald wood, quietly watching over every leaf, shadow, and wandering traveler.",
+    "storyZh": "在比任何村莊地圖都更深遠的地方，藏著翡翠森林寧靜的心臟。古老樟樹樹冠下的青苔木長椅旁，一小叢帶著斑點的小蘑菇沿著樹根微微發亮。高處乾燥的樹洞裡放著森林生物珍藏的閃亮松果，調皮的煤炭精靈也害羞地從樹皮後探出頭。在牠們所有人之上，高大溫柔的翡翠森林巨樹守護者靜靜佇立，默默守護著每一片樹葉、每一道光影，以及每一位迷途的旅人。",
+    "imagePath": "images/stories/story_123.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, luminous emerald green forest sunbeams, rich background details, no text. Deep within an ancient enchanted woodland, a towering moss-covered tree guardian spirit seamlessly merges with colossal roots and glowing canopy leaves. Around its base sit a weathered wooden bench, clusters of glowing tiny forest mushrooms, and a hollow trunk holding smooth pinecones. Cute playful tiny black soot sprites peek happily from the soft shadows beneath sun-drenched emerald ferns."
+  },
+  {
+    "id": 124,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      96,
+      5,
+      12,
+      25,
+      49
+    ],
+    "elementsSummary": "金光水面的神隱站（隱藏）、鐵道平交道的海風、海角燈塔的暖橘燈、小站月台的藍行李、小島岸邊的白貝殼",
+    "titleEn": "Golden Sea Train Stop",
+    "titleZh": "金光水面的神隱小站",
+    "storyEn": "As twilight turned the shallow bay into a mirror of liquid gold, a gentle sea breeze whispered through the quiet railway crossing along the shore. On a submerged wooden platform stood a traveler's neat blue suitcase beside a single pale white shell resting near the ripples. In the far distance, the cape lighthouse winked warmly with comforting orange light. Out of the shimmering sunset mist glided the silent train to the golden sea stop, ready to carry forgotten dreams gently home.",
+    "storyZh": "當暮色把淺淺的海灣染成一面液態黃金的鏡子，溫柔的海風輕聲吹過岸邊安靜的鐵道平交道。半浸在淺水中的木造月台上，放著一位旅人整齊的藍色行李箱，漣漪旁躺著一枚潔白的小貝殼。遙遠的天邊，海角燈塔閃著令人安心的暖橘色燈光。從波光粼粼的夕陽薄霧中，無聲駛來通往金光水面神隱站的列車，準備好溫柔載著遺忘的夢想回家。",
+    "imagePath": "images/stories/story_124.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, breathtaking mirrored golden sunset sea reflection, rich background details, no text. A serene magical railway crossing descending gently into ankle-deep glistening golden ocean water. A weathered wooden island station platform sits partially in the calm sea with a vintage blue suitcase resting on it and a smooth white seashell gleaming beside gentle ripples. On a distant rocky cape glows an orange lighthouse, while a softly lit train approaches across the glowing water horizon."
+  },
+  {
+    "id": 125,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      98,
+      11,
+      13,
+      50,
+      87
+    ],
+    "elementsSummary": "水晶湖底的星之鑰（隱藏）、田埂邊的螢火微光、山間小溪的紙船夢、山徑上的苔蘚石燈、清晨湖面的薄白霧",
+    "titleEn": "The Star Key in the Lake",
+    "titleZh": "水晶湖底的星之鑰",
+    "storyEn": "Soft dawn mist floated low across the crystal lake, revealing water so clear you could count every pale pebble below. Along the mountain trail, a mossy stone lantern illuminated a little white paper boat drifting gently downstream from the brook. Soft golden fireflies rose along the neighboring rice fields, guiding a young girl's eyes down past the shimmering ripples. Resting gracefully upon the lakebed shone the legendary star key, glowing gently like a fallen piece of midnight waiting to be remembered.",
+    "storyZh": "柔軟的薄白霧低低飄浮在水晶湖面上，湖水清澈得連水底每一顆淡色鵝卵石都能數清。沿著山徑，一座苔蘚石燈照亮了一艘從小溪溫柔漂來的小白紙船。柔和的金色螢火微光從鄰近的田埂升起，引導著女孩的目光穿過波光粼粼的漣漪往水底看去。傳說中的星之鑰正優雅地靜躺在湖底，像一塊落入人間的星夜碎片，溫柔地等待著被再次喚醒。",
+    "imagePath": "images/stories/story_125.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, ethereal dawn mist glowing with pale silver-blue and warm gold accents, rich background details, no text. Beside a tranquil mountain lake veiled in thin morning mist stands a mossy stone lantern along a grassy path where golden fireflies hover near rice field edges. A tiny white paper boat drifts out from a brook over extraordinarily clear turquoise-crystal water. Deep beneath the gentle ripples on the smooth lakebed glows an ornate shimmering golden star-shaped key."
+  },
+  {
+    "id": 126,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      91,
+      95,
+      97,
+      38,
+      81
+    ],
+    "elementsSummary": "星空下的空中城堡（隱藏）、流星雨下的魔女掃（隱藏）、太陽鳥與黃金之谷（隱藏）、傍晚雲層的玫瑰金、雲海之上的小熱氣球",
+    "titleEn": "Flight Across the Starlit Sky",
+    "titleZh": "流星雨下的天空大冒險",
+    "storyEn": "As rose-gold evening clouds faded slowly into twilight violet, the upper sky came alive with wonder. Far below the shimmering horizon floated a cheerful hot-air balloon sailing quietly across the endless sea of clouds. High above, a bright young witch raced happily past falling meteors on her wooden broom, waving toward the glowing towers of the sky castle. Leading the way through the silver starlight soared the golden sunbird, its magnificent wings scattering warm amber sparks across the breathless night.",
+    "storyZh": "當玫瑰金的傍晚雲層慢慢融入暮色紫羅蘭，高空之上頓時綻放出令人屏息的奇蹟。遠遠的雲海之下，一顆可愛的小熱氣球正安靜地在無邊的雲海上航行。高空中，一位開朗的年輕魔女騎著木掃帚歡快飛越墜落的流星雨，揮手向空中城堡發亮的塔樓致意。在銀色星光中領航的，是展翅翱翔的黃金太陽鳥，牠華麗的翅膀在屏息的夜空裡灑下點點溫暖的琥珀火花。",
+    "imagePath": "images/stories/story_126.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, grand sweeping cinematic sky palette of rose-gold fading into deep starry twilight, rich background details, no text. High above a vast sunlit cloud sea where a tiny colorful hot-air balloon drifts peacefully, a whimsical meteor shower streaks past a majestic floating sky castle. Across the center soars a small silhouette of a witch on her flying broomstick alongside a radiant golden sunbird with glowing feathered wings, warm magical sparks trailing across the clouds."
+  },
+  {
+    "id": 127,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      92,
+      96,
+      99,
+      12,
+      66
+    ],
+    "elementsSummary": "月光海上的幽靈船（隱藏）、金光水面的神隱站（隱藏）、永恆之風的玻璃島（隱藏）、海角燈塔的暖橘燈、沙灘寫下的小問候",
+    "titleEn": "Voyage to the Glass Isle",
+    "titleZh": "月光海與玻璃島之約",
+    "storyEn": "On the edge of a quiet sandy shore, a gentle greeting written on the beach shimmered under the pale moonlight as waves rolled slowly past. Far across the bay, the cape lighthouse turned its warm orange beam toward the horizon where legends met. Gliding silently over the mirror-like water passed the mysterious moonlit sea ship, sailing right past the glowing golden sea train stop. Ahead rose the sparkling cliffs of the glass isle of eternal wind, whispering welcome to every curious dreamer.",
+    "storyZh": "在安靜沙灘的邊緣，一行寫在沙灘上的小問候在淡月光下微微閃爍，海浪緩緩沖過。海灣遠方，海角燈塔將溫暖的橘色光束轉向傳說交會的天際線。神秘的月光幽靈船正無聲滑過如鏡的海面，緩緩經過閃著金光的神隱小站。前方，永恆之風的玻璃島巍然聳立，晶瑩的懸崖在夜色中閃耀，輕聲向每一位充滿好奇心的夢想家說著歡迎。",
+    "imagePath": "images/stories/story_127.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, breathtaking mystical moonlit ocean blended with golden sunset remnants, rich background details, no text. From a quiet sandy cove beach with gentle wave-drawn greetings in the foreground, a rocky cape lighthouse beams warm orange light across a mirrored shimmering sea. A majestic softly glowing phantom sailing ship glides peacefully past a half-submerged golden sea train station toward a breathtaking crystalline glass island rising among swirling silver winds on the horizon."
+  },
+  {
+    "id": 128,
+    "tier": "collector",
+    "rewardCandies": 50,
+    "recipe": [
+      93,
+      94,
+      100,
+      17,
+      48
+    ],
+    "elementsSummary": "雲端疾馳的貓巴士（隱藏）、翡翠森的巨樹守護（隱藏）、吉卜力夢幻全滿星（隱藏）、玻璃瓶裡的金平糖、雨後天邊的雙彩虹",
+    "titleEn": "The Studio Dream Finale",
+    "titleZh": "吉卜力夢幻全滿星慶典",
+    "storyEn": "After the final gentle shower cleared the valley, a brilliant double rainbow arched proudly above the ancient green hills. Deep beneath the luminous emerald canopy stood the towering tree guardian spirit, smiling warmly as tiny sparkles drifted down like summer snow. Suddenly, the great catbus bounded gracefully from behind the bright rainbow, carrying a gleaming glass jar overflowing with sweet star candies. Above them all shone the grand dream finale crown of stars, celebrating every story, lesson, and joyful memory collected.",
+    "storyZh": "當最後一場細雨洗淨山谷，一道燦爛的雙彩虹驕傲地橫跨在翠綠的古老山丘上。發光的翡翠樹冠深處，高大的巨樹守護者微笑佇立，點點微光像夏雪般輕柔飄落。忽然，偉大的貓巴士優雅地從明亮的彩虹後躍出，帶著一瓶閃閃發光、裝滿甜蜜金平糖的玻璃瓶。在所有人頭頂上，吉卜力夢幻全滿星的璀璨星冠光芒萬丈，溫柔慶祝你所收集的每一個故事、每一次學習與每一段快樂回憶。",
+    "imagePath": "images/stories/story_128.png",
+    "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, radiant joyful finale golden hour lighting after rain, rich background details, no text. A sweeping magical valley crowned by a vivid glowing double rainbow arching across bright watercolor clouds. In the foreground meadow sits an ornate clear glass jar shimmering with rainbow star candies. Behind rises the colossal benevolent emerald tree guardian spirit of the forest, while the grinning catbus leaps gracefully along a glowing rainbow trail beneath a radiant floating crown of golden dream stars."
+  }
+]

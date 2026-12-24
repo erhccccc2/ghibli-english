@@ -2007,6 +2007,269 @@
       .col-name { font-size: 0.68rem; }
     }
 
+    /* Writing Challenge Station (4-Page Building Blocks) */
+    .writing-topic-banner {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--forest-soft), var(--sun-soft));
+      border: 1px solid rgba(74, 124, 89, 0.24);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .writing-stepper {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .step-tab {
+      padding: 8px 4px;
+      border-radius: 12px;
+      background: var(--paper-tint);
+      border: 1px solid var(--border);
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      text-align: center;
+      transition: all 0.16s ease;
+    }
+
+    .step-tab.active {
+      background: linear-gradient(135deg, var(--forest), var(--sky));
+      color: #fff;
+      border-color: var(--forest-dark);
+      box-shadow: 0 3px 10px rgba(74, 124, 89, 0.25);
+    }
+
+    .step-tab.done:not(.active) {
+      background: var(--forest-soft);
+      color: var(--forest-dark);
+      border-color: rgba(74, 124, 89, 0.3);
+    }
+
+    .step-tab:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .writing-page { display: none; animation: fadeUp 0.24s ease; }
+    .writing-page.active { display: block; }
+
+    .w-card {
+      padding: 15px;
+      border-radius: var(--radius-md);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .w-word-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--sun-soft);
+      color: #5C4109;
+      border: 1px solid rgba(232, 185, 96, 0.55);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .w-word-chip:hover { background: #F5E1AF; }
+
+    .w-example {
+      font-size: 0.86rem;
+      color: var(--forest-dark);
+      background: var(--paper-card);
+      padding: 8px 11px;
+      border-radius: 10px;
+      border-left: 3px solid var(--sky);
+      line-height: 1.5;
+    }
+
+    .w-input-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
+
+    .w-textarea {
+      flex: 1;
+      width: 100%;
+      min-height: 68px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--paper-card);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      color: var(--ink);
+      resize: vertical;
+      outline: none;
+    }
+
+    .w-textarea:focus {
+      border-color: var(--forest);
+      box-shadow: 0 0 0 3px rgba(74, 124, 89, 0.14);
+    }
+
+    .w-feedback {
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: var(--forest-soft);
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      font-size: 0.84rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .w-block-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 4px;
+    }
+
+    .w-block-chip {
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: var(--paper-card);
+      border: 1px dashed var(--sky);
+      font-size: 0.85rem;
+      color: var(--forest-dark);
+      font-weight: 600;
+    }
+
+    .mood-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .mood-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--paper-card);
+      border: 2px solid var(--border);
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .mood-card.active {
+      background: linear-gradient(145deg, #EEF6F0, #FBF4DE);
+      border-color: var(--forest);
+      box-shadow: 0 4px 12px rgba(74, 124, 89, 0.16);
+    }
+
+    .mood-title { font-size: 0.88rem; font-weight: 700; color: var(--forest-dark); }
+    .mood-desc { font-size: 0.76rem; color: var(--ink-muted); margin-top: 3px; line-height: 1.45; }
+
+    .word-count-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .report-hero {
+      padding: 18px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #FBF4DE 0%, #E7F2EA 100%);
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .report-stat-val { font-size: 1.15rem; font-weight: 700; color: var(--forest-dark); }
+    .report-stat-lbl { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+
+    .compare-box {
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--paper-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Duplicate Card 5-for-1 Exchange Box inside Gacha Page */
+    .dup-exchange-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255, 252, 247, 0.9);
+      border: 1.5px dashed rgba(138, 94, 8, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      text-align: left;
+    }
+
+    .dup-meta {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .pity-highlight {
+      color: #8A4A00;
+      font-weight: 700;
+      background: var(--sun-soft);
+      padding: 2px 7px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 2px;
+    }
+
+    .btn-dup-exchange {
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #D99B2B, #E8B960);
+      color: #3D2B08;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid #B87E16;
+      box-shadow: 0 3px 10px rgba(217, 155, 43, 0.28);
+      white-space: nowrap;
+    }
+
+    .btn-dup-exchange:disabled {
+      background: #DFD8CA;
+      color: #8A8376;
+      border-color: #CEC6B7;
+      box-shadow: none;
+    }
+
+    @media (max-width: 680px) {
+      .mood-grid { grid-template-columns: 1fr; }
+      .writing-stepper { gap: 4px; }
+      .step-tab { font-size: 0.69rem; padding: 7px 2px; }
+      .report-hero { grid-template-columns: 1fr; }
+      .dup-exchange-box { flex-direction: column; align-items: stretch; text-align: center; }
+    }
+
     /* Active card highlight during 🎧 Vocab Playlist */
     .flip-card.playing-now .flip-face {
       border-color: var(--sun);
@@ -2585,6 +2848,121 @@
       .msg-row { max-width: 94%; }
       #panel-vocab { padding-bottom: 100px; }
     }
+
+    /* === V4: Multi-Sentence, Writing History & 28-Card Story Gallery === */
+    .ex-rotate-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-top: 6px;
+    }
+    .btn-next-ex {
+      font-size: 0.72rem; font-weight: 700; color: var(--sky);
+      background: rgba(107, 162, 146, 0.14); border: 1px solid rgba(107, 162, 146, 0.35);
+      border-radius: 999px; padding: 3px 9px; cursor: pointer; transition: 0.15s ease;
+    }
+    .btn-next-ex:hover { background: rgba(107, 162, 146, 0.24); }
+    .ex-counter-pill { font-size: 0.68rem; color: var(--ink-muted); font-weight: 700; }
+
+    .w-round-badge {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 0.73rem; font-weight: 700; color: var(--forest-dark);
+      background: var(--forest-soft); border: 1px solid rgba(74, 124, 89, 0.25);
+      padding: 3px 9px; border-radius: 999px; margin-bottom: 4px;
+    }
+    .w-history-card {
+      background: #FFFDF8; border: 1px solid rgba(74, 124, 89, 0.2);
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 10px;
+      text-align: left;
+    }
+    .w-history-meta {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      font-size: 0.75rem; font-weight: 700; color: var(--sky); margin-bottom: 6px;
+    }
+    .w-history-sec {
+      margin-top: 8px; padding: 8px 10px; border-radius: 10px;
+      background: rgba(249, 246, 240, 0.9); font-size: 0.82rem; line-height: 1.5;
+    }
+
+    /* Gallery Tabs */
+    .gallery-tabs {
+      display: flex; gap: 8px; margin: 12px 0 10px; flex-wrap: wrap;
+    }
+    .gallery-tab-btn {
+      flex: 1; min-width: 140px; padding: 9px 12px; border-radius: 12px;
+      border: 1px solid rgba(74, 124, 89, 0.25); background: #FFFDF8;
+      font-family: inherit; font-size: 0.85rem; font-weight: 700; color: var(--ink-muted);
+      cursor: pointer; transition: 0.18s ease;
+    }
+    .gallery-tab-btn.active {
+      background: linear-gradient(135deg, var(--forest), #3B6648);
+      color: #fff; border-color: transparent; box-shadow: 0 4px 10px rgba(74, 124, 89, 0.22);
+    }
+
+    /* Story Cards Grid */
+    .story-section-head {
+      margin: 14px 0 8px; font-size: 0.92rem; font-weight: 700; color: var(--forest-dark);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .story-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;
+    }
+    .story-card {
+      position: relative; border-radius: 16px; padding: 12px 10px;
+      border: 1.5px solid rgba(74, 124, 89, 0.2); background: #F5F2EA;
+      display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .story-card.unlocked {
+      background: linear-gradient(155deg, #FFFDF8, #EDF5EF);
+      border-color: rgba(74, 124, 89, 0.42); cursor: pointer;
+    }
+    .story-card.unlocked.collector {
+      background: linear-gradient(155deg, #FFFBE8, #F8E5A8);
+      border-color: #D49B27;
+      box-shadow: 0 4px 14px rgba(212, 155, 39, 0.2);
+    }
+    .story-card.unlocked:hover { transform: translateY(-2px); box-shadow: 0 8px 18px rgba(45, 58, 46, 0.12); }
+    .story-card.locked.collector {
+      background: linear-gradient(155deg, #F8F3E1, #EFE6C8);
+      border-color: rgba(212, 155, 39, 0.35);
+    }
+    .story-dots { display: flex; gap: 5px; justify-content: center; margin-top: 2px; }
+    .story-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #C8CBC4; display: inline-block;
+    }
+    .story-dot.owned { background: #4A7C59; box-shadow: 0 0 0 2px rgba(74,124,89,0.2); }
+    .story-recipe-nums {
+      font-size: 0.67rem; color: var(--ink-muted); font-weight: 700; line-height: 1.3;
+    }
+    .story-reward-pill {
+      font-size: 0.66rem; font-weight: 700; padding: 2px 7px; border-radius: 999px;
+      background: rgba(232, 185, 96, 0.28); color: #6B4D0C;
+    }
+    .story-thumb-wrap {
+      width: 100%; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
+      background: linear-gradient(135deg, #DCECE0, #F7EDD0); position: relative;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(74, 124, 89, 0.2);
+    }
+    .story-thumb-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .story-img-fallback {
+      position: absolute; inset: 0; padding: 14px;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(145deg, #E2F0E5 0%, #FBF0D3 55%, #DCECEB 100%);
+      color: var(--forest-dark); text-align: center;
+    }
+    .story-ing-row {
+      display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin: 10px 0;
+    }
+    .story-ing-pill {
+      font-size: 0.72rem; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+      background: var(--forest-soft); color: var(--forest-dark); border: 1px solid rgba(74,124,89,0.22);
+    }
+    .story-read-box {
+      text-align: left; background: #FFFDF8; border: 1px solid rgba(74,124,89,0.2);
+      border-radius: 14px; padding: 12px 14px; margin-top: 8px;
+    }
+    .story-read-en { font-size: 0.92rem; line-height: 1.65; color: #2D3A2E; font-weight: 600; margin-bottom: 8px; }
+    .story-read-zh { font-size: 0.86rem; line-height: 1.65; color: #546155; }
+
   </style>
 </head>
 <body>
@@ -2635,7 +3013,7 @@
           <span class="lamp" id="lamp-vocab" title="生字卡打卡">字</span>
           <span class="lamp" id="lamp-grammar" title="核心句子打卡">句</span>
           <span class="lamp" id="lamp-reading" title="短文閱讀打卡">文</span>
-          <span class="lamp" id="lamp-chat" title="夥伴聊天打卡">聊</span>
+          <span class="lamp" id="lamp-chat" title="作文挑戰站打卡">寫</span>
         </div>
         <span id="growth-vocab-text">📚 累積掌握 0 字</span>
         <button type="button" class="candy-gacha-btn" id="btn-open-gacha">🍬 <span id="growth-stars-text">0</span> 顆｜🎁 抽卡圖鑑 ▸</button>
@@ -2645,7 +3023,7 @@
     <!-- Hero Illustration Card -->
     <section class="hero" aria-label="今日課程主題">
       <div class="hero-img-wrap">
-        <img id="hero-image" class="hero-img" src="" alt="Ghibli watercolor lesson illustration">
+        <img id="hero-image" class="hero-img" src="user_uploaded_files/ttl=63d/tool_generated/watermarked_img_1890749188531212241.jpg" alt="Ghibli watercolor lesson illustration">
         <div class="hero-scrim">
           <div class="hero-badges">
             <span class="pill pill-sun" id="hero-theme-tag">☕ 生活與自然</span>
@@ -2683,7 +3061,7 @@
         <span>📖</span><span>短文閱讀</span>
       </button>
       <button class="tab-btn" role="tab" aria-selected="false" data-tab="chat">
-        <span>💬</span><span>夥伴聊天</span>
+        <span>✍️</span><span>作文站</span>
       </button>
     </nav>
 
@@ -2891,61 +3269,109 @@
       </div>
     </section>
 
-    <!-- SYSTEM 4A: Ghibli Partner Chat (Slim Cantonese-Guided Beginner Mode) -->
+    <!-- SYSTEM 4: 4-Page Building-Block Writing Challenge Station -->
     <section class="tab-panel" id="panel-chat" role="tabpanel" style="padding-bottom:110px;">
       <div class="section-card">
-        <div class="chat-status-bar">
-          <div class="chat-progress-pill" id="chat-turn-progress">💬 進度：0 / 5 回合</div>
-          <button type="button" class="btn-chat-notes" id="btn-go-chat-notes">
-            <span>📋 改錯筆記與總結 ➔</span>
-            <span class="summary-dot" aria-hidden="true"></span>
-          </button>
-        </div>
-
-        <div class="chat-persona" style="padding:10px 12px;margin-bottom:10px;">
-          <div class="persona-avatar" id="persona-avatar" style="width:40px;height:40px;font-size:1.35rem;">🍵</div>
-          <div style="flex:1;min-width:0;">
-            <div style="font-weight:700;color:var(--forest-dark);font-size:0.95rem;" id="persona-name">Mina · 森林茶屋店長</div>
-            <div style="font-size:0.76rem;color:var(--ink-muted);">容許中英夾雜！廣東話溫柔陪練，每次只問 1 條簡單英文問題。</div>
+        <div class="writing-topic-banner">
+          <div style="flex:1;min-width:180px;">
+            <div class="w-round-badge" id="writing-round-badge">今日進度：0 / 2 次 · 第 1 回合</div>
+            <div style="font-size:0.74rem;font-weight:700;color:var(--sky);">✍️ 本週輕鬆小主題</div>
+            <div style="font-size:0.98rem;font-weight:700;color:var(--forest-dark);" id="writing-weekly-topic">載入主題中...</div>
           </div>
-          <button class="btn-ghost" id="btn-clear-chat" style="padding:5px 9px;font-size:0.72rem;">新話題</button>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
+            <button type="button" class="btn-ghost" id="btn-writing-new-topic" style="padding:6px 10px;font-size:0.75rem;">🔄 換新題目</button>
+          </div>
         </div>
 
-        <div class="chat-messages" id="chat-messages" style="height:360px;"></div>
+        <div class="writing-stepper" role="tablist" aria-label="作文挑戰站步驟">
+          <button type="button" class="step-tab active" data-wstep="1" id="wstep-btn-1">Step 1<br>照樣造句</button>
+          <button type="button" class="step-tab" data-wstep="2" id="wstep-btn-2">Step 2<br>生活短句</button>
+          <button type="button" class="step-tab" data-wstep="3" id="wstep-btn-3">Step 3<br>自由微寫作</button>
+          <button type="button" class="step-tab" data-wstep="4" id="wstep-btn-4">第 4 頁<br>整合報告</button>
+        </div>
 
-        <!-- Single-row Horizontal Scrollable Hints & Useful Vocab Strip -->
-        <div class="chat-scroll-strip" id="chat-scroll-strip" aria-label="廣東話提示與實用生字"></div>
+        <!-- Step 1: 照樣造句 (2 題 · 每題 5 粒糖 = 共 10 粒) -->
+        <div class="writing-page active" id="writing-page-1">
+          <div style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">根據本週學過的生字「照板煮碗」造 2 句短句（每題 5 粒糖，共 10 粒）。</div>
+          <div id="w-step1-list"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;">
+            <button type="button" class="btn-primary" id="btn-w-check-step1">✨ 檢查並領取 10 粒糖</button>
+            <button type="button" class="btn-sun" id="btn-w-to-step2" style="display:none;">前往 Step 2 ➔</button>
+          </div>
+        </div>
 
-        <form class="chat-input-row" id="chat-form">
-          <input type="text" class="chat-input" id="chat-input" placeholder="打英文或中英夾雜都可以，亦可以撳右邊咪講..." autocomplete="off">
-          <button type="button" class="chat-mic-btn" id="btn-chat-mic" title="語音輸入轉文字">🎙️</button>
-          <button type="submit" class="btn-primary" id="chat-send-btn" style="padding:10px 15px;">傳送</button>
-        </form>
+        <!-- Step 2: 生活創作短句 (10 粒糖) -->
+        <div class="writing-page" id="writing-page-2">
+          <div class="w-card">
+            <div style="font-size:0.78rem;font-weight:700;color:var(--sky);">生活輕鬆小題目</div>
+            <div style="font-size:0.98rem;font-weight:700;color:var(--forest-dark);" id="w-step2-prompt">...</div>
+            <div style="font-size:0.8rem;color:var(--ink-muted);">點擊下方今日生字可聽發音（用上 1～2 個即可，零壓力！）：</div>
+            <div style="display:flex;flex-wrap:wrap;gap:7px;" id="w-step2-words"></div>
+            <div class="w-input-row" style="margin-top:4px;">
+              <textarea class="w-textarea" id="w-step2-input" placeholder="寫 1～2 句簡單生活英文短句..."></textarea>
+              <button type="button" class="chat-mic-btn" data-wmic="w-step2-input" title="語音輸入">🎙️</button>
+            </div>
+            <div class="w-feedback" id="w-step2-feedback" style="display:none;"></div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:8px;">
+            <button type="button" class="btn-ghost" data-wstep="1">⬅ 回 Step 1</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="btn-primary" id="btn-w-check-step2">✨ 提交短句並領取 10 粒糖</button>
+              <button type="button" class="btn-sun" id="btn-w-to-step3" style="display:none;">前往 Step 3 ➔</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 3: 自由微寫作 (按今日心情二選一) -->
+        <div class="writing-page" id="writing-page-3">
+          <div class="w-card">
+            <div style="font-size:0.8rem;font-weight:700;color:var(--forest-dark);">🧱 積木輔助區（剛才寫好或修正後的句子）</div>
+            <div style="font-size:0.78rem;color:var(--ink-muted);" id="w-step3-guide-tip">試下將下面幾塊積木串埋一齊，加句感受就完成今日微寫作！</div>
+            <div class="w-block-list" id="w-step3-blocks"></div>
+          </div>
+
+          <div class="mood-grid">
+            <button type="button" class="mood-card active" id="mood-card-A">
+              <div class="mood-title">🍃 選項 A：輕鬆保底（10 粒糖）</div>
+              <div class="mood-desc">只寫 2～3 句超短句（目標約 15–25 字），把 Step 1 & 2 串起來就完成！</div>
+            </button>
+            <button type="button" class="mood-card" id="mood-card-B">
+              <div class="mood-title">🌟 選項 B：小小挑戰（20 粒糖）</div>
+              <div class="mood-desc">用簡單連接詞（<code>and</code>, <code>because</code>, <code>so</code>）寫 3～4 句超短日記（目標約 25–35 字）。</div>
+            </button>
+          </div>
+
+          <div class="w-card">
+            <div class="w-input-row">
+              <textarea class="w-textarea" id="w-step3-input" style="min-height:110px;" placeholder="把上面的積木句子串起來寫在這裡..."></textarea>
+              <button type="button" class="chat-mic-btn" data-wmic="w-step3-input" title="語音輸入">🎙️</button>
+            </div>
+            <div class="word-count-bar">
+              <span id="w-step3-wc">目前 0 字</span>
+              <span id="w-step3-target">目標：15–25 字</span>
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:8px;">
+            <button type="button" class="btn-ghost" data-wstep="2">⬅ 回 Step 2</button>
+            <button type="button" class="btn-primary" id="btn-w-submit-step3">🎉 完成微寫作並查看整合報告</button>
+          </div>
+        </div>
+
+        <!-- Step 4: 作文挑戰站整合報告 -->
+        <div class="writing-page" id="writing-page-4">
+          <div id="w-report-content"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;">
+            <button type="button" class="btn-ghost" data-wstep="3">⬅ 回 Step 3 修改</button>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-ghost" id="btn-w-copy-report">📋 一鍵複製整份報告</button><button type="button" class="btn-primary" id="btn-w-round2" style="display:none;">🚀 開始今日第 2 次全新挑戰</button><button type="button" class="btn-sun" id="btn-w-retry-new">🔄 再挑戰一題（換新題目）</button></div>
+          </div>
+        </div>
 
         <div class="speech-unsup-note">（此瀏覽器環境不支援語音輸入，已自動隱藏麥克風按鈕，可直接使用鍵盤打字）</div>
-        <div id="chat-api-hint" style="display:none;margin-top:8px;font-size:0.8rem;color:var(--ink-muted);text-align:center;">
-          尚未設定 Gemini API Key，聊天室目前處於離線示範模式。
-          <button type="button" id="chat-open-settings" style="color:var(--forest);font-weight:700;text-decoration:underline;margin-left:4px;">立即設定</button>
-        </div>
       </div>
     </section>
 
-    <!-- SYSTEM 4B: Standalone Chat Notes & 5-Turn Summary Page (not in top nav) -->
-    <section class="tab-panel" id="panel-chat-notes" role="tabpanel" style="padding-bottom:110px;">
-      <div class="back-bar" style="gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn-ghost" id="btn-back-chat">⬅ 返回聊天室</button>
-        <button type="button" class="btn-ghost" id="btn-reset-chat-topic">🔄 開始全新話題（重置回合數）</button>
-      </div>
-      <div class="section-card">
-        <div class="summary-card" id="chat-summary-card">
-          <div style="font-weight:700;color:var(--forest-dark);font-size:1rem;">📋 5 回合學習小總結卡</div>
-          <div class="summary-text" id="chat-summary-content">再聊 5 句就會自動生成本輪廣東話體檢報告喔！</div>
-        </div>
-
-        <h3 class="deep-section-title" style="margin-top:6px;">📝 本輪逐句改錯與地道表達紀錄簿</h3>
-        <div id="chat-notes-list"></div>
-      </div>
-    </section>
     <!-- STANDALONE PAGE: 📚 我的歷史生字庫 -->
     <section class="tab-panel" id="panel-vocab-history" role="tabpanel" style="padding-bottom:110px;">
       <div class="back-bar">
@@ -3003,26 +3429,56 @@
               👑 豪華八連抽（100 顆）<span class="gacha-short-hint" id="hint-draw-8">➔ 抽 8 張</span>
             </button>
           </div>
-          <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:10px;">
-            機率說明：傳說隱藏卡（#091–#100）0.05% · 一般卡（#001–#090）99.95% · 同池已擁有卡重複機率 50%
+          <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:10px;line-height:1.5;">
+            機率說明：傳說隱藏卡（#091–#100）0.05%（全滿前優先不重複）· 一般卡（#001–#090）99.95%（重複率 50%，連 2 次重複後第 3 次必出新卡）
+          </div>
+
+          <div class="dup-exchange-box">
+            <div class="dup-meta">
+              <div>♻️ 重複卡累積：<strong id="dup-count-label">0 / 5 張</strong></div>
+              <div id="pity-status-label">距離保底新卡還差：2 抽</div>
+            </div>
+            <button type="button" class="btn-dup-exchange" id="btn-dup-exchange" disabled>扣 5 張換必出新卡</button>
           </div>
         </div>
 
         <details class="candy-guide-details" id="candy-guide-details">
           <summary>
-            <span>🍬 如何獲得更多金平糖？（每日最多 50 顆）</span>
+            <span>🍬 如何獲得更多金平糖？（作文站每日 2 次最高 60～80 顆＋聯動故事獎勵）</span>
             <span style="font-size:0.76rem;color:var(--ink-muted);">點我展開 ▾</span>
           </summary>
           <div class="candy-guide-list" id="candy-guide-list"></div>
         </details>
 
-        <div class="section-head" style="margin-bottom:6px;">
-          <div>
-            <h2 class="section-title" id="collection-progress-title">📖 我的收藏圖鑑（已收集 0 / 100 張｜隱藏卡 0 / 10 張）</h2>
-            <p class="section-desc">點擊已解鎖的卡片可以放大欣賞詳細意境。</p>
-          </div>
+        <div class="gallery-tabs" role="tablist" aria-label="圖鑑切換">
+          <button type="button" class="gallery-tab-btn active" id="gtab-base" data-gtab="base">📖 基礎圖鑑（100 張）</button>
+          <button type="button" class="gallery-tab-btn" id="gtab-stories" data-gtab="stories">✨ 聯動故事館（<span id="story-unlocked-count">0</span> / 28）</button>
         </div>
-        <div class="collection-grid" id="collection-grid"></div>
+
+        <div id="gacha-view-base">
+          <div class="section-head" style="margin-bottom:6px;">
+            <div>
+              <h2 class="section-title" id="collection-progress-title">📖 我的收藏圖鑑（已收集 0 / 100 張｜隱藏卡 0 / 10 張）</h2>
+              <p class="section-desc">點擊已解鎖的卡片可以放大欣賞詳細意境。</p>
+            </div>
+          </div>
+          <div class="collection-grid" id="collection-grid"></div>
+        </div>
+
+        <div id="gacha-view-stories" style="display:none;">
+          <p class="section-desc" style="margin-bottom:6px;">集齊故事卡所需的 5 張基礎卡片，系統會自動合成解鎖並加發糖果獎勵（一般 +20 顆 / 珍藏 +50 顆）。</p>
+          <div class="story-section-head">
+            <span>🌿 物語聯動卡（#101–#120 · 解鎖送 20 糖）</span>
+            <span style="font-size:0.78rem;color:var(--ink-muted);" id="story-link-count">0 / 20</span>
+          </div>
+          <div class="story-grid" id="story-grid-link"></div>
+
+          <div class="story-section-head" style="margin-top:18px;">
+            <span>👑 珍藏聯動卡（#121–#128 · 解鎖送 50 糖）</span>
+            <span style="font-size:0.78rem;color:var(--ink-muted);" id="story-collector-count">0 / 8</span>
+          </div>
+          <div class="story-grid" id="story-grid-collector"></div>
+        </div>
       </div>
     </section>
   </main>
@@ -3041,6 +3497,24 @@
   <!-- Card Detail Modal -->
   <div class="overlay" id="card-detail-modal" role="dialog" aria-modal="true">
     <div class="modal-card" style="max-width:360px;text-align:center;" id="card-detail-body"></div>
+  </div>
+
+
+  <!-- Writing History Report Library Modal -->
+  <div class="overlay" id="writing-history-modal" role="dialog" aria-modal="true" aria-labelledby="writing-history-title">
+    <div class="modal-card" style="max-width:620px;max-height:84vh;overflow-y:auto;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+        <h2 class="modal-title" id="writing-history-title" style="margin:0;">📚 歷史整合報告庫</h2>
+        <button type="button" class="btn-ghost" id="btn-close-writing-history" style="padding:5px 10px;font-size:0.8rem;">關閉</button>
+      </div>
+      <p class="section-desc" style="margin-bottom:10px;">依日期完整保存你每一次（第 1 次 / 第 2 次）的作文挑戰整合報告。</p>
+      <div id="writing-history-list"></div>
+    </div>
+  </div>
+
+  <!-- Linked Story Detail / Unlock Celebration Modal (Pure reading, no audio button) -->
+  <div class="overlay" id="story-detail-modal" role="dialog" aria-modal="true" aria-labelledby="story-modal-title">
+    <div class="modal-card" style="max-width:520px;max-height:86vh;overflow-y:auto;text-align:center;" id="story-detail-body"></div>
   </div>
 
   <!-- Floating Wooden Speech Control Bar -->
@@ -3162,6 +3636,12 @@
         REWARD_PREFIX: "ghibli_rewards_",
         CHALLENGE_HISTORY: "challenge_history",
         COLLECTED_CARDS: "collected_cards",
+        DUP_COUNT: "ghibli_dup_count",
+        DUP_STREAK: "ghibli_dup_streak",
+        UNLOCKED_STORIES: "ghibli_unlocked_stories",
+        MULTI_SENTENCES: "ghibli_multi_sentences_v1",
+        WRITING_REPORTS: "writing_reports_history",
+        WRITING_PREFIX: "ghibli_writing_",
         LESSON_PREFIX: "ghibli_lesson_",
         CHAT_PREFIX: "ghibli_chat_v2_",
         ACCENT: "ghibli_accent",
@@ -3494,8 +3974,19 @@
         challengeHistory: [],
         collectedCards: {},
         hVocabFilter: "all",
-        dailyRewards: { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, grandSlam: false },
-        flippedToday: new Set()
+        dailyRewards: { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, wStep1: false, wStep2: false, wStep3Awarded: 0, grandSlam: false },
+        flippedToday: new Set(),
+        dupCount: 0,
+        dupStreak: Number(storageGet(STORAGE_KEYS.DUP_STREAK) || 0) || 0,
+        unlockedStories: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.UNLOCKED_STORIES) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
+        multiSentences: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.MULTI_SENTENCES) || "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } })(),
+        writingReports: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.WRITING_REPORTS) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
+        vocabExIndex: {},
+        storiesCatalog: [],
+        pendingStoryUnlocks: [],
+        galleryTab: "base",
+        writingStep: 1,
+        writing: null
       };
 
       // Load weak_vocab, weak_streaks & growth safely
@@ -3528,6 +4019,10 @@
         const cc = JSON.parse(storageGet(STORAGE_KEYS.COLLECTED_CARDS, "{}"));
         if (cc && typeof cc === "object" && !Array.isArray(cc)) state.collectedCards = cc;
       } catch (e) { state.collectedCards = {}; }
+
+      // Load dupCount & dupStreak safely (backward compatible with old saves -> default 0)
+      try { state.dupCount = Math.max(0, Number(storageGet(STORAGE_KEYS.DUP_COUNT, "0")) || 0); } catch (e) { state.dupCount = 0; }
+      try { state.dupStreak = Math.max(0, Number(storageGet(STORAGE_KEYS.DUP_STREAK, "0")) || 0); } catch (e) { state.dupStreak = 0; }
 
       // Load learned vocab safely
       try {
@@ -3968,13 +4463,16 @@ Constraints:
               grammar: !!rw.grammar,
               reading: !!rw.reading,
               chat5: !!rw.chat5,
+              wStep1: !!rw.wStep1,
+              wStep2: !!rw.wStep2,
+              wStep3Awarded: Number(rw.wStep3Awarded) || 0,
               grandSlam: !!rw.grandSlam
             };
           } else {
-            state.dailyRewards = { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, grandSlam: false };
+            state.dailyRewards = { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, wStep1: false, wStep2: false, wStep3Awarded: 0, grandSlam: false };
           }
         } catch (e) {
-          state.dailyRewards = { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, grandSlam: false };
+          state.dailyRewards = { vocabCards: false, quizAwarded: 0, grammar: false, reading: false, chat5: false, wStep1: false, wStep2: false, wStep3Awarded: 0, grandSlam: false };
         }
       }
 
@@ -3988,6 +4486,7 @@ Constraints:
         storageSet(STORAGE_KEYS.GROWTH, JSON.stringify(state.growth));
         renderGrowthStrip();
         renderCandyGuide();
+        renderStoryGallery();
         showToast(`🍬 +${amount} 顆金平糖！${reasonText}`, 3400);
       }
 
@@ -4026,10 +4525,8 @@ Constraints:
           state.dailyRewards.reading = true;
           saveDailyRewards();
           awardCandies(5, "完成短文閱讀");
-        } else if (key === "chat" && !state.dailyRewards.chat5) {
-          state.dailyRewards.chat5 = true;
-          saveDailyRewards();
-          awardCandies(10, "完成 5 回合夥伴聊天");
+        } else if (key === "chat") {
+          // Writing Station steps handle their own exact candy rewards (10 + 10 + 10/20)
         }
 
         // 4-lamp Grand Slam bonus (+10 candies once per day)
@@ -4053,13 +4550,17 @@ Constraints:
         const box = $("candy-guide-list");
         if (!box) return;
         const r = state.dailyRewards;
+        const r1Total = (r.wR1_step1 ? 10 : 0) + (r.wR1_step2 ? 10 : 0) + (r.wR1_step3 || 0);
+        const r2Total = (r.wR2_step1 ? 10 : 0) + (r.wR2_step2 ? 10 : 0) + (r.wR2_step3 || 0);
         const rows = [
           { label: "🃏 翻閱今日 6 張生字卡（點亮「字」燈）", pts: "+5 顆", done: r.vocabCards, status: r.vocabCards ? "✅ 已領取" : "⬜ 未完成" },
           { label: "🎯 完成每日小挑戰（對 1 題 +2，滿分再 +3）", pts: `${r.quizAwarded}/15`, done: r.quizAwarded >= 15, status: r.quizAwarded >= 15 ? "✅ 滿分領齊" : r.quizAwarded > 0 ? `已領 ${r.quizAwarded} 顆` : "⬜ 未完成" },
           { label: "📝 看過核心句子文法講解頁（點亮「句」燈）", pts: "+5 顆", done: r.grammar, status: r.grammar ? "✅ 已領取" : "⬜ 未完成" },
           { label: "📖 閱讀基礎或日常社交短文（點亮「文」燈）", pts: "+5 顆", done: r.reading, status: r.reading ? "✅ 已領取" : "⬜ 未完成" },
-          { label: "💬 夥伴聊天聊滿 5 回合（點亮「聊」燈）", pts: "+10 顆", done: r.chat5, status: r.chat5 ? "✅ 已領取" : "⬜ 未完成" },
-          { label: "🌟 每日 4 燈全亮大滿貫獎勵", pts: "+10 顆", done: r.grandSlam, status: r.grandSlam ? "✅ 已領取" : "⬜ 未完成" }
+          { label: "✍️ 作文站第 1 次挑戰（Step 1+2+3，最高 40 顆）", pts: `${r1Total}/40`, done: r1Total >= 30, status: r1Total >= 30 ? "✅ 已完成" : r1Total > 0 ? `已領 ${r1Total} 顆` : "⬜ 未完成" },
+          { label: "✍️ 作文站第 2 次不重複挑戰（最高再領 40 顆，每日共 60～80 顆）", pts: `${r2Total}/40`, done: r2Total >= 30, status: r2Total >= 30 ? "✅ 已完成" : r2Total > 0 ? `已領 ${r2Total} 顆` : "⬜ 未完成" },
+          { label: "🌟 每日 4 燈全亮大滿貫獎勵", pts: "+10 顆", done: r.grandSlam, status: r.grandSlam ? "✅ 已領取" : "⬜ 未完成" },
+          { label: "✨ 解鎖聯動故事卡（一般 #101–120 +20 / 珍藏 #121–128 +50）", pts: `${state.unlockedStories.length}/28`, done: state.unlockedStories.length >= 28, status: `已解鎖 ${state.unlockedStories.length} 張` }
         ];
         box.innerHTML = rows.map(row => `
           <div class="candy-guide-row ${row.done ? "done" : ""}">
@@ -4279,6 +4780,95 @@ Constraints:
       }
 
       // Render System 1: 3D Flip Cards
+
+      function makeFallbackSentences(word, meaningZh) {
+        const w = String(word || "word").trim();
+        return [
+          { en: `I learned the word "${w}" during my quiet morning walk today.`, zh: `今天安靜晨間散步時，我學會了「${meaningZh || w}」（${w}）這個字。` },
+          { en: `My friend used "${w}" in a friendly chat at the cafe.`, zh: `我的朋友在咖啡店閒聊時用了「${w}」這個字。` }
+        ];
+      }
+
+      function getVocabSentences(item) {
+        if (!item) return [];
+        const low = String(item.word || "").toLowerCase();
+        const collected = [];
+        const seen = new Set();
+        const pushUnique = (en, zh) => {
+          const e = String(en || "").trim();
+          if (!e) return;
+          const k = e.toLowerCase();
+          if (seen.has(k)) return;
+          seen.add(k);
+          collected.push({ en: e, zh: String(zh || "").trim() });
+        };
+
+        if (Array.isArray(item.sentences)) {
+          item.sentences.forEach(s => {
+            if (typeof s === "string") pushUnique(s, "");
+            else if (s && s.en) pushUnique(s.en, s.zh || s.zh_tw || "");
+          });
+        }
+        if (item.example) pushUnique(item.example, item.example_zh || "");
+        if (Array.isArray(state.multiSentences[low])) {
+          state.multiSentences[low].forEach(s => {
+            if (s && s.en) pushUnique(s.en, s.zh || "");
+          });
+        }
+        if (collected.length < 3) {
+          makeFallbackSentences(item.word, item.meaning_zh).forEach(s => {
+            if (collected.length < 3) pushUnique(s.en, s.zh);
+          });
+        }
+        return collected;
+      }
+
+      async function ensureMultiSentencesForLesson() {
+        if (!state.apiKey) return;
+        const vocab = state.lesson?.vocab || [];
+        const need = vocab.filter(item => {
+          const low = String(item.word || "").toLowerCase();
+          const cached = state.multiSentences[low];
+          const baseCount = Array.isArray(item.sentences) ? item.sentences.length : (item.example ? 1 : 0);
+          return (!Array.isArray(cached) || cached.length < 2) && baseCount < 3;
+        });
+        if (!need.length) return;
+        try {
+          const listStr = need.map(v => `${v.word} (${v.meaning_zh || ""})`).join("; ");
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `For each English word below (CEFR A2-B1), write 2 NEW distinct, short, warm everyday example sentences with Traditional Chinese translations (different from basic textbook sentences). Return ONLY valid JSON mapping lowercase word to an array of 2 objects:
+{"word_lowercase": [{"en": "...", "zh": "..."}, {"en": "...", "zh": "..."}]}
+Words: ${listStr}`
+              }]
+            }],
+            generationConfig: { temperature: 0.65, responseMimeType: "application/json" }
+          });
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+          let updated = false;
+          need.forEach(item => {
+            const low = String(item.word || "").toLowerCase();
+            const arr = parsed[low] || parsed[item.word];
+            if (Array.isArray(arr) && arr.length > 0) {
+              const clean = arr.filter(x => x && x.en).slice(0, 3).map(x => ({ en: String(x.en).trim(), zh: String(x.zh || "").trim() }));
+              if (clean.length) {
+                state.multiSentences[low] = clean;
+                updated = true;
+              }
+            }
+          });
+          if (updated) {
+            storageSet(STORAGE_KEYS.MULTI_SENTENCES, JSON.stringify(state.multiSentences));
+            renderVocabCards();
+          }
+        } catch (e) {
+          // Graceful fallback silently keeps built-in >= 3 sentences
+        }
+      }
+
       function renderVocabCards() {
         const grid = $("vocab-grid");
         grid.innerHTML = "";
@@ -4286,6 +4876,13 @@ Constraints:
         $("btn-flip-all").textContent = "🔄 全部翻面";
 
         (state.lesson.vocab || []).forEach((item, idx) => {
+          const exList = getVocabSentences(item);
+          const lowKey = String(item.word || "").toLowerCase();
+          if (state.vocabExIndex[lowKey] === undefined) {
+            state.vocabExIndex[lowKey] = Math.floor(Math.random() * Math.max(1, exList.length));
+          }
+          const curExIdx = state.vocabExIndex[lowKey] % Math.max(1, exList.length);
+          const curEx = exList[curExIdx] || { en: item.example || "", zh: item.example_zh || "" };
           const card = document.createElement("div");
           card.className = "flip-card";
           card.setAttribute("role", "button");
@@ -4309,13 +4906,17 @@ Constraints:
                     <span style="font-size:0.76rem;font-weight:700;color:var(--forest-dark);background:var(--forest-soft);padding:3px 9px;border-radius:999px;flex-shrink:0;">${escapeHtml(item.pos || "")}</span>
                   </div>
                   <div class="back-forms">🌱 ${escapeHtml(item.forms || "無特殊變化")}</div>
-                  <div class="back-ex">
-                    ${escapeHtml(item.example || "")}
-                    <span class="back-ex-zh">${escapeHtml(item.example_zh || "")}</span>
+                  <div class="back-ex" id="vocab-ex-box-${idx}">
+                    <span id="vocab-ex-en-${idx}">${escapeHtml(curEx.en)}</span>
+                    <span class="back-ex-zh" id="vocab-ex-zh-${idx}">${escapeHtml(curEx.zh)}</span>
+                    <div class="ex-rotate-row">
+                      <span class="ex-counter-pill" id="vocab-ex-cnt-${idx}">例句 ${curExIdx + 1} / ${exList.length}</span>
+                      <button type="button" class="btn-next-ex" data-next-ex="${idx}">換一句例句 🔄</button>
+                    </div>
                   </div>
                 </div>
                 <div class="back-footer">
-                  <button type="button" class="audio-chip small" data-speak="${escapeHtml(item.example || item.word)}">🔊 朗讀例句</button>
+                  <button type="button" class="audio-chip small" id="vocab-ex-speak-${idx}" data-speak="${escapeHtml(curEx.en)}">🔊 朗讀例句</button>
                   <span style="font-size:0.74rem;color:#8a938a;">點擊翻回正面</span>
                 </div>
               </div>
@@ -4323,6 +4924,27 @@ Constraints:
           `;
 
           card.addEventListener("click", (e) => {
+            const nextExBtn = e.target.closest("[data-next-ex]");
+            if (nextExBtn) {
+              e.stopPropagation();
+              const exArr = getVocabSentences(item);
+              if (exArr.length > 1) {
+                const prevI = state.vocabExIndex[lowKey] || 0;
+                const candidates = exArr.map((_, i) => i).filter(i => i !== prevI);
+                const nextI = candidates[Math.floor(Math.random() * candidates.length)];
+                state.vocabExIndex[lowKey] = nextI;
+                const chosen = exArr[nextI];
+                const enEl = $(`vocab-ex-en-${idx}`);
+                const zhEl = $(`vocab-ex-zh-${idx}`);
+                const cntEl = $(`vocab-ex-cnt-${idx}`);
+                const spkEl = $(`vocab-ex-speak-${idx}`);
+                if (enEl) enEl.textContent = chosen.en;
+                if (zhEl) zhEl.textContent = chosen.zh;
+                if (cntEl) cntEl.textContent = `例句 ${nextI + 1} / ${exArr.length}`;
+                if (spkEl) spkEl.setAttribute("data-speak", chosen.en);
+              }
+              return;
+            }
             const weakBtn = e.target.closest("[data-weak]");
             if (weakBtn) {
               e.stopPropagation();
@@ -4391,8 +5013,13 @@ Constraints:
         state.quizItems = selected.map((item, idx) => {
           const targetWord = item.word;
           const regex = new RegExp(`\\b${targetWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es|ed|ing|er|est)?\\b`, "i");
-          const blankSentence = item.example && regex.test(item.example)
-            ? item.example.replace(regex, "________")
+          const exPool = getVocabSentences(item);
+          const matchingEx = exPool.filter(s => s.en && regex.test(s.en));
+          const pickedEx = matchingEx.length
+            ? matchingEx[Math.floor(Math.random() * matchingEx.length)]
+            : (exPool.length ? exPool[Math.floor(Math.random() * exPool.length)] : { en: item.example || "", zh: item.example_zh || "" });
+          const blankSentence = pickedEx.en && regex.test(pickedEx.en)
+            ? pickedEx.en.replace(regex, "________")
             : `Choose the best word that means "${item.meaning_zh}": ________`;
 
           const distractors = shuffle(
@@ -4405,7 +5032,7 @@ Constraints:
             word: targetWord,
             meaning_zh: item.meaning_zh,
             sentence: blankSentence,
-            sentence_zh: item.example_zh || "",
+            sentence_zh: pickedEx.zh || item.example_zh || "",
             options,
             sourceType: item.sourceType
           };
@@ -4959,412 +5586,645 @@ Constraints:
         $(`${prefix}lookup-body`).innerHTML = lines.join("<br>");
       }
 
-      // Render System 4: Structured Anti-Spoiler Cantonese Beginner Chat + Notes Page
-      function buildInitialChatPayload() {
-        const persona = state.lesson.persona || DEFAULT_LESSON.persona;
-        const firstWord = state.lesson.vocab?.[0]?.word || "cozy";
-        const secondWord = state.lesson.vocab?.[1]?.word || "peaceful";
+      // Render System 4: 4-Page Building-Block Writing Challenge Station
+      function createDefaultWritingData() {
+        const weekPool = state.learnedVocab.length >= 2 ? state.learnedVocab.slice(-12) : (state.lesson.vocab || DEFAULT_LESSON.vocab);
+        const w1 = weekPool[0] || DEFAULT_LESSON.vocab[0];
+        const w2 = weekPool[1] || DEFAULT_LESSON.vocab[1];
+        const todayWords = (state.lesson.vocab || DEFAULT_LESSON.vocab).slice(0, 3);
         return {
-          role: "model",
-          data: {
-            last_question_zh: null,
-            reply_en: `Hi there! I'm ${ (persona.name || "Mina").split("·")[0].trim() }. Nice to chat with you today!`,
-            reply_zh: "哈囉！好開心今日可以同你傾偈！",
-            grammar_feedback: null,
-            next_question_en: `How is your day going, and do you want to try talking about something ${firstWord}?`,
-            next_question_zh_hidden: `你今日過得點呀，想唔想試下傾啲同「${firstWord}」有關嘅嘢？`,
-            hints_yue: ["講下今日開心定攰", "用簡單句分享心情"],
-            useful_vocab: [
-              { word: firstWord, meaning: state.lesson.vocab?.[0]?.meaning_zh || "舒適" },
-              { word: secondWord, meaning: state.lesson.vocab?.[1]?.meaning_zh || "寧靜" },
-              { word: "pretty good", meaning: "幾好呀" }
-            ],
-            five_turn_summary: null
-          }
+          topic: `${state.lesson.title_zh || "我的日常小確幸"}`,
+          step1: [
+            {
+              word: w1.word,
+              meaning: w1.meaning_zh || "實用生字",
+              example: w1.example || `I like this ${w1.word} place.`,
+              hint_yue: `試下用「I like...」或者「This is...」照板煮碗寫一句包含「${w1.word}」嘅短句。`,
+              userText: "",
+              feedback: "",
+              corrected: "",
+              done: false
+            },
+            {
+              word: w2.word,
+              meaning: w2.meaning_zh || "實用生字",
+              example: w2.example || `We often ${w2.word} together.`,
+              hint_yue: `照住上面句子結構，寫一句關於你平日或週末點樣用「${w2.word}」。`,
+              userText: "",
+              feedback: "",
+              corrected: "",
+              done: false
+            }
+          ],
+          step2: {
+            prompt: "週末或者放工放學後，你最鍾意去邊度放鬆？或者最近有咩令你開心嘅小事？",
+            words: todayWords.map(v => ({ word: v.word, meaning: v.meaning_zh || "" })),
+            userText: "",
+            feedback: "",
+            corrected: "",
+            done: false
+          },
+          step3: {
+            mode: "A",
+            userText: "",
+            original: "",
+            corrected: "",
+            nativePolish: "",
+            highlights: [],
+            nextTip: "",
+            done: false,
+            wordCount: 0
+          },
+          candiesEarnedToday: 0
         };
       }
 
-      function saveChatV2() {
-        storageSet(STORAGE_KEYS.CHAT_PREFIX + state.today, JSON.stringify({
-          history: state.chatHistory,
-          turnCount: state.chatTurnCount,
-          summaries: state.chatSummaries
-        }));
+      function saveWritingState() {
+        if (!state.writing) return;
+        storageSet(STORAGE_KEYS.WRITING_PREFIX + state.today, JSON.stringify(state.writing));
+      }
+
+      function countEnglishWords(text) {
+        const m = String(text || "").trim().match(/[A-Za-z0-9'-]+/g);
+        return m ? m.length : 0;
       }
 
       function renderChatSetup() {
-        const persona = state.lesson.persona || DEFAULT_LESSON.persona;
-        $("persona-avatar").textContent = persona.avatar || "🍵";
-        $("persona-name").textContent = persona.name || "Mina · 森林茶屋店長";
-
+        // Load saved writing progress for today
         try {
-          const saved = JSON.parse(storageGet(STORAGE_KEYS.CHAT_PREFIX + state.today, "null"));
-          if (saved && Array.isArray(saved.history) && saved.history.length) {
-            state.chatHistory = saved.history;
-            state.chatTurnCount = Number(saved.turnCount) || 0;
-            state.chatSummaries = Array.isArray(saved.summaries) ? saved.summaries : [];
+          const saved = JSON.parse(storageGet(STORAGE_KEYS.WRITING_PREFIX + state.today, "null"));
+          if (saved && Array.isArray(saved.step1) && saved.step2 && saved.step3) {
+            state.writing = saved;
           } else {
-            state.chatHistory = [buildInitialChatPayload()];
-            state.chatTurnCount = 0;
-            state.chatSummaries = [];
+            state.writing = createDefaultWritingData();
+            saveWritingState();
           }
         } catch (e) {
-          state.chatHistory = [buildInitialChatPayload()];
-          state.chatTurnCount = 0;
-          state.chatSummaries = [];
+          state.writing = createDefaultWritingData();
         }
-
-        $("chat-api-hint").style.display = state.apiKey ? "none" : "block";
-        updateChatStatusUI();
-        renderChatMessages();
-        renderChatScrollStrip();
-        renderChatNotesPage();
+        renderWritingStation();
       }
 
-      function updateChatStatusUI() {
-        const mod = state.chatTurnCount > 0 && state.chatTurnCount % 5 === 0 ? 5 : state.chatTurnCount % 5;
-        $("chat-turn-progress").textContent = `💬 進度：${mod} / 5 回合` + (state.chatTurnCount > 5 ? `（共 ${state.chatTurnCount} 句）` : "");
-        $("btn-go-chat-notes").classList.toggle("has-new-summary", !!state.chatHasNewSummary);
-      }
-
-      function renderChatScrollStrip() {
-        const strip = $("chat-scroll-strip");
-        if (!strip) return;
-        const lastAi = [...state.chatHistory].reverse().find(m => m.role === "model" && m.data);
-        const hints = Array.isArray(lastAi?.data?.hints_yue) ? lastAi.data.hints_yue : ["試下講今日心情"];
-        const vocabs = Array.isArray(lastAi?.data?.useful_vocab) ? lastAi.data.useful_vocab : [];
-
-        const hintHtml = hints.map(h =>
-          `<span class="scroll-pill hint">💡 ${escapeHtml(h)}</span>`
-        ).join("");
-        const vocabHtml = vocabs.map(v =>
-          `<button type="button" class="scroll-pill vocab" data-insert-word="${escapeHtml(v.word || "")}">＋ ${escapeHtml(v.word || "")} <span style="opacity:0.78;font-weight:500;">${escapeHtml(v.meaning || "")}</span></button>`
-        ).join("");
-
-        strip.innerHTML = hintHtml + vocabHtml;
-        strip.querySelectorAll("[data-insert-word]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const w = btn.getAttribute("data-insert-word");
-            const inp = $("chat-input");
-            inp.value = (inp.value ? inp.value.trim() + " " : "") + w + " ";
-            inp.focus();
-          });
-        });
-      }
-
-      function renderChatMessages() {
-        const box = $("chat-messages");
-        box.innerHTML = "";
-        state.chatHistory.forEach((msg, idx) => {
-          const row = document.createElement("div");
-          if (msg.role === "user") {
-            row.className = "msg-row user";
-            row.innerHTML = `<div class="msg-bubble">${escapeHtml(msg.text || "")}</div>`;
-          } else {
-            const d = msg.data || {};
-            const hasFb = !!(d.grammar_feedback && (d.grammar_feedback.explanation_yue || d.grammar_feedback.corrected_en || d.grammar_feedback.native_en));
-            row.className = "msg-row ai";
-            row.innerHTML = `
-              <div class="ai-bubble-card">
-                ${d.last_question_zh ? `<div class="ai-last-q" title="${escapeHtml(d.last_question_zh)}">🔙 上題意思：${escapeHtml(d.last_question_zh)}</div>` : ""}
-
-                <div>
-                  <div class="ai-row-head">
-                    <div class="ai-reply-en">💬 ${escapeHtml(d.reply_en || "")}</div>
-                    ${d.reply_en ? `<button type="button" class="mini-speak-btn" data-chat-speak="${escapeHtml(d.reply_en)}" title="純英文朗讀回應">🔊</button>` : ""}
-                  </div>
-                  ${d.reply_zh ? `<div class="ai-reply-zh">${escapeHtml(d.reply_zh)}</div>` : ""}
-                </div>
-
-                ${d.next_question_en ? `
-                  <div class="ai-q-box">
-                    <div class="ai-row-head">
-                      <div class="ai-q-en">❓ ${escapeHtml(d.next_question_en)}</div>
-                      <div style="display:flex;align-items:center;gap:4px;flex-shrink:0;">
-                        <button type="button" class="mini-speak-btn" data-chat-speak="${escapeHtml(d.next_question_en)}" title="純英文朗讀新問題">🔊</button>
-                        ${d.next_question_zh_hidden ? `<button type="button" class="peek-btn" data-peek-idx="${idx}">👀 偷看</button>` : ""}
-                      </div>
-                    </div>
-                    ${d.next_question_zh_hidden ? `<div class="ai-q-hidden-zh" id="peek-zh-${idx}">${escapeHtml(d.next_question_zh_hidden)}</div>` : ""}
-                  </div>
-                ` : ""}
-
-                ${hasFb ? `
-                  <button type="button" class="drawer-toggle" data-drawer-idx="${idx}">✨ 查看今句改錯與地道版 ▾</button>
-                  <div class="correction-drawer" id="corr-drawer-${idx}">
-                    <div><strong>💡 廣東話解析：</strong>${escapeHtml(d.grammar_feedback.explanation_yue || "")}</div>
-                    ${d.grammar_feedback.corrected_en ? `
-                      <div class="corr-line">
-                        <div><strong>✅ 修正版：</strong>${escapeHtml(d.grammar_feedback.corrected_en)}</div>
-                        <button type="button" class="mini-speak-btn" data-chat-speak="${escapeHtml(d.grammar_feedback.corrected_en)}">🔊</button>
-                      </div>
-                    ` : ""}
-                    ${d.grammar_feedback.native_en ? `
-                      <div class="corr-line">
-                        <div><strong>🌟 地道版：</strong>${escapeHtml(d.grammar_feedback.native_en)}</div>
-                        <button type="button" class="mini-speak-btn" data-chat-speak="${escapeHtml(d.grammar_feedback.native_en)}">🔊</button>
-                      </div>
-                    ` : ""}
-                  </div>
-                ` : ""}
-              </div>
-            `;
-          }
-          box.appendChild(row);
-        });
-
-        box.querySelectorAll("[data-chat-speak]").forEach(btn => {
-          btn.addEventListener("click", () => speakText(btn.getAttribute("data-chat-speak")));
-        });
-        box.querySelectorAll("[data-peek-idx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const target = $(`peek-zh-${btn.getAttribute("data-peek-idx")}`);
-            if (target) {
-              const isOpen = target.classList.toggle("show");
-              btn.textContent = isOpen ? "🙈 收起" : "👀 偷看";
-            }
-          });
-        });
-        box.querySelectorAll("[data-drawer-idx]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const target = $(`corr-drawer-${btn.getAttribute("data-drawer-idx")}`);
-            if (target) {
-              const isOpen = target.classList.toggle("show");
-              btn.textContent = isOpen ? "✨ 收起改錯與地道版 ▴" : "✨ 查看今句改錯與地道版 ▾";
-            }
-          });
-        });
-
-        box.scrollTop = box.scrollHeight;
-      }
-
-      function renderChatNotesPage() {
-        const sumEl = $("chat-summary-content");
-        if (state.chatSummaries.length > 0) {
-          const latest = state.chatSummaries[state.chatSummaries.length - 1];
-          sumEl.textContent = `【第 ${latest.turn} 回合體檢報告】\n${latest.text}`;
-        } else {
-          const left = Math.max(0, 5 - (state.chatTurnCount % 5));
-          sumEl.textContent = `再聊 ${left} 句就會自動生成本輪廣東話體檢報告喔！（每滿第 5、10、15 回合自動更新）`;
-        }
-
-        const list = $("chat-notes-list");
-        const pairs = [];
-        for (let i = 0; i < state.chatHistory.length; i++) {
-          if (state.chatHistory[i].role === "user") {
-            const nextAi = state.chatHistory[i + 1];
-            if (nextAi && nextAi.role === "model" && nextAi.data) {
-              pairs.push({ userText: state.chatHistory[i].text, ai: nextAi.data });
-            }
-          }
-        }
-
-        if (!pairs.length) {
-          list.innerHTML = `<div class="note-entry-card" style="color:var(--ink-muted);text-align:center;">未有改錯紀錄，快啲返聊天室講第一句啦！</div>`;
-          return;
-        }
-
-        list.innerHTML = pairs.map((p, idx) => {
-          const fb = p.ai.grammar_feedback || {};
-          const vocabs = Array.isArray(p.ai.useful_vocab) ? p.ai.useful_vocab : [];
-          return `
-            <div class="note-entry-card">
-              <div style="font-size:0.74rem;font-weight:700;color:var(--ink-muted);">第 ${idx + 1} 輪</div>
-              <div class="note-user-say">🗣️ 你說：${escapeHtml(p.userText)}</div>
-              <div class="note-explain">💡 ${escapeHtml(fb.explanation_yue || "表達得唔錯！繼續試多句啦。")}</div>
-              ${fb.corrected_en ? `
-                <div class="corr-line">
-                  <div><strong>✅ 【修正版】</strong>${escapeHtml(fb.corrected_en)}</div>
-                  <button type="button" class="mini-speak-btn" data-note-speak="${escapeHtml(fb.corrected_en)}">🔊</button>
-                </div>
-              ` : ""}
-              ${fb.native_en ? `
-                <div class="corr-line">
-                  <div><strong>🌟 【地道版】</strong>${escapeHtml(fb.native_en)}</div>
-                  <button type="button" class="mini-speak-btn" data-note-speak="${escapeHtml(fb.native_en)}">🔊</button>
-                </div>
-              ` : ""}
-              ${vocabs.length ? `
-                <div class="save-vocab-row">
-                  ${vocabs.map(v => {
-                    const isWeak = state.weakVocab.includes((v.word || "").toLowerCase());
-                    return `<button type="button" class="scroll-pill vocab" style="padding:4px 9px;font-size:0.72rem;" data-save-weak="${escapeHtml(v.word || "")}" data-save-zh="${escapeHtml(v.meaning || "")}">${isWeak ? "⭐ 已收藏：" : "☆ 收藏生字："}${escapeHtml(v.word || "")}</button>`;
-                  }).join("")}
-                </div>
-              ` : ""}
-            </div>
-          `;
-        }).join("");
-
-        list.querySelectorAll("[data-note-speak]").forEach(btn => {
-          btn.addEventListener("click", () => speakText(btn.getAttribute("data-note-speak")));
-        });
-        list.querySelectorAll("[data-save-weak]").forEach(btn => {
-          btn.addEventListener("click", () => {
-            const w = (btn.getAttribute("data-save-weak") || "").trim();
-            const zh = (btn.getAttribute("data-save-zh") || "").trim();
-            const low = w.toLowerCase();
-            if (!low) return;
-            if (!state.learnedVocab.some(x => (x.word || "").toLowerCase() === low)) {
-              state.learnedVocab.push({ word: w, ipa: "", pos: "", meaning_zh: zh, example: "", example_zh: "", learned_date: state.today });
-              storageSet(STORAGE_KEYS.LEARNED_VOCAB, JSON.stringify(state.learnedVocab));
-            }
-            if (!state.weakVocab.includes(low)) {
-              state.weakVocab.push(low);
-              state.weakStreaks[low] = 0;
-              storageSet(STORAGE_KEYS.WEAK_VOCAB, JSON.stringify(state.weakVocab));
-              storageSet(STORAGE_KEYS.WEAK_STREAKS, JSON.stringify(state.weakStreaks));
-              showToast(`⭐ 已收藏「${w}」至不熟生字庫`);
-            } else {
-              showToast(`「${w}」已經喺不熟生字庫入面囉`);
-            }
-            renderGrowthStrip();
-            renderChatNotesPage();
-          });
-        });
-      }
-
-      async function sendChatMessage(text) {
-        const trimmed = text.trim();
-        if (!trimmed) return;
-        $("chat-input").value = "";
-
-        const prevAi = [...state.chatHistory].reverse().find(m => m.role === "model" && m.data);
-        const prevQuestionEn = prevAi?.data?.next_question_en || "";
-        const prevQuestionZh = prevAi?.data?.next_question_zh_hidden || "";
-
-        state.chatHistory.push({ role: "user", text: trimmed });
-        state.chatTurnCount += 1;
-        if (state.chatTurnCount > 0 && state.chatTurnCount % 5 === 0) markCheckin("chat");
-        renderChatMessages();
-        updateChatStatusUI();
+      async function generateNewWritingTopic(forceAI = false, exclusions = null, roundNum = null, completedCount = null) {
+        const _prevRound = state.writing?.round || 1;
+        const _prevDone = state.writing?.completedRoundsToday || 0;
+        const _prevEx = exclusions || state.writing?.usedExclusions || { topics: [], step1Words: [], step2Topics: [], step2Words: [] };
+        const _targetRound = roundNum || _prevRound;
+        const _targetDone = completedCount !== null ? completedCount : _prevDone;
+        const btn = $("btn-writing-new-topic");
+        btn.disabled = true;
+        btn.textContent = "出題中...";
+        const weekWords = (state.learnedVocab.length >= 2 ? state.learnedVocab.slice(-12) : state.lesson.vocab || [])
+          .map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
+        const todayWords = (state.lesson.vocab || DEFAULT_LESSON.vocab).slice(0, 3)
+          .map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
 
         if (!state.apiKey) {
-          const fallbackData = {
-            last_question_zh: prevQuestionZh || "（離線模式：上一題意思）",
-            reply_en: "That sounds nice! Please add your Gemini API Key in settings to unlock full live Cantonese coaching.",
-            reply_zh: "聽起來幾好呀！去右上角 ⚙️ 貼上免費 Gemini API Key 就可以啟動完整廣東話即時改錯啦。",
-            grammar_feedback: {
-              has_error: false,
-              explanation_yue: "你願意主動開口用英文表達已經好叻！連上 API Key 後我會幫你逐句執文法。",
-              corrected_en: trimmed,
-              native_en: "Sounds great! I'd love to chat more about that."
-            },
-            next_question_en: "What do you usually like to do on a quiet weekend?",
-            next_question_zh_hidden: "你平時安靜嘅週末通常鍾意做啲乜嘢？",
-            hints_yue: ["飲茶／睇戲／行山", "講下鍾意喺屋企定出街"],
-            useful_vocab: [
-              { word: "relax", meaning: "放鬆" },
-              { word: "weekend", meaning: "週末" },
-              { word: "quiet", meaning: "安靜" }
-            ],
-            five_turn_summary: state.chatTurnCount % 5 === 0
-              ? "• 呢 5 輪你持續練習英文輸出，非常抵讚！\n• 設定 API Key 後會為你提供度身訂造的文法體檢報告。"
-              : null
-          };
-          state.chatHistory.push({ role: "model", data: fallbackData });
-          if (fallbackData.five_turn_summary) {
-            state.chatSummaries.push({ turn: state.chatTurnCount, text: fallbackData.five_turn_summary });
-            state.chatHasNewSummary = true;
-          }
-          saveChatV2();
-          updateChatStatusUI();
-          renderChatMessages();
-          renderChatScrollStrip();
-          renderChatNotesPage();
+          state.writing = createDefaultWritingData();
+          state.writingStep = 1;
+          saveWritingState();
+          renderWritingStation();
+          btn.disabled = false;
+          btn.textContent = "🔄 換新題目";
+          showToast("已重新整理今日預設練習題 🌿");
           return;
         }
-
-        const sendBtn = $("chat-send-btn");
-        sendBtn.disabled = true;
-        sendBtn.textContent = "思考中";
-
-        const persona = state.lesson.persona || DEFAULT_LESSON.persona;
-        const vocabWords = (state.lesson.vocab || []).map(v => v.word).join(", ");
-        const needSummary = state.chatTurnCount > 0 && state.chatTurnCount % 5 === 0;
-
-        // Pass ONLY last 6 turns of pure English conversation for fast mobile performance
-        const recentHistory = state.chatHistory.slice(-12).map(m => {
-          if (m.role === "user") return { role: "user", parts: [{ text: m.text }] };
-          const d = m.data || {};
-          const pureEn = [d.reply_en, d.next_question_en].filter(Boolean).join(" ");
-          return { role: "model", parts: [{ text: pureEn }] };
-        });
-
-        const sysPrompt = `${persona.role_prompt}
-You are a warm, patient daily English chat partner (Studio Ghibli healing vibe) helping a Hong Kong English beginner.
-Today's lesson topic: "${state.lesson.title_en}". Today's 6 vocab words: ${vocabWords}.
-Current turn number: ${state.chatTurnCount}.
-The previous question you asked was: "${prevQuestionEn}".
-Need 5-turn summary now? ${needSummary ? "YES - MUST write a Cantonese bullet-point health check in five_turn_summary (recurring grammar mistakes, useful vocab worth saving, warm encouragement)." : "NO - set five_turn_summary to null."}
-
-STRICT RULES:
-1. Ask EXACTLY 1 simple everyday English question in "next_question_en" (NO Chinese inside next_question_en!).
-2. Dual-stage translation: "reply_zh" translates "reply_en" immediately into natural Hong Kong Cantonese (繁體中文). "next_question_zh_hidden" translates "next_question_en" into Cantonese (for peek/next turn only). "last_question_zh" translates the previous question you asked ("${prevQuestionEn}") into Cantonese.
-3. Gentle correction in "grammar_feedback": explain the biggest grammar/word issue in friendly Hong Kong Cantonese (if the user mixed Chinese/Cantonese words, teach the natural English expression). Always provide both "corrected_en" (修正版) and "native_en" (地道版).
-4. Return ONLY valid JSON with these exact keys:
-{
-  "last_question_zh": "...",
-  "reply_en": "...",
-  "reply_zh": "...",
-  "grammar_feedback": {
-    "has_error": true,
-    "explanation_yue": "...",
-    "corrected_en": "...",
-    "native_en": "..."
-  },
-  "next_question_en": "...",
-  "next_question_zh_hidden": "...",
-  "hints_yue": ["提示1", "提示2"],
-  "useful_vocab": [
-    { "word": "...", "meaning": "..." },
-    { "word": "...", "meaning": "..." },
-    { "word": "...", "meaning": "..." }
-  ],
-  "five_turn_summary": ${needSummary ? '"..."' : "null"}
-}`;
 
         try {
           const data = await callGemini({
-            systemInstruction: { parts: [{ text: sysPrompt }] },
-            contents: recentHistory,
-            generationConfig: { temperature: 0.72, responseMimeType: "application/json" }
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `You are a gentle Hong Kong English writing coach (CEFR A2-B1). Generate a fun, everyday weekly writing challenge using these weekly words: [${weekWords}] and today's words: [${todayWords}].
+Return ONLY valid JSON:
+{
+  "topic": "輕鬆生活小主題繁中標題",
+  "step1": [
+    { "word": "exact word from weekly words", "meaning": "中文意思", "example": "super simple A2 example", "hint_yue": "一句廣東話照板煮碗提示" },
+    { "word": "second word from weekly words", "meaning": "中文意思", "example": "super simple A2 example", "hint_yue": "一句廣東話照板煮碗提示" }
+  ],
+  "step2_prompt": "一個超貼近日常生活的輕鬆廣東話小題目（例如週末想去邊玩、最鍾意嘅食物）"
+}`
+              }]
+            }],
+            generationConfig: { temperature: 0.85, responseMimeType: "application/json" }
           });
-          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
           const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
-          state.chatHistory.push({ role: "model", data: parsed });
-
-          if (parsed.five_turn_summary) {
-            state.chatSummaries.push({ turn: state.chatTurnCount, text: parsed.five_turn_summary });
-            state.chatHasNewSummary = true;
-            showToast(`📋 已生成第 ${state.chatTurnCount} 回合體檢報告！請按右上角查看`, 3800);
+          const fresh = createDefaultWritingData();
+          if (parsed.topic) fresh.topic = parsed.topic;
+          if (Array.isArray(parsed.step1) && parsed.step1.length >= 2) {
+            fresh.step1 = parsed.step1.slice(0, 2).map(q => ({
+              word: q.word || fresh.step1[0].word,
+              meaning: q.meaning || "",
+              example: q.example || "",
+              hint_yue: q.hint_yue || "",
+              userText: "",
+              feedback: "",
+              corrected: "",
+              done: false
+            }));
           }
-          saveChatV2();
-          updateChatStatusUI();
-          renderChatMessages();
-          renderChatScrollStrip();
-          renderChatNotesPage();
+          if (parsed.step2_prompt) fresh.step2.prompt = parsed.step2_prompt;
+          state.writing = fresh;
+          state.writingStep = 1;
+          saveWritingState();
+          renderWritingStation();
+          showToast("已換上全新作文題目 ✨");
         } catch (err) {
-          console.error("Chat v2 error:", err);
-          const chatErr = (err && err.message) ? String(err.message) : String(err);
-          showToast(`連線失敗：${chatErr}`, 4800);
+          showToast("暫時無法產生新題目，已保留目前題目。");
         } finally {
-          sendBtn.disabled = false;
-          sendBtn.textContent = "傳送";
+          btn.disabled = false;
+          btn.textContent = "🔄 換新題目";
         }
       }
 
-      function resetChatTopic() {
-        state.chatHistory = [buildInitialChatPayload()];
-        state.chatTurnCount = 0;
-        state.chatSummaries = [];
-        state.chatHasNewSummary = false;
-        saveChatV2();
-        updateChatStatusUI();
-        renderChatMessages();
-        renderChatScrollStrip();
-        renderChatNotesPage();
-        showToast("已開啟全新話題並重置回合數 🌿");
+      function setWritingStep(stepNum) {
+        state.writingStep = stepNum;
+        for (let i = 1; i <= 4; i++) {
+          const btn = $(`wstep-btn-${i}`);
+          const pg = $(`writing-page-${i}`);
+          if (btn) btn.classList.toggle("active", i === stepNum);
+          if (pg) pg.classList.toggle("active", i === stepNum);
+        }
+        renderWritingStation();
+      }
+
+
+      function renderWritingHistoryModal() {
+        const list = $("writing-history-list");
+        if (!list) return;
+        const reports = state.writingReports || [];
+        if (!reports.length) {
+          list.innerHTML = `<div class="w-history-card" style="text-align:center;color:var(--ink-muted);">目前尚未有已存檔的整合報告，完成一次 4 頁作文挑戰就會自動永久記錄在這裡喔！</div>`;
+          return;
+        }
+        list.innerHTML = reports.map(rep => `
+          <div class="w-history-card">
+            <div class="w-history-meta">
+              <span>📅 ${escapeHtml(rep.date)} · 第 ${rep.round || 1} 次挑戰（選項 ${escapeHtml(rep.mode || "A")}）</span>
+              <span class="story-reward-pill">🍬 +${rep.candies || 0} 顆</span>
+            </div>
+            <div style="font-weight:700;color:var(--forest-dark);font-size:0.94rem;">主題：${escapeHtml(rep.topic || "")}</div>
+            <div class="w-history-sec">
+              <div><strong>Step 1：</strong>${(rep.step1 || []).map(q => escapeHtml(q.corrected || q.userText || "")).filter(Boolean).join(" / ") || "—"}</div>
+              <div><strong>Step 2：</strong>${escapeHtml(rep.step2?.corrected || rep.step2?.userText || "—")}</div>
+            </div>
+            <div class="w-history-sec">
+              <div><strong>原文：</strong>${escapeHtml(rep.step3?.original || "—")}</div>
+              <div style="margin-top:4px;"><strong>✅ Corrected：</strong>${escapeHtml(rep.step3?.corrected || "—")}</div>
+              <div style="margin-top:4px;"><strong>🌟 Native Polish：</strong>${escapeHtml(rep.step3?.nativePolish || "—")}</div>
+            </div>
+            <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;">
+              💡 ${escapeHtml((rep.step3?.highlights || []).join(" · "))} ${rep.step3?.nextTip ? `｜小貼士：${escapeHtml(rep.step3.nextTip)}` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      async function startNextWritingRound() {
+        const w = state.writing;
+        if (!w) return;
+        const prevEx = w.usedExclusions || { topics: [], step1Words: [], step2Topics: [], step2Words: [] };
+        if (w.topic && !prevEx.topics.includes(w.topic)) prevEx.topics.push(w.topic);
+        (w.step1 || []).forEach(q => { if (q.word && !prevEx.step1Words.includes(q.word)) prevEx.step1Words.push(q.word); });
+        if (w.step2?.prompt && !prevEx.step2Topics.includes(w.step2.prompt)) prevEx.step2Topics.push(w.step2.prompt);
+        (w.step2?.words || []).forEach(v => { if (v.word && !prevEx.step2Words.includes(v.word)) prevEx.step2Words.push(v.word); });
+
+        const nextRound = (w.completedRoundsToday || 1) + 1;
+        await generateNewWritingTopic(true, prevEx, nextRound, w.completedRoundsToday || 1);
+      }
+
+      function copyCurrentWritingReport() {
+        const w = state.writing;
+        if (!w) return;
+        const txt = [
+          `【Ghibli English 作文整合報告】${state.today}（第 ${w.round || 1} 次挑戰 · 選項 ${w.step3.mode}）`,
+          `主題：${w.topic}`,
+          `--- Step 1 照樣造句 ---`,
+          ...w.step1.map((q, i) => `${i + 1}. (${q.word}) 原句：${q.userText || ""} | 修正：${q.corrected || ""}`),
+          `--- Step 2 生活短句 ---`,
+          `題目：${w.step2.prompt}`,
+          `原句：${w.step2.userText || ""} | 修正：${w.step2.corrected || ""}`,
+          `--- Step 3 自由微寫作 ---`,
+          `原文：${w.step3.original || ""}`,
+          `Corrected：${w.step3.corrected || ""}`,
+          `Native Polish：${w.step3.nativePolish || ""}`,
+          `老師亮點：${(w.step3.highlights || []).join("；")}`,
+          `下次小貼士：${w.step3.nextTip || ""}`
+        ].join("\n");
+        navigator.clipboard?.writeText(txt).then(() => {
+          showToast("📋 已複製整份整合報告！");
+        }).catch(() => {
+          showToast("複製失敗，請手動選取文字複製。");
+        });
+      }
+
+      function renderWritingStation() {
+        const w = state.writing;
+        if (!w) return;
+        const rNow = w.round || 1;
+        const doneNow = Math.min(w.completedRoundsToday || 0, 2);
+        if ($("writing-round-badge")) {
+          $("writing-round-badge").textContent = rNow <= 2
+            ? `今日進度：${doneNow} / 2 次 · 第 ${rNow} 回合（可領糖）`
+            : `今日進度：2 / 2 次已完成 · 第 ${rNow} 回合（純練習）`;
+        }
+        if ($("btn-w-round2")) {
+          $("btn-w-round2").style.display = (w.completedRoundsToday === 1) ? "inline-flex" : "none";
+        }
+        if ($("btn-w-round2")) $("btn-w-round2").style.display = (w.completedRoundsToday === 1) ? "inline-flex" : "none";
+        $("writing-weekly-topic").textContent = w.topic || "我的日常小確幸";
+
+        // Update stepper done badges
+        const step1Done = w.step1.every(q => q.done);
+        $("wstep-btn-1").classList.toggle("done", step1Done);
+        $("wstep-btn-2").classList.toggle("done", !!w.step2.done);
+        $("wstep-btn-3").classList.toggle("done", !!w.step3.done);
+        $("wstep-btn-4").classList.toggle("done", !!w.step3.done);
+
+        // Render Step 1
+        const s1Box = $("w-step1-list");
+        s1Box.innerHTML = w.step1.map((q, idx) => `
+          <div class="w-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+              <button type="button" class="w-word-chip" data-wspeak="${escapeHtml(q.word)}">
+                第 ${idx + 1} 題：${escapeHtml(q.word)}（${escapeHtml(q.meaning)}）🔊
+              </button>
+              <span style="font-size:0.74rem;font-weight:700;color:var(--forest);">+5 粒糖</span>
+            </div>
+            <div class="w-example">例句：<strong>${escapeHtml(q.example)}</strong><br><span style="color:var(--ink-muted);font-size:0.8rem;">💡 ${escapeHtml(q.hint_yue)}</span></div>
+            <div class="w-input-row">
+              <textarea class="w-textarea" id="w-s1-input-${idx}" placeholder="照樣寫一句簡單英文句子...">${escapeHtml(q.userText || "")}</textarea>
+              <button type="button" class="chat-mic-btn" data-wmic="w-s1-input-${idx}" title="語音輸入">🎙️</button>
+            </div>
+            ${q.feedback ? `
+              <div class="w-feedback">
+                <div><strong>💬 老師回饋：</strong>${escapeHtml(q.feedback)}</div>
+                ${q.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(q.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button></div>` : ""}
+              </div>
+            ` : ""}
+          </div>
+        `).join("");
+        $("btn-w-to-step2").style.display = step1Done ? "inline-flex" : "none";
+        $("btn-w-check-step1").textContent = state.dailyRewards.wStep1 ? "🔄 重新檢查（今日已領獎）" : "✨ 檢查並領取 10 粒糖";
+
+        // Render Step 2
+        $("w-step2-prompt").textContent = w.step2.prompt;
+        $("w-step2-words").innerHTML = (w.step2.words || []).map(v =>
+          `<button type="button" class="w-word-chip" data-wspeak="${escapeHtml(v.word)}">${escapeHtml(v.word)}（${escapeHtml(v.meaning)}）🔊</button>`
+        ).join("");
+        if ($("w-step2-input").value !== (w.step2.userText || "")) {
+          $("w-step2-input").value = w.step2.userText || "";
+        }
+        const s2Fb = $("w-step2-feedback");
+        if (w.step2.feedback) {
+          s2Fb.style.display = "block";
+          s2Fb.innerHTML = `<div><strong>💬 老師回饋：</strong>${escapeHtml(w.step2.feedback)}</div>${w.step2.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(w.step2.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.corrected)}">🔊</button></div>` : ""}`;
+        } else {
+          s2Fb.style.display = "none";
+        }
+        $("btn-w-to-step3").style.display = w.step2.done ? "inline-flex" : "none";
+        $("btn-w-check-step2").textContent = state.dailyRewards.wStep2 ? "🔄 重新提交（今日已領獎）" : "✨ 提交短句並領取 10 粒糖";
+
+        // Render Step 3 building blocks & mood cards
+        const blocks = [
+          w.step1[0]?.corrected || w.step1[0]?.userText,
+          w.step1[1]?.corrected || w.step1[1]?.userText,
+          w.step2?.corrected || w.step2?.userText
+        ].filter(Boolean);
+        $("w-step3-blocks").innerHTML = blocks.length
+          ? blocks.map((b, i) => `<div class="w-block-chip">🧱 積木 ${i + 1}：${escapeHtml(b)}</div>`).join("")
+          : `<div class="w-block-chip" style="color:var(--ink-muted);">先完成 Step 1 & 2，這裡就會自動出現你的句子積木！</div>`;
+
+        const isB = w.step3.mode === "B";
+        $("mood-card-A").classList.toggle("active", !isB);
+        $("mood-card-B").classList.toggle("active", isB);
+        if ($("w-step3-input").value !== (w.step3.userText || "")) {
+          $("w-step3-input").value = w.step3.userText || "";
+        }
+        const wc = countEnglishWords($("w-step3-input").value);
+        $("w-step3-wc").textContent = `目前 ${wc} 字`;
+        $("w-step3-target").textContent = isB ? "目標：25–35 字（可用 and / because / so）" : "目標：15–25 字（2～3 句短句）";
+
+        // Render Step 4 Integrated Report
+        const rBox = $("w-report-content");
+        const earnedWriting = (state.dailyRewards.wStep1 ? 10 : 0) + (state.dailyRewards.wStep2 ? 10 : 0) + (state.dailyRewards.wStep3Awarded || 0);
+        rBox.innerHTML = `
+          <div class="report-hero">
+            <div><div class="report-stat-val">${isB ? "選項 B" : "選項 A"}</div><div class="report-stat-lbl">今日難度</div></div>
+            <div><div class="report-stat-val">${w.step3.wordCount || wc} 字</div><div class="report-stat-lbl">微寫作字數</div></div>
+            <div><div class="report-stat-val">🍬 ${earnedWriting} 顆</div><div class="report-stat-lbl">今日作文獲得</div></div>
+          </div>
+
+          <div class="w-card">
+            <div style="font-weight:700;color:var(--forest-dark);font-size:0.9rem;">📝 Step 1 & Step 2 造句回顧</div>
+            ${w.step1.map((q, i) => `
+              <div class="compare-box">
+                <div style="font-size:0.82rem;line-height:1.5;">
+                  <div><strong>Step 1-${i + 1} 原句：</strong>${escapeHtml(q.userText || "（未填寫）")}</div>
+                  <div style="color:var(--forest-dark);"><strong>✅ 修正：</strong>${escapeHtml(q.corrected || q.userText || "—")}</div>
+                </div>
+                ${q.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button>` : ""}
+              </div>
+            `).join("")}
+            <div class="compare-box">
+              <div style="font-size:0.82rem;line-height:1.5;">
+                <div><strong>Step 2 原句：</strong>${escapeHtml(w.step2.userText || "（未填寫）")}</div>
+                <div style="color:var(--forest-dark);"><strong>✅ 修正：</strong>${escapeHtml(w.step2.corrected || w.step2.userText || "—")}</div>
+              </div>
+              ${w.step2.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.corrected)}">🔊</button>` : ""}
+            </div>
+          </div>
+
+          <div class="w-card">
+            <div style="font-weight:700;color:var(--forest-dark);font-size:0.9rem;">✨ Step 3 微寫作精修對照</div>
+            <div class="compare-box"><div style="font-size:0.85rem;"><strong>你的原文 (Original)：</strong><br>${escapeHtml(w.step3.original || w.step3.userText || "（尚未提交）")}</div></div>
+            <div class="compare-box">
+              <div style="font-size:0.85rem;"><strong>✅ 文法修正版 (Corrected)：</strong><br>${escapeHtml(w.step3.corrected || w.step3.userText || "—")}</div>
+              ${w.step3.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step3.corrected)}">🔊</button>` : ""}
+            </div>
+            <div class="compare-box" style="background:linear-gradient(135deg,#FFF9E6,#EEF6F0);">
+              <div style="font-size:0.85rem;"><strong>🌟 地道升級版 (Native Polish)：</strong><br>${escapeHtml(w.step3.nativePolish || w.step3.corrected || "—")}</div>
+              ${w.step3.nativePolish ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step3.nativePolish)}">🔊</button>` : ""}
+            </div>
+          </div>
+
+          <div class="summary-card" style="margin-bottom:0;">
+            <div style="font-weight:700;color:var(--forest-dark);font-size:0.92rem;">💬 廣東話老師總評與亮點</div>
+            <div class="summary-text">${
+              (w.step3.highlights && w.step3.highlights.length)
+                ? w.step3.highlights.map(h => `• 🌟 ${escapeHtml(h)}`).join("\n") + (w.step3.nextTip ? `\n\n💡 下次小貼士：${escapeHtml(w.step3.nextTip)}` : "")
+                : "完成 Step 3 微寫作後，這裡就會顯示老師給你的專屬亮點與小貼士喔！"
+            }</div>
+          </div>
+        `;
+
+        // Bind audio & voice input buttons inside Writing Station
+        document.querySelectorAll("#panel-chat [data-wspeak]").forEach(btn => {
+          btn.addEventListener("click", () => speakText(btn.getAttribute("data-wspeak")));
+        });
+        document.querySelectorAll("#panel-chat [data-wmic]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const targetId = btn.getAttribute("data-wmic");
+            const inp = $(targetId);
+            if (!inp || !SpeechRecCtor) {
+              showToast("此瀏覽器不支援語音輸入。");
+              return;
+            }
+            if (activeRecognition) {
+              try { activeRecognition.stop(); } catch (e) {}
+              activeRecognition = null;
+              btn.classList.remove("listening");
+              return;
+            }
+            stopSpeech();
+            const rec = new SpeechRecCtor();
+            activeRecognition = rec;
+            rec.lang = state.accent || "en-GB";
+            rec.interimResults = false;
+            btn.classList.add("listening");
+            rec.onresult = (ev) => {
+              const spoken = ev.results?.[0]?.[0]?.transcript || "";
+              if (spoken) {
+                inp.value = (inp.value ? inp.value.trim() + " " : "") + spoken;
+                inp.dispatchEvent(new Event("input"));
+              }
+            };
+            rec.onerror = () => showToast("未能接收語音，請再試一次。");
+            rec.onend = () => { activeRecognition = null; btn.classList.remove("listening"); };
+            try { rec.start(); } catch (e) { activeRecognition = null; btn.classList.remove("listening"); }
+          });
+        });
+      }
+
+      async function checkStep1() {
+        const w = state.writing;
+        w.step1[0].userText = ($("w-s1-input-0")?.value || "").trim();
+        w.step1[1].userText = ($("w-s1-input-1")?.value || "").trim();
+        if (!w.step1[0].userText || !w.step1[1].userText) {
+          showToast("請先把兩題照樣造句都填好喔！");
+          return;
+        }
+        const btn = $("btn-w-check-step1");
+        btn.disabled = true;
+        btn.textContent = "檢查中...";
+        try {
+          if (state.apiKey) {
+            const data = await callGemini({
+              contents: [{
+                role: "user",
+                parts: [{
+                  text: `Check these 2 beginner English sentences for a Hong Kong learner. Reply in warm Hong Kong Cantonese. Return ONLY JSON:
+{"items": [{"feedback": "簡短廣東話回饋", "corrected": "修正後英文句"}, {"feedback": "簡短廣東話回饋", "corrected": "修正後英文句"}]}
+1. Target word "${w.step1[0].word}": "${w.step1[0].userText}"
+2. Target word "${w.step1[1].word}": "${w.step1[1].userText}"`
+                }]
+              }],
+              generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
+            });
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+            (parsed.items || []).slice(0, 2).forEach((it, idx) => {
+              w.step1[idx].feedback = it.feedback || "寫得唔錯！繼續加油！";
+              w.step1[idx].corrected = it.corrected || w.step1[idx].userText;
+              w.step1[idx].done = true;
+            });
+          } else {
+            w.step1.forEach(q => {
+              q.feedback = "願意開口寫英文已經好叻！（設定 API Key 可享即時文法批改）";
+              q.corrected = q.userText;
+              q.done = true;
+            });
+          }
+        } catch (err) {
+          w.step1.forEach(q => {
+            q.feedback = "收到你嘅句子啦！連線暫時繁忙，先比你順利通關。";
+            q.corrected = q.userText;
+            q.done = true;
+          });
+        } finally {
+          btn.disabled = false;
+          const rNum1 = w.round || 1;
+          const k1 = `wR${rNum1}_step1`;
+          if (rNum1 <= 2 && !state.dailyRewards[k1]) {
+            state.dailyRewards[k1] = true;
+            saveDailyRewards();
+            awardCandies(10, `完成今日第 ${rNum1}/2 次作文 Step 1 照樣造句！`);
+          } else if (rNum1 > 2) {
+            showToast("純練習模式：已完成 Step 1 檢查（今日 2 次獎勵已領齊）");
+          } else {
+            showToast(`第 ${rNum1} 回合已領取過 Step 1 糖果獎勵囉！`);
+          }
+          saveWritingState();
+          renderWritingStation();
+        }
+      }
+
+      async function checkStep2() {
+        const w = state.writing;
+        w.step2.userText = ($("w-step2-input")?.value || "").trim();
+        if (!w.step2.userText) {
+          showToast("先寫 1～2 句生活短句再提交喔！");
+          return;
+        }
+        const btn = $("btn-w-check-step2");
+        btn.disabled = true;
+        btn.textContent = "批改中...";
+        try {
+          if (state.apiKey) {
+            const wordStr = w.step2.words.map(v => v.word).join(", ");
+            const data = await callGemini({
+              contents: [{
+                role: "user",
+                parts: [{
+                  text: `Gently check this beginner everyday English short sentence(s) for a Hong Kong learner (target words: ${wordStr}). Reply in warm Hong Kong Cantonese. Return ONLY JSON:
+{"feedback": "簡短鼓勵與修正重點（廣東話）", "corrected": "自然修正後英文句"}
+Sentence: "${w.step2.userText}"`
+                }]
+              }],
+              generationConfig: { temperature: 0.45, responseMimeType: "application/json" }
+            });
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+            w.step2.feedback = parsed.feedback || "好自然嘅生活短句！";
+            w.step2.corrected = parsed.corrected || w.step2.userText;
+          } else {
+            w.step2.feedback = "寫得好好！（設定 API Key 可享 AI 批改與升級建議）";
+            w.step2.corrected = w.step2.userText;
+          }
+          w.step2.done = true;
+        } catch (err) {
+          w.step2.feedback = "收到你嘅創作！連線暫時繁忙，先比你順利前往 Step 3。";
+          w.step2.corrected = w.step2.userText;
+          w.step2.done = true;
+        } finally {
+          btn.disabled = false;
+          const rNum2 = w.round || 1;
+          const k2 = `wR${rNum2}_step2`;
+          if (rNum2 <= 2 && !state.dailyRewards[k2]) {
+            state.dailyRewards[k2] = true;
+            saveDailyRewards();
+            awardCandies(10, `完成今日第 ${rNum2}/2 次作文 Step 2 生活短句！`);
+          } else if (rNum2 > 2) {
+            showToast("純練習模式：已完成 Step 2 提交（今日 2 次獎勵已領齊）");
+          } else {
+            showToast(`第 ${rNum2} 回合已領取過 Step 2 糖果獎勵囉！`);
+          }
+          saveWritingState();
+          renderWritingStation();
+        }
+      }
+
+      async function submitStep3() {
+        const w = state.writing;
+        const text = ($("w-step3-input")?.value || "").trim();
+        if (!text) {
+          showToast("先寫幾句微寫作再查看整合報告喔！");
+          return;
+        }
+        w.step3.userText = text;
+        w.step3.original = text;
+        w.step3.wordCount = countEnglishWords(text);
+        const btn = $("btn-w-submit-step3");
+        btn.disabled = true;
+        btn.textContent = "整理報告中...";
+        try {
+          if (state.apiKey) {
+            const data = await callGemini({
+              contents: [{
+                role: "user",
+                parts: [{
+                  text: `You are a warm Hong Kong English writing teacher reviewing a short A2-B1 diary paragraph (Mode ${w.step3.mode}). Return ONLY valid JSON:
+{
+  "corrected": "只修文法與拼字、保留原意的英文段落",
+  "nativePolish": "母語人士日常更自然的升級版英文段落",
+  "highlights": ["寫得好的亮點1（廣東話）", "寫得好的亮點2（廣東話）"],
+  "nextTip": "1 個下次可以記住的小貼士（廣東話）"
+}
+Student draft: "${text}"`
+                }]
+              }],
+              generationConfig: { temperature: 0.5, responseMimeType: "application/json" }
+            });
+            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+            w.step3.corrected = parsed.corrected || text;
+            w.step3.nativePolish = parsed.nativePolish || parsed.corrected || text;
+            w.step3.highlights = Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 2) : ["勇敢嘗試串聯完整段落！", "用字貼近日常生活情境。"];
+            w.step3.nextTip = parsed.nextTip || "下次試下多加一個 because 或者 so，句子會更流暢。";
+          } else {
+            w.step3.corrected = text;
+            w.step3.nativePolish = text;
+            w.step3.highlights = ["成功完成今日自由微寫作！", "好好運用咗 Step 1 同 Step 2 嘅句子積木。"];
+            w.step3.nextTip = "設定 Gemini API Key 即可獲得 AI 地道升級版與老師總評。";
+          }
+          w.step3.done = true;
+        } catch (err) {
+          w.step3.corrected = text;
+          w.step3.nativePolish = text;
+          w.step3.highlights = ["成功完成微寫作挑戰！", "保持每日寫英文嘅好習慣。"];
+          w.step3.nextTip = "連線暫時繁忙，下次再試即可取得 AI 精修版。";
+          w.step3.done = true;
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "🎉 完成微寫作並查看整合報告";
+          // Record round reward (max 2 rewarded rounds/day, round 3+ pure practice)
+          w.round = w.round || 1;
+          w.completedRoundsToday = w.completedRoundsToday || 0;
+          const isRewardedRound = w.round <= 2;
+          const targetReward = w.step3.mode === "B" ? 20 : 10;
+          let earnedThisRound = 0;
+          if (isRewardedRound) {
+            const roundKey = `wR${w.round}_step3`;
+            const prev = state.dailyRewards[roundKey] || 0;
+            const diff = targetReward - prev;
+            if (diff > 0) {
+              state.dailyRewards[roundKey] = targetReward;
+              saveDailyRewards();
+              awardCandies(diff, `完成今日第 ${w.round}/2 次作文微寫作（選項 ${w.step3.mode}）！`);
+              earnedThisRound = diff;
+            }
+          } else {
+            showToast("純練習模式完成！今日 2 次糖果獎勵已全部領取 ✨");
+          }
+
+          // Track exclusions for round 2 non-repeating prompts
+          if (!w.usedExclusions) w.usedExclusions = { topics: [], step1Words: [], step2Topics: [], step2Words: [] };
+          if (w.topic && !w.usedExclusions.topics.includes(w.topic)) w.usedExclusions.topics.push(w.topic);
+          w.step1.forEach(q => { if (q.word && !w.usedExclusions.step1Words.includes(q.word)) w.usedExclusions.step1Words.push(q.word); });
+          if (w.step2.prompt && !w.usedExclusions.step2Topics.includes(w.step2.prompt)) w.usedExclusions.step2Topics.push(w.step2.prompt);
+          (w.step2.words || []).forEach(v => { if (v.word && !w.usedExclusions.step2Words.includes(v.word)) w.usedExclusions.step2Words.push(v.word); });
+
+          if (!w.savedReportForRound) {
+            w.completedRoundsToday = Math.max(w.completedRoundsToday, w.round);
+            w.savedReportForRound = true;
+            const totalRoundCandies = (isRewardedRound ? (10 + 10 + targetReward) : 0);
+            const reportEntry = {
+              id: `${state.today}_r${w.round}_${Date.now()}`,
+              date: state.today,
+              round: w.round,
+              topic: w.topic,
+              mode: w.step3.mode,
+              candies: totalRoundCandies,
+              step1: w.step1.map(q => ({ word: q.word, userText: q.userText, corrected: q.corrected })),
+              step2: { prompt: w.step2.prompt, userText: w.step2.userText, corrected: w.step2.corrected },
+              step3: {
+                original: w.step3.original,
+                corrected: w.step3.corrected,
+                nativePolish: w.step3.nativePolish,
+                highlights: w.step3.highlights,
+                nextTip: w.step3.nextTip
+              }
+            };
+            state.writingReports.unshift(reportEntry);
+            storageSet(STORAGE_KEYS.WRITING_REPORTS, JSON.stringify(state.writingReports.slice(0, 120)));
+          }
+
+          markCheckin("chat");
+          saveWritingState();
+          setWritingStep(4);
+        }
       }
 
       // Full 100-Card Ghibli-Inspired Collection Database (#001-#090 Normal/Rare, #091-#100 Secret Rare)
@@ -5522,7 +6382,9 @@ STRICT RULES:
         `;
       }
 
-      // Exact requested probability engine: 0.05% Secret Rare + 50% duplicate within pool
+      // Upgraded probability engine:
+      // - Secret (#091-#100): 0.05%, 100% unowned NEW until all 10 secret cards owned
+      // - Normal (#001-#090): 99.95%, 50% dup normally, 100% NEW when dupStreak >= 2 (pity)
       function drawSingleCard() {
         const isSecret = Math.random() < 0.0005;
         const pool = CARD_CATALOG.filter(c => c.rarity === (isSecret ? "secret" : "normal"));
@@ -5530,19 +6392,80 @@ STRICT RULES:
         const unowned = pool.filter(c => !(state.collectedCards[c.id] || 0));
 
         let picked;
-        if (owned.length === 0) {
-          picked = unowned[Math.floor(Math.random() * unowned.length)];
-        } else if (unowned.length === 0) {
-          picked = owned[Math.floor(Math.random() * owned.length)];
+        if (isSecret) {
+          // 100% new secret card until all 10 are collected
+          if (unowned.length > 0) {
+            picked = unowned[Math.floor(Math.random() * unowned.length)];
+          } else {
+            picked = owned[Math.floor(Math.random() * owned.length)];
+          }
         } else {
-          const drawDup = Math.random() < 0.5;
-          const sub = drawDup ? owned : unowned;
-          picked = sub[Math.floor(Math.random() * sub.length)];
+          // Normal pool with 50% dup rate + dupStreak >= 2 guaranteed NEW pity
+          if (owned.length === 0) {
+            picked = unowned[Math.floor(Math.random() * unowned.length)];
+          } else if (unowned.length === 0) {
+            picked = owned[Math.floor(Math.random() * owned.length)];
+          } else if (state.dupStreak >= 2) {
+            picked = unowned[Math.floor(Math.random() * unowned.length)];
+          } else {
+            const drawDup = Math.random() < 0.5;
+            const sub = drawDup ? owned : unowned;
+            picked = sub[Math.floor(Math.random() * sub.length)];
+          }
         }
 
         const wasNew = !(state.collectedCards[picked.id] > 0);
         state.collectedCards[picked.id] = (state.collectedCards[picked.id] || 0) + 1;
+        if (wasNew) {
+          state.dupStreak = 0;
+        } else {
+          state.dupStreak += 1;
+          state.dupCount += 1;
+        }
         return { card: picked, isNew: wasNew };
+      }
+
+      function exchangeDuplicatesForNewCard() {
+        if (state.dupCount < 5) {
+          showToast(`重複卡不足，還差 ${5 - state.dupCount} 張喔！`);
+          return;
+        }
+        state.dupCount -= 5;
+        storageSet(STORAGE_KEYS.DUP_COUNT, String(state.dupCount));
+
+        const unownedNormal = CARD_CATALOG.filter(c => c.rarity === "normal" && !(state.collectedCards[c.id] > 0));
+        const unownedSecret = CARD_CATALOG.filter(c => c.rarity === "secret" && !(state.collectedCards[c.id] > 0));
+
+        // All 100 cards graduation safeguard: refund 20 candies
+        if (unownedNormal.length === 0 && unownedSecret.length === 0) {
+          awardCandies(20, "全圖鑑 100 張畢業好禮！退還 20 顆糖果 👑");
+          renderGachaGallery();
+          return;
+        }
+
+        const pickPool = unownedNormal.length > 0 ? unownedNormal : unownedSecret;
+        const picked = pickPool[Math.floor(Math.random() * pickPool.length)];
+        state.collectedCards[picked.id] = (state.collectedCards[picked.id] || 0) + 1;
+        state.dupStreak = 0;
+        storageSet(STORAGE_KEYS.DUP_STREAK, "0");
+        storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
+        storageSet(STORAGE_KEYS.DUP_COUNT, String(state.dupCount));
+        storageSet(STORAGE_KEYS.DUP_STREAK, String(state.dupStreak));
+        checkAndUnlockStories();
+        checkAndUnlockStories();
+        renderGachaGallery();
+
+        const grid = $("gacha-reveal-grid");
+        grid.innerHTML = `
+          <div class="reveal-card ${picked.rarity === "secret" ? "secret" : ""}">
+            <span class="rc-badge new">🆕 必出新卡!</span>
+            <div style="margin-top:10px;">${cardSvgBadge(picked, 64)}</div>
+            <div class="col-num">#${picked.id}${picked.rarity === "secret" ? " ✨隱藏" : ""}</div>
+            <div class="col-name">${escapeHtml(picked.name_zh)}</div>
+            <div style="font-size:0.68rem;color:var(--ink-muted);margin-top:2px;">${escapeHtml(picked.name_en)}</div>
+          </div>
+        `;
+        $("gacha-reveal-modal").classList.add("show");
       }
 
       function updateGachaButtons() {
@@ -5560,6 +6483,18 @@ STRICT RULES:
           btn.disabled = !enough;
           hint.textContent = enough ? `➔ 抽 ${c.count} 張` : `還差 ${c.cost - stars} 顆糖`;
         });
+        const dupLbl = $("dup-count-label");
+        const pityLbl = $("pity-status-label");
+        const exBtn = $("btn-dup-exchange");
+        if (dupLbl) dupLbl.textContent = `${state.dupCount} / 5 張`;
+        if (pityLbl) {
+          if (state.dupStreak >= 2) {
+            pityLbl.innerHTML = `<span class="pity-highlight">✨ 下一抽一般卡必出新卡！</span>`;
+          } else {
+            pityLbl.textContent = `距離保底新卡還差：${Math.max(1, 2 - state.dupStreak)} 次重複`;
+          }
+        }
+        if (exBtn) exBtn.disabled = state.dupCount < 5;
       }
 
       function performGachaDraw(cost, count) {
@@ -5588,6 +6523,150 @@ STRICT RULES:
           </div>
         `).join("");
         $("gacha-reveal-modal").classList.add("show");
+      }
+
+
+      // Embedded validated stories.json fallback (also attempts fetch("stories.json") first)
+      const BUILTIN_STORIES = [{"id": 101, "tier": "link", "rewardCandies": 20, "recipe": [1, 2, 17, 26, 47], "elementsSummary": "森林裡的煤炭精靈、晨霧中的木造茶屋、玻璃瓶裡的金平糖、茶壺冒起的白蒸氣、木架上的手繪茶碗", "titleEn": "Morning Tea with Soot Sprites", "titleZh": "煤炭精靈的晨霧茶會", "storyEn": "Early mist wrapped around the wooden teahouse at the edge of the forest. Inside, an iron kettle sang softly, sending ribbons of white steam toward the low rafters. On the shelf, hand-painted tea bowls waited patiently for the first warm pour. Suddenly, tiny soot sprites tumbled out from behind the jar of colorful star candies. They giggled, lifted one bright sweet apiece, and rolled happily back into the quiet morning shadows before the sun climbed higher over the cedar trees.", "storyZh": "清晨的薄霧輕輕環繞著森林邊緣的木造茶屋。屋裡，鐵茶壺輕聲歌唱，一縷縷白蒸氣緩緩飄向低矮的木樑。木架上，手繪茶碗靜靜等待著第一道溫熱的茶湯。忽然，幾隻小小的煤炭精靈從裝滿五彩金平糖的玻璃瓶後滾了出來。牠們咯咯笑著，各自捧起一顆亮晶晶的糖果，在陽光爬上杉樹梢前，開心地滾回了安靜的晨影裡。", "imagePath": "images/stories/story_101.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm morning lighting filtering through mist, rich background details, no text. Inside a cozy wooden teahouse overlooking a foggy cedar forest, a steaming iron kettle rests on a low hearth beside hand-painted ceramic tea bowls on wooden shelves. On the counter, a clear glass jar filled with pastel star candies attracts tiny playful black soot sprites emerging from the shadows to carry colorful candies away, soft golden sunbeams, hand-painted gouache texture, heartwarming atmosphere."}, {"id": 102, "tier": "link", "rewardCandies": 20, "recipe": [3, 7, 10, 48, 76], "elementsSummary": "石板路上的小蝸牛、青苔石階的綠青蛙、雨滴輕敲的玻璃窗、雨後天邊的雙彩虹、雨傘尖滴落的水珠", "titleEn": "After the Gentle Rain", "titleZh": "細雨過後的雙彩虹", "storyEn": "All afternoon, soft raindrops tapped a sleepy rhythm against the glass windowpane. When the shower finally slowed, a young traveler stepped outside with a clear umbrella, watching silver drops fall from its tip onto the wet garden lane. On the stone path, a tiny snail began its careful journey past a mossy step where a bright green tree frog blinked happily. Looking up above the damp rooftops, everyone saw a glowing double rainbow stretching across the washed blue sky.", "storyZh": "整個下午，輕柔的雨滴在玻璃窗上敲出讓人想睡的節奏。雨勢終於放緩時，一位旅人撐著雨傘走出門，看著晶亮的水珠從傘尖滴落到濕潤的花園小徑上。石板路上，一隻小蝸牛展開牠小心翼翼的旅程，慢慢爬過長滿青苔的石階；一隻翠綠的青蛙就在那裡眨著眼睛。抬頭望向微濕的屋頂上方，一道發光的雙彩虹正橫跨在洗淨的藍天之上。", "imagePath": "images/stories/story_102.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm post-rain golden lighting, rich background details, no text. View from a garden cottage porch looking past a glass windowpane still dotted with raindrops toward a wet stone path. A person holds a slightly tilted umbrella with glistening water droplets falling from its tip. On the mossy stone steps sits a small green tree frog beside a tiny snail crawling along the stones. In the distant clearing sky over lush greenery, a luminous double rainbow arches softly across the clouds."}, {"id": 103, "tier": "link", "rewardCandies": 20, "recipe": [4, 18, 22, 31, 72], "elementsSummary": "風車山丘的蒲公英、雲端飄過的白羽雀、山谷盡頭的紅屋頂、山坡上的黑色腳踏車、草帽上綁的藍絲帶", "titleEn": "Windmill Hill Ride", "titleZh": "風車山丘的單車風", "storyEn": "A warm breeze raced across windmill hill, lifting hundreds of white dandelion seeds into the bright air. Near the crest, a black bicycle leaned quietly against the grass while a straw hat with a blue ribbon rested in the basket. From this high meadow, the red roofs of the valley village looked like tiny painted toys nestled among green trees. Far overhead, a graceful white bird glided effortlessly through soft drifting clouds, carrying the peaceful promise of a long summer afternoon.", "storyZh": "溫暖的微風吹過風車山丘，把數百顆白色的蒲公英種子捲進明亮的空氣中。靠近山坡頂端，一輛黑色腳踏車安靜地停靠在草地上，車籃裡放著一頂綁著藍絲帶的草帽。從這片高高的草地望下去，山谷盡頭的紅屋頂就像藏在綠樹間的小小彩繪玩具。遠高的天空中，一隻優雅的白羽雀在柔軟的浮雲間輕鬆滑翔，彷彿帶著漫長夏日午後的寧靜約定。", "imagePath": "images/stories/story_103.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, bright warm sunlit lighting, rich background details, no text. A breezy green windmill hill dotted with floating white dandelion seeds. In the foreground, a classic black bicycle rests against the grass with a woven straw hat tied with a fluttering blue ribbon inside the basket. Below the hillside lies a sweeping valley village with charming red-roofed cottages surrounded by trees. High above among fluffy cumulus clouds, a white bird glides gracefully through the cerulean sky."}, {"id": 104, "tier": "link", "rewardCandies": 20, "recipe": [5, 12, 34, 49, 66], "elementsSummary": "鐵道平交道的海風、海角燈塔的暖橘燈、漁港旁曬網的小屋、小島岸邊的白貝殼、沙灘寫下的小問候", "titleEn": "Postcard from the Sea Crossing", "titleZh": "海邊平交道的問候", "storyEn": "Every evening, a salty sea breeze swept gently through the little railway crossing beside the bay. Down along the shore, fishermen packed their ropes beside the old net-mending hut while the cape lighthouse flickered to life with a warm orange glow. A girl wandered across the quiet sand, picking up a smooth white shell shaped like a tiny fan. With a piece of driftwood, she carefully wrote a simple greeting on the beach, smiling as gentle waves raced toward it.", "storyZh": "每天傍晚，帶著鹹味的海風都會輕輕吹過海灣旁的小小鐵道平交道。沿著海岸，漁夫們在舊曬網小屋旁收好繩索，而海角的燈塔也點亮了溫暖的橘色燈光。一位女孩在安靜的沙灘上散步，拾起一枚像小扇子一樣光滑的白貝殼。她用一根浮木，在沙灘上認真寫下一句簡單的問候，微笑著看溫柔的海浪朝文字輕輕湧來。", "imagePath": "images/stories/story_104.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, golden hour coastal lighting, rich background details, no text. A nostalgic seaside railway crossing overlooking a tranquil bay at sunset. In the middle distance stand a weathered wooden net-mending hut by a small fishing harbor and a white cape lighthouse glowing with warm orange light on a rocky cliff. In the foreground on the sandy cove shore, a pale white seashell lies beside simple wave-like doodles traced in the sand as gentle sea foam rolls in."}, {"id": 105, "tier": "link", "rewardCandies": 20, "recipe": [6, 8, 51, 55, 75], "elementsSummary": "陽光灑落的麵包店、午後窗邊的橘貓咪、烤得香脆的蜂蜜餅、咖啡館的手沖濾杯、廚房架上的香料罐", "titleEn": "Sunlight and Honey Biscuits", "titleZh": "陽光、橘貓與蜂蜜餅", "storyEn": "Golden afternoon light poured straight through the front window of the sunlit corner bakery. Along the warm sill, a plump orange cat curled into a sleepy circle, twitching one ear whenever the door chime rang softly. Behind the counter, glass spice jars sparkled in neat rows beside a ceramic pour-over coffee dripper releasing a rich, comforting aroma. The baker pulled a fresh tray of crisp honey biscuits from the oven, filling the cozy little room with sweetness and quiet joy.", "storyZh": "金黃色的午後陽光直接灑進街角麵包店的落地窗。溫暖的窗台上，一隻圓滾滾的橘貓蜷成睡眼惺忪的毛球，每當門鈴輕響便抖動一下耳朵。櫃檯後方，一整排玻璃香料罐閃閃發光，旁邊的手沖咖啡濾杯正飄出濃郁又安心的香氣。麵包師傅從烤爐端出剛出爐的香脆蜂蜜餅，讓整間溫暖的小屋都溢滿了甜蜜與平靜的喜悅。", "imagePath": "images/stories/story_105.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm golden afternoon sunlight pouring through windows, rich background details, no text. Inside a charming sunlit corner bakery cafe, an orange tabby cat naps peacefully on the warm wooden windowsill. On the counter sits a ceramic pour-over coffee dripper steaming gently beside a plate of crisp golden honey biscuits. Behind the counter, wooden kitchen shelves display rows of colorful glass spice jars catching the warm dust-mote sunbeams, inviting cozy storytelling atmosphere."}, {"id": 106, "tier": "link", "rewardCandies": 20, "recipe": [9, 28, 45, 78, 84], "elementsSummary": "老樟樹下的木長椅、林間空地的野餐布、夏夜陽台的西瓜盤、老樹根旁的小白兔、檸檬汽水的細氣泡", "titleEn": "Picnic Under the Camphor Tree", "titleZh": "老樟樹下的夏日時光", "storyEn": "On the warmest Saturday of July, friends spread a checkered picnic cloth in a shaded clearing beneath a giant old camphor tree. Beside the weathered wooden bench sat a chilled plate of sweet watermelon slices and tall glasses of fizzy lemonade rising with sparkling bubbles. Laughter drifted gently across the grass until everyone grew quiet at once. Peeking shyly from behind the gnarled tree roots, a tiny white rabbit sniffed the cool breeze before hopping swiftly toward the clover patch.", "storyZh": "七月最溫暖的星期六，朋友們在一棵巨大的老樟樹下、樹影涼爽的林間空地鋪開了格紋野餐布。舊木長椅旁放著一盤冰涼香甜的西瓜，還有一杯杯冒著細小氣泡的檸檬汽水。笑聲在草地上輕輕飄散，直到大家忽然同時安靜下來。原來一隻小小的小白兔正害羞地從盤根錯節的老樹根後探出頭，聞了聞涼風，才敏捷地跳向三葉草叢。", "imagePath": "images/stories/story_106.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, dappled warm summer afternoon lighting, rich background details, no text. A serene forest clearing beneath a towering ancient camphor tree with thick mossy roots. Next to a rustic wooden bench, a checkered picnic blanket holds a plate of bright red watermelon slices and tall glasses of fizzy lemonade shimmering with tiny bubbles. Near the massive tree roots, a curious little white rabbit peeks out softly into the sunlit meadow dotted with white clover."}, {"id": 107, "tier": "link", "rewardCandies": 20, "recipe": [11, 13, 27, 50, 87], "elementsSummary": "田埂邊的螢火微光、山間小溪的紙船夢、石橋下遊過的錦鯉、山徑上的苔蘚石燈、清晨湖面的薄白霧", "titleEn": "Paper Boats and Fireflies", "titleZh": "溪邊紙船與螢火光", "storyEn": "As dawn mist still drifted thinly across the quiet lake, a gentle brook wound past a mossy stone lantern along the mountain trail. Beneath an arched stone bridge, colorful koi swam slowly in clear circles like floating autumn leaves. Two children knelt on the bank and released a tiny white paper boat carrying their secret wishes downstream. When twilight arrived, soft golden fireflies rose from the nearby rice fields, lighting the little vessel as it drifted peacefully into the evening.", "storyZh": "當清晨的薄白霧仍淡淡飄浮在安靜的湖面，一條溫柔的山間小溪正流過山徑旁的苔蘚石燈。拱形石橋下，色彩斑斕的錦鯉在清澈溪水中緩緩游著圈，像飄浮的秋葉。兩個孩子跪在溪邊，放下一艘載著小小心願的白色紙船順流而下。當暮色降臨，柔和的金色螢火微光從鄰近的田埂升起，溫柔照亮這艘慢慢漂向夜色的小船。", "imagePath": "images/stories/story_107.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, magical twilight blending soft blue dusk with warm golden lantern glow, rich background details, no text. Along a mountain brook flowing out of a misty tranquil lake, an arched stone bridge spans clear water where bright koi swim below. On the mossy bank stands an ancient glowing stone lantern beside tiny golden fireflies dancing near the rice field edge. A delicate folded white paper boat floats gently down the sparkling current."}, {"id": 108, "tier": "link", "rewardCandies": 20, "recipe": [14, 19, 32, 65, 88], "elementsSummary": "黃昏郵筒與明信片、舊書店裡的黃銅燈、木桌上的手寫日記、書頁間夾的乾楓葉、木箱裡的黑膠唱片", "titleEn": "Autumn Letters in the Bookshop", "titleZh": "舊書店的楓葉明信片", "storyEn": "Just after dropping a postcard into the red dusk postbox outside, Nora ducked into her favorite secondhand bookshop. Inside, a warm brass lamp glowed above a sturdy wooden desk where she opened her handwritten diary. Carefully, she tucked a pressed red maple leaf between the pages to remember the crisp afternoon walk. In the quiet corner, an old wooden crate stood packed with classic vinyl records, while soft jazz floated gently through the dusty, fragrant air of well-loved stories.", "storyZh": "剛把一張明信片投進外頭黃昏中的紅色郵筒，諾拉便走進了她最喜歡的舊書店。店裡，一盞溫暖的黃銅燈照亮了結實的木桌，她在那裡翻開自己的手寫日記。她小心翼翼地把一片乾燥的紅楓葉夾進書頁間，記住這個清爽的午後散步。安靜的角落裡，一個舊木箱裝滿了經典黑膠唱片，溫柔的爵士樂正輕輕飄蕩在充滿書香的空氣中。", "imagePath": "images/stories/story_108.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm amber evening lamp lighting, rich background details, no text. Inside a cozy nostalgic secondhand bookshop looking out through a front window toward a vintage red postbox at dusk with a postcard tucked near the slot. On a worn wooden desk sits an open handwritten diary beneath a glowing brass desk lamp, with a delicate pressed red maple leaf resting between the pages. Beside the desk stands a wooden crate full of vintage vinyl records."}, {"id": 109, "tier": "link", "rewardCandies": 20, "recipe": [15, 23, 39, 57, 73], "elementsSummary": "屋頂曬乾的亞麻布、風鈴輕響的木廊下、竹籬笆旁的白山茶、秋日陽台曬的柿餅、窗前搖曳的迷迭香", "titleEn": "Veranda Breeze in Autumn", "titleZh": "木廊下的秋日曬風", "storyEn": "Autumn sunlight warmed the old wooden veranda where a glass wind chime sang whenever the breeze passed. Above the eaves, soft linen sheets dried on the roof line, fluttering gently like white sails against the clear sky. Along the balcony tray, sweet orange persimmons cured slowly in the crisp air beside potted rosemary swaying lazily by the window. Beyond the low bamboo fence, a single white camellia bloomed quietly, reminding everyone that simple household chores hold a gentle kind of magic.", "storyZh": "秋日陽光溫暖了古老的木廊，每當微風拂過，玻璃風鈴便輕聲響起。屋簷上方，柔軟的亞麻布在屋頂晾曬，在晴朗的藍天下像白帆一樣輕輕飄揚。陽台竹篩上，香甜的柿餅正隨著清爽的空氣慢慢曬乾，旁邊窗前的迷迭香也在微風中慵懶搖曳。低矮的竹籬笆外，一朵白山茶靜靜綻放，彷彿提醒著大家，平凡的日常瑣事裡也藏著溫柔的魔法。", "imagePath": "images/stories/story_109.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, crisp golden autumn daylight, rich background details, no text. A serene Japanese-inspired wooden house veranda with a delicate glass wind chime hanging under the eaves. On a sunny balcony rack, bright orange persimmons dry neatly beside a terracotta pot of swaying rosemary on the windowsill. Up on the sunlit roof edge, clean white linen sheets flutter in the breeze. Beyond the bamboo fence along the garden path, white camellia blossoms glow against dark green leaves."}, {"id": 110, "tier": "link", "rewardCandies": 20, "recipe": [16, 41, 46, 59, 85], "elementsSummary": "松林深處的小蘑菇、樹洞裡藏著的松果、微風吹過的麥浪聲、草地上停著的紅蜻蜓、松針覆蓋的安靜路", "titleEn": "Secrets of the Pine Trail", "titleZh": "松針小徑的秘密收藏", "storyEn": "Following a quiet footpath thickly carpeted with golden pine needles, Ken listened to the soft whisper of nearby wheat waves drifting from the valley. Near an ancient trunk, he discovered three plump pinecones carefully hidden inside a dry tree hollow, probably saved by a busy squirrel. Beneath the cool ferns grew a cluster of tiny speckled mushrooms glowing gently in the filtered sunlight. Just before turning home, a bright red dragonfly hovered over the meadow grass and rested lightly on his sleeve.", "storyZh": "沿著一條厚厚鋪滿金色松針的安靜小路，阿健聽見山谷裡傳來微風吹過麥浪的輕柔沙沙聲。在一棵古老樹幹旁，他發現三顆飽滿的松果被小心地藏在乾燥的樹洞裡，大概是忙碌的小松鼠存下來的。涼爽的蕨類植物下，長著一小叢帶著斑點的小蘑菇，在透過樹葉的陽光下微微發亮。就在準備回家前，一隻鮮紅的蜻蜓在草地上停駐，輕輕落在了他的袖口。", "imagePath": "images/stories/story_110.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, dappled warm golden forest lighting, rich background details, no text. A peaceful woodland footpath covered in soft pine needles winding along the edge of a golden whispering wheat field. Beside the trail stands an old pine tree with a small hollow holding neatly tucked pinecones. At the mossy base grow clusters of cute tiny red-and-cream forest mushrooms. In the sunlit grassy foreground, a delicate red dragonfly rests softly on a tall blade of grass."}, {"id": 111, "tier": "link", "rewardCandies": 20, "recipe": [20, 21, 33, 61, 74], "elementsSummary": "庭院角落的紫陽花、晨露未乾的野莓園、清晨開花的牽牛花、清晨市集的藤編籃、石階縫裡的小雛菊", "titleEn": "Morning Market Basket", "titleZh": "清晨花園的藤編籃", "storyEn": "Before the village awoke, Mia walked into the misty backyard carrying a sturdy woven market basket. Blue hydrangeas brightened the quiet courtyard corner while fresh morning glories opened wide toward the pale gold dawn. Tiny white daisies peeked bravely from the narrow cracks between the garden stone steps. She stepped carefully into the berry garden, where dark wild berries glistened with cool morning dew. Within ten quiet minutes, her woven basket brimmed with color, ready for the busy weekend morning market.", "storyZh": "在村莊還沒完全甦醒前，米雅提著結實的藤編籃走進了薄霧瀰漫的後院。藍色的紫陽花點亮了安靜的庭院角落，清晨開花的牽牛花正迎著淡金色的曙光大大綻放。小小的小雛菊勇敢地從庭院石階的縫隙裡探出頭。她小心走進野莓園，那裡深紫色的野莓還閃耀著冰涼的晨露。不到十分鐘，她的藤編籃就裝滿了繽紛色彩，準備好迎接熱鬧的週末清晨市集。", "imagePath": "images/stories/story_111.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, fresh golden-blue early morning light, rich background details, no text. A lush cottage courtyard garden in early dawn featuring blooming blue hydrangeas in the corner and climbing purple morning glories along a wooden trellis. Tiny white daisies grow out of the cracks in worn stone steps leading to a dewy berry garden patch. In the foreground rests a rustic woven market basket freshly filled with glistening dark berries dotted with morning dew."}, {"id": 112, "tier": "link", "rewardCandies": 20, "recipe": [24, 30, 36, 38, 77], "elementsSummary": "稻穗低垂的金色田、秋風捲起的銀杏葉、草原上奔跑的小羊、傍晚雲層的玫瑰金、夕陽染紅的單車道", "titleEn": "Rose-Gold Sunset Path", "titleZh": "玫瑰金夕陽的秋日路", "storyEn": "Late October painted the valley in unforgettable shades of honey and flame. Heavy heads of rice bowed gracefully across the golden autumn field while a playful autumn breeze spun bright yellow ginkgo leaves high above the lane. On a gentle grassy slope nearby, two fluffy white lambs bounded joyfully toward their wooden barn. Overhead, rose-gold evening clouds drifted lazily across the glowing horizon, casting a warm scarlet ribbon all along the quiet bike lane leading home to dinner.", "storyZh": "十月下旬把整個山谷染成了令人難忘的蜂蜜色與暖橘色。低垂的稻穗在金色秋田中優雅彎下腰，調皮的秋風將亮黃色的銀杏葉高高捲起在小路之上。不遠處緩緩的草坡上，兩隻毛茸茸的小羊開心地朝木造穀倉奔跑。頭頂上，玫瑰金的傍晚雲層在發光的天際線懶洋洋地飄移，把整條安靜的單車道染成溫暖的紅暈，溫柔引導著大家回家吃晚餐。", "imagePath": "images/stories/story_112.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, glowing rose-gold and crimson sunset lighting, rich background details, no text. A winding rural bike lane glowing softly red under the evening sun, cutting between golden autumn rice fields heavy with grain. Swirling bright yellow ginkgo leaves dance through the warm air from tall roadside trees. On a nearby rolling green meadow slope, two cheerful little white lambs run playfully. Dramatic rose-gold clouds stretch softly across the expansive twilight sky."}, {"id": 113, "tier": "link", "rewardCandies": 20, "recipe": [25, 37, 52, 71, 90], "elementsSummary": "小站月台的藍行李、書包掛著的小木牌、車站鐘樓的整點響、夜航船隻的綠信號、清晨第一班渡輪鐘", "titleEn": "The First Harbor Departure", "titleZh": "清晨第一班渡輪的旅程", "storyEn": "A crisp silver ring echoed from the station clock tower just as the town began to stir. On the quiet wooden platform waited a neat blue suitcase beside a school satchel decorated with a hand-carved wooden charm. Below the embankment lay the sleeping harbor, where the green signal light of a night boat blinked steadily through the cool dusk-blue air. Soon, the first morning ferry bell sounded across the sparkling bay, inviting every hopeful young traveler to step aboard a brand-new day.", "storyZh": "當小鎮正要甦醒時，車站鐘樓傳來一聲清脆的整點鐘響。安靜的木造月台上，放著一只整齊的藍色行李箱，旁邊的書包上掛著一塊手雕小木牌。堤防下方是半睡的港口，一艘夜航船隻的綠色信號燈在涼爽的晨藍空氣中穩定閃爍。很快地，清晨第一班渡輪的鐘聲迴盪在波光粼粼的海灣上，溫柔邀請每位懷抱希望的旅人，一起踏上嶄新的一天。", "imagePath": "images/stories/story_113.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, crisp pale dawn lighting blending cool blue with soft morning gold, rich background details, no text. A quiet coastal train station platform featuring an old stone clock tower overlooking a peaceful harbor bay below. Resting on the wooden bench are a vintage blue suitcase and a canvas satchel adorned with a small carved wooden charm. Out on the glistening water, a white morning ferry approaches with a brass deck bell while a distant boat shows a tiny green navigation light."}, {"id": 114, "tier": "link", "rewardCandies": 20, "recipe": [29, 44, 68, 83, 89], "elementsSummary": "半夜亮著的街角燈、閣樓裡的古老望遠鏡、山屋牆上的布穀鐘、夜間電車的窗內燈、星空帳篷的暖黃光", "titleEn": "Midnight Windows and Stars", "titleZh": "午夜街燈與星空帳篷", "storyEn": "Long after midnight settled over the valley, a lone corner street lamp cast a gentle golden puddle across the quiet alley. High inside the mountain cottage, the wooden cuckoo clock ticked peacefully while a curious boy peered through an antique brass telescope in the attic. Down in the valley below, a tiny night train glided silently past, its bright warm windows glowing like moving pearls. Beyond the meadow fence, a warm yellow camping tent shimmered quietly beneath a wide blanket of stars.", "storyZh": "午夜靜靜籠罩山谷許久後，街角那盞孤單的燈籠仍在安靜的小巷裡灑下一灘溫柔金光。山屋高處的牆上，木造布穀鐘平靜地滴答作響，一個充滿好奇心的男孩正透過閣樓裡的古老黃銅望遠鏡望向夜空。山下，一列夜間電車無聲滑過，明亮溫暖的車窗像一串會移動的珍珠。草地籬笆外，一頂散發暖黃光芒的星空帳篷正安靜地閃耀在遼闊的星毯之下。", "imagePath": "images/stories/story_114.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, enchanting deep indigo midnight sky lit by warm golden accents, rich background details, no text. View from a mountain cottage hillside where an open attic window reveals an antique brass telescope and a cozy wooden cuckoo clock on the warm interior wall. Down along the sleepy lane glows a single street corner lamp, while in the valley below a nostalgic night train glides across the hills with glowing yellow windows. On a nearby meadow ridge, a canvas camping tent radiates warm light beneath glittering stars."}, {"id": 115, "tier": "link", "rewardCandies": 20, "recipe": [35, 43, 63, 69, 82], "elementsSummary": "雪夜裡冒煙的煙囪、午睡時蓋的碎花被、燈下縫補的彩色線、溫泉池面飄的柚子、手織毛衣的暖米色", "titleEn": "Snowy Night Warmth", "titleZh": "雪夜煙囪與柚子溫泉", "storyEn": "Soft snowflakes drifted silently past the mountain cabin while pale woodsmoke curled warmly from its brick chimney. Inside by the table lamp, grandmother used bright spools of colored thread to mend the sleeve of a soft cream knit sweater. On the tatami corner lay a cozy floral quilt waiting for an early winter nap. Just outside behind the frosted sliding door, fresh yellow yuzu floated gently atop the steaming wooden hot spring, sending fragrant citrus clouds into the crisp snowy night.", "storyZh": "柔軟的雪花靜靜飄過山中小屋，淡白色的木柴煙霧從磚造煙囪溫暖地捲向夜空。屋內的桌燈下，奶奶正拿著幾捲彩色棉線，細心縫補著一件暖米色的手織毛衣。榻榻米角落鋪著一床舒適的碎花被，等著冬天早早的午睡時光。就在磨砂拉門外頭，幾顆新鮮的黃色柚子輕輕飄浮在冒著熱氣的木造溫泉池面，把清新的柑橘香氣送進冷冽的雪夜裡。", "imagePath": "images/stories/story_115.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, cozy winter contrast between cool blue snowy night and glowing warm amber interior, rich background details, no text. Cutaway-feeling cozy porch scene of a snowy wooden mountain cabin with gentle smoke rising from its chimney. Inside under warm lamp light lie spools of colored thread next to a folded cream knit sweater and a floral patchwork quilt. Just outside the sliding shoji door on a snow-dusted deck sits a steaming outdoor wooden hot spring bath with bright yellow yuzu floating on the water."}, {"id": 116, "tier": "link", "rewardCandies": 20, "recipe": [40, 42, 56, 64, 79], "elementsSummary": "溪邊洗菜的木水盆、巷弄轉角的花束攤、窗台盆栽的小多肉、果園裡熟透的青蘋果、木盤上的抹茶大福", "titleEn": "Green Apple and Matcha", "titleZh": "青蘋果與花束小巷", "storyEn": "Beside a clear courtyard stream, Leo rinsed fresh garden greens inside a smooth wooden basin while water sparkled around his wrists. Along the sunny lane corner just outside stood a cheerful little flower cart overflowing with daisies and lavender bundles. Up on the kitchen windowsill, tiny potted succulents soaked in the bright morning warmth. After finishing his chores, Leo sat happily by the open door to share ripe green orchard apples and soft matcha mochi arranged neatly on a carved wooden tray.", "storyZh": "在清澈的庭院小溪旁，里歐把剛摘下的蔬菜放進光滑的木水盆裡清洗，水花在他的手腕周圍閃閃發光。就在外頭陽光灑落的巷弄轉角，停著一座可愛的花束小攤，裝滿了雛菊和薰衣草花束。廚房窗台上，幾盆小多肉植物正享受著溫暖的晨光。忙完家務後，里歐開心地坐在敞開的門邊，和大家分享擺在木盤上的熟透青蘋果與軟糯抹茶大福。", "imagePath": "images/stories/story_116.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, bright refreshing spring morning light, rich background details, no text. Beside a clear stone-lined creek by a cottage kitchen garden sits a wooden basin filled with cool water and fresh greens. On the nearby sunlit cobblestone corner rests a charming wooden flower cart overflowing with colorful bouquets. Inside the open kitchen windowsill stand tiny potted succulents next to a carved wooden tray holding shiny ripe green apples and soft green matcha mochi sweets."}, {"id": 117, "tier": "link", "rewardCandies": 20, "recipe": [53, 54, 58, 62, 81], "elementsSummary": "藍天下的白紙風車、露營燈旁的小木琴、河畔飛翔的白鷺鷥、霧中隱約的遠山影、雲海之上的小熱氣球", "titleEn": "Pinwheels Above the Valley", "titleZh": "霧山紙風車與熱氣球", "storyEn": "Early morning hikers spread out on the grassy ridge overlooking distant misty peaks fading softly into the pale horizon. Beside a glowing camping lantern rested a tiny wooden kalimba, filling the quiet air with delicate bell-like notes. Nearby, a cheerful white paper pinwheel spun briskly against the wide cerulean sky. Down along the winding valley river, a graceful white egret glided silently above the reeds. Suddenly everyone pointed upward in wonder as a painted hot-air balloon drifted gently above the sea of clouds.", "storyZh": "清晨的登山客在草坡山脊上歇息，遠眺霧中隱約的遠山輪廓慢慢淡入淡藍的天際線。一盞溫暖的露營燈旁放著小木琴，輕脆如鈴的音符在安靜的空氣中飄蕩。旁邊，一只輕巧的白紙風車在湛藍的天空下飛快旋轉。山下蜿蜒的河畔，一隻優雅的白鷺鷥正無聲飛越蘆葦叢。忽然大家驚喜地同時指向上方——一顆彩繪小熱氣球正緩緩漂浮在壯麗的雲海之上。", "imagePath": "images/stories/story_117.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, expansive sunlit morning mountain sky, rich background details, no text. A breezy alpine meadow campsite overlooking distant misty blue mountain peaks and a white cloud sea. On a mossy log rest a softly glowing camp lantern and a small wooden kalimba beside a crisp white paper pinwheel spinning against the bright blue sky. Below near a winding silver river, a graceful white egret flies gently, while high above the cloud sea floats a colorful small hot-air balloon."}, {"id": 118, "tier": "link", "rewardCandies": 20, "recipe": [60, 67, 70, 80, 86], "elementsSummary": "古老木門的黃銅鎖、屋簷下築巢的小燕、森林學校的黑板字、小鎮廣場的噴水池、陶藝師的轉盤釉色", "titleEn": "The Potter and the Forest School", "titleZh": "森林學校與陶藝師之門", "storyEn": "Right across from the bubbling town square fountain stood a quiet workshop with an antique brass lock gleaming on its heavy oak door. Inside, a gentle potter spun wet clay upon a wooden wheel, brushing sky-blue glaze smoothly onto a tiny bowl. Above the doorway beneath the warm eaves, two swift swallows cared tirelessly for their neat mud nest. Just down the leafy path, the little forest school awaited tomorrow's students, with cheerful welcoming notes written across its dark green chalkboard.", "storyZh": "正對著潺潺水聲的小鎮廣場噴水池，有一間安靜的手作工坊，厚重的古老木門上閃耀著黃銅鎖。屋裡，溫柔的陶藝師轉動著木製轉盤，把天藍色的釉彩均勻刷在一隻小碗上。門楣上方的溫暖屋簷下，兩隻輕快的小燕子正細心照顧著牠們整齊的泥巢。順著綠意盎然的小路往下走，小小的森林學校正靜靜等待明天的學生，深綠色的黑板上寫滿了親切的歡迎字樣。", "imagePath": "images/stories/story_118.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, warm sunlit European-inspired storybook town lighting, rich background details, no text. A charming village square centered around a gentle stone water fountain. Opposite stands a sunlit studio with a carved old oak door featuring a shining brass lock and a tiny swallow nest tucked neatly under the tiled eaves. Through the wide open workshop window, a potter's wheel displays freshly glazed turquoise ceramic bowls. Nearby in an open timber pavilion sits a cozy forest school chalkboard with faint chalk doodles."}, {"id": 119, "tier": "link", "rewardCandies": 20, "recipe": [1, 14, 29, 71, 83], "elementsSummary": "森林裡的煤炭精靈、黃昏郵筒與明信片、半夜亮著的街角燈、夜航船隻的綠信號、夜間電車的窗內燈", "titleEn": "Night Express Mail", "titleZh": "深夜電車與精靈郵差", "storyEn": "When the bustling town finally turned quiet, the last night train rattled softly along the hill with warm golden light spilling from its windows. Beside the glowing street corner lamp stood the old dusk postbox, still holding one late postcard addressed across the sea. Down by the bay, a tiny ferry answered with a steady green harbor signal light. Before anyone noticed, two cheerful soot sprites hopped out quietly, carrying the forgotten postcard safely toward the night train's glowing mail car.", "storyZh": "當熱鬧的小鎮終於安靜下來，末班夜間電車沿著山丘輕聲駛過，車窗灑出溫暖的金黃光芒。發光的街角路燈旁立著那座黃昏郵筒，裡面還留著一張要寄過大海的遲到明信片。山下的海灣邊，一艘小渡輪閃著穩定的綠色信號燈輕輕回應。在沒人注意的時候，兩隻開心的煤炭精靈悄悄跳了出來，小心捧著這張遺落的明信片，朝著夜間電車發光的郵政車廂奔去。", "imagePath": "images/stories/story_119.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, whimsical twilight blue and warm golden lantern lighting, rich background details, no text. Along a quiet cobblestone hillside road at night, a glowing street corner lamp illuminates a vintage red postbox. Two adorable tiny black soot sprites carefully carry a cream postcard with a stamp along the curb toward a cozy glowing night train passing on an arched viaduct above the bay. In the misty harbor distance shines the soft green navigation light of a departing night ferry."}, {"id": 120, "tier": "link", "rewardCandies": 20, "recipe": [6, 17, 26, 47, 51], "elementsSummary": "陽光灑落的麵包店、玻璃瓶裡的金平糖、茶壺冒起的白蒸氣、木架上的手繪茶碗、烤得香脆的蜂蜜餅", "titleEn": "Afternoon Bakery Tea Party", "titleZh": "麵包店裡的金平糖茶會", "storyEn": "Every Friday at three, the sunlit corner bakery transformed into the warmest tiny tea parlor in town. On the round oak table sat a stout iron kettle sending gentle spirals of white steam up toward the ceiling. Nearby, a plate of crisp honey biscuits gleamed beside a clear glass jar filled with pastel star candies that sparkled like tiny jewels. Taking down two favorite hand-painted tea bowls from the wooden shelf, the baker poured fragrant amber tea and smiled, welcoming the peaceful weekend.", "storyZh": "每個星期五下午三點，陽光灑落的街角麵包店就會變身為鎮上最溫暖的小小茶館。圓形橡木桌上放著胖胖的鐵茶壺，輕柔的白色蒸氣一路螺旋升向天花板。旁邊一盤香脆的蜂蜜餅金黃誘人，玻璃瓶裡的五彩金平糖更像小小寶石一樣閃閃發亮。麵包師傅從木架上取下兩只最愛的手繪茶碗，倒滿芬芳的琥珀色茶湯，微笑著迎接平靜的週末時光。", "imagePath": "images/stories/story_120.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, rich warm golden afternoon sunbeams through leaded windows, rich background details, no text. Inside a beloved neighborhood corner bakery set up for a cozy Friday tea party. A round wooden table holds a steaming iron kettle, a plate of crisp golden honey biscuits, and a sparkling clear glass jar overflowing with pastel star candies. Against the paneled wall, open wooden shelves display delicate hand-painted ceramic tea bowls and freshly baked crusty loaves, warm nostalgic mood."}, {"id": 121, "tier": "collector", "rewardCandies": 50, "recipe": [91, 4, 18, 44, 81], "elementsSummary": "星空下的空中城堡（隱藏）、風車山丘的蒲公英、雲端飄過的白羽雀、閣樓裡的古老望遠鏡、雲海之上的小熱氣球", "titleEn": "Above the Drifting Clouds", "titleZh": "星空下尋找空中城堡", "storyEn": "High on windmill hill, white dandelion seeds soared upward into the deep velvet evening sky. Peering closely through an antique brass telescope dragged outside from the attic, a young dreamer gasped at what waited far beyond the silver cloud sea. Floating silently among glittering stars rose the breathtaking sky castle, its ancient towers glowing softly in the moonlight. A painted hot-air balloon drifted nearby beneath a graceful white bird, as if inviting brave hearts to rise above the world and explore.", "storyZh": "在風車山丘的高處，白色的蒲公英種子一路飄升進深絲絨般的夜空。透過從閣樓搬出來的古老黃銅望遠鏡仔細望去，年輕的夢想家驚訝得屏住了呼吸——在銀白色雲海的彼端、閃爍星辰之間，竟靜靜漂浮著一座令人嘆為觀止的空中城堡，古老的塔樓在月光下散發柔和光芒。一顆彩繪小熱氣球在優雅的白羽雀下方緩緩飄過，彷彿正邀請勇敢的心靈飛越世界去探索。", "imagePath": "images/stories/story_121.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, awe-inspiring starry indigo night sky with luminous golden moonbeams, rich background details, no text. Atop a breezy grassy windmill hill covered in glowing white dandelion seeds sits an antique brass telescope pointed skyward. Above a magnificent swirling sea of clouds drifts a colossal ancient sky castle illuminated by starlight and soft castle lanterns. A delicate small hot-air balloon floats halfway up the sky while a luminous white bird glides gracefully past the clouds."}, {"id": 122, "tier": "collector", "rewardCandies": 50, "recipe": [93, 10, 29, 76, 83], "elementsSummary": "雲端疾馳的貓巴士（隱藏）、雨滴輕敲的玻璃窗、半夜亮著的街角燈、雨傘尖滴落的水珠、夜間電車的窗內燈", "titleEn": "Catbus in the Rainy Night", "titleZh": "雨夜街角的貓巴士奇遇", "storyEn": "Raindrops tapped eagerly against the sleepy glass windowpane while midnight hush settled over the empty town. Down on the wet lane, a lone street corner lamp shone warmly on a traveler whose umbrella sent silver drops splashing onto the stones. Suddenly, bright warm lights flashed twice across the horizon—not from the ordinary night train passing smoothly along the bridge, but from a magnificent catbus racing joyfully across the clouds, grinning brightly as it whisked away into the starry rain.", "storyZh": "雨滴急切地敲打著讓人想睡的玻璃窗，午夜的寂靜籠罩了空蕩蕩的小鎮。潮濕的小路上，街角那盞孤單的路燈溫暖照亮一位撐傘的旅人，晶亮的水珠正從傘尖滴落石板。忽然，天際線上閃過兩道明亮溫暖的燈光——那不是橋上平靜駛過的夜間電車，而是一輛宏偉的貓巴士正歡快地在雲端疾馳，咧著燦爛笑容飛快消失在星空細雨中。", "imagePath": "images/stories/story_122.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, magical rainy night glowing with amber windows and misty streetlights, rich background details, no text. Seen past a rain-speckled glass windowpane looking out at a wet village road illuminated by a warm street corner lamp. A traveler holds an umbrella with water dripping from its tip, glancing upward in awe. While a cozy lit night train crosses a distant hill bridge, a giant grinning whimsical catbus with glowing yellow eyes leaps joyfully across the swirling night clouds overhead."}, {"id": 123, "tier": "collector", "rewardCandies": 50, "recipe": [94, 1, 9, 16, 41], "elementsSummary": "翡翠森的巨樹守護（隱藏）、森林裡的煤炭精靈、老樟樹下的木長椅、松林深處的小蘑菇、樹洞裡藏著的松果", "titleEn": "Guardian of the Ancient Wood", "titleZh": "翡翠森林的巨樹守護者", "storyEn": "Deeper than any village map could reach lay the hushed heart of the emerald forest. Beside a mossy wooden bench beneath the ancient camphor canopy, clusters of tiny speckled mushrooms glowed softly along the roots. Inside a high dry tree hollow rested shiny pinecones treasured by woodland creatures, while playful soot sprites peeked shyly from behind the bark. Towering above them all stood the gentle giant guardian spirit of the emerald wood, quietly watching over every leaf, shadow, and wandering traveler.", "storyZh": "在比任何村莊地圖都更深遠的地方，藏著翡翠森林寧靜的心臟。古老樟樹樹冠下的青苔木長椅旁，一小叢帶著斑點的小蘑菇沿著樹根微微發亮。高處乾燥的樹洞裡放著森林生物珍藏的閃亮松果，調皮的煤炭精靈也害羞地從樹皮後探出頭。在牠們所有人之上，高大溫柔的翡翠森林巨樹守護者靜靜佇立，默默守護著每一片樹葉、每一道光影，以及每一位迷途的旅人。", "imagePath": "images/stories/story_123.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, luminous emerald green forest sunbeams, rich background details, no text. Deep within an ancient enchanted woodland, a towering moss-covered tree guardian spirit seamlessly merges with colossal roots and glowing canopy leaves. Around its base sit a weathered wooden bench, clusters of glowing tiny forest mushrooms, and a hollow trunk holding smooth pinecones. Cute playful tiny black soot sprites peek happily from the soft shadows beneath sun-drenched emerald ferns."}, {"id": 124, "tier": "collector", "rewardCandies": 50, "recipe": [96, 5, 12, 25, 49], "elementsSummary": "金光水面的神隱站（隱藏）、鐵道平交道的海風、海角燈塔的暖橘燈、小站月台的藍行李、小島岸邊的白貝殼", "titleEn": "Golden Sea Train Stop", "titleZh": "金光水面的神隱小站", "storyEn": "As twilight turned the shallow bay into a mirror of liquid gold, a gentle sea breeze whispered through the quiet railway crossing along the shore. On a submerged wooden platform stood a traveler's neat blue suitcase beside a single pale white shell resting near the ripples. In the far distance, the cape lighthouse winked warmly with comforting orange light. Out of the shimmering sunset mist glided the silent train to the golden sea stop, ready to carry forgotten dreams gently home.", "storyZh": "當暮色把淺淺的海灣染成一面液態黃金的鏡子，溫柔的海風輕聲吹過岸邊安靜的鐵道平交道。半浸在淺水中的木造月台上，放著一位旅人整齊的藍色行李箱，漣漪旁躺著一枚潔白的小貝殼。遙遠的天邊，海角燈塔閃著令人安心的暖橘色燈光。從波光粼粼的夕陽薄霧中，無聲駛來通往金光水面神隱站的列車，準備好溫柔載著遺忘的夢想回家。", "imagePath": "images/stories/story_124.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, breathtaking mirrored golden sunset sea reflection, rich background details, no text. A serene magical railway crossing descending gently into ankle-deep glistening golden ocean water. A weathered wooden island station platform sits partially in the calm sea with a vintage blue suitcase resting on it and a smooth white seashell gleaming beside gentle ripples. On a distant rocky cape glows an orange lighthouse, while a softly lit train approaches across the glowing water horizon."}, {"id": 125, "tier": "collector", "rewardCandies": 50, "recipe": [98, 11, 13, 50, 87], "elementsSummary": "水晶湖底的星之鑰（隱藏）、田埂邊的螢火微光、山間小溪的紙船夢、山徑上的苔蘚石燈、清晨湖面的薄白霧", "titleEn": "The Star Key in the Lake", "titleZh": "水晶湖底的星之鑰", "storyEn": "Soft dawn mist floated low across the crystal lake, revealing water so clear you could count every pale pebble below. Along the mountain trail, a mossy stone lantern illuminated a little white paper boat drifting gently downstream from the brook. Soft golden fireflies rose along the neighboring rice fields, guiding a young girl's eyes down past the shimmering ripples. Resting gracefully upon the lakebed shone the legendary star key, glowing gently like a fallen piece of midnight waiting to be remembered.", "storyZh": "柔軟的薄白霧低低飄浮在水晶湖面上，湖水清澈得連水底每一顆淡色鵝卵石都能數清。沿著山徑，一座苔蘚石燈照亮了一艘從小溪溫柔漂來的小白紙船。柔和的金色螢火微光從鄰近的田埂升起，引導著女孩的目光穿過波光粼粼的漣漪往水底看去。傳說中的星之鑰正優雅地靜躺在湖底，像一塊落入人間的星夜碎片，溫柔地等待著被再次喚醒。", "imagePath": "images/stories/story_125.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, ethereal dawn mist glowing with pale silver-blue and warm gold accents, rich background details, no text. Beside a tranquil mountain lake veiled in thin morning mist stands a mossy stone lantern along a grassy path where golden fireflies hover near rice field edges. A tiny white paper boat drifts out from a brook over extraordinarily clear turquoise-crystal water. Deep beneath the gentle ripples on the smooth lakebed glows an ornate shimmering golden star-shaped key."}, {"id": 126, "tier": "collector", "rewardCandies": 50, "recipe": [91, 95, 97, 38, 81], "elementsSummary": "星空下的空中城堡（隱藏）、流星雨下的魔女掃（隱藏）、太陽鳥與黃金之谷（隱藏）、傍晚雲層的玫瑰金、雲海之上的小熱氣球", "titleEn": "Flight Across the Starlit Sky", "titleZh": "流星雨下的天空大冒險", "storyEn": "As rose-gold evening clouds faded slowly into twilight violet, the upper sky came alive with wonder. Far below the shimmering horizon floated a cheerful hot-air balloon sailing quietly across the endless sea of clouds. High above, a bright young witch raced happily past falling meteors on her wooden broom, waving toward the glowing towers of the sky castle. Leading the way through the silver starlight soared the golden sunbird, its magnificent wings scattering warm amber sparks across the breathless night.", "storyZh": "當玫瑰金的傍晚雲層慢慢融入暮色紫羅蘭，高空之上頓時綻放出令人屏息的奇蹟。遠遠的雲海之下，一顆可愛的小熱氣球正安靜地在無邊的雲海上航行。高空中，一位開朗的年輕魔女騎著木掃帚歡快飛越墜落的流星雨，揮手向空中城堡發亮的塔樓致意。在銀色星光中領航的，是展翅翱翔的黃金太陽鳥，牠華麗的翅膀在屏息的夜空裡灑下點點溫暖的琥珀火花。", "imagePath": "images/stories/story_126.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, grand sweeping cinematic sky palette of rose-gold fading into deep starry twilight, rich background details, no text. High above a vast sunlit cloud sea where a tiny colorful hot-air balloon drifts peacefully, a whimsical meteor shower streaks past a majestic floating sky castle. Across the center soars a small silhouette of a witch on her flying broomstick alongside a radiant golden sunbird with glowing feathered wings, warm magical sparks trailing across the clouds."}, {"id": 127, "tier": "collector", "rewardCandies": 50, "recipe": [92, 96, 99, 12, 66], "elementsSummary": "月光海上的幽靈船（隱藏）、金光水面的神隱站（隱藏）、永恆之風的玻璃島（隱藏）、海角燈塔的暖橘燈、沙灘寫下的小問候", "titleEn": "Voyage to the Glass Isle", "titleZh": "月光海與玻璃島之約", "storyEn": "On the edge of a quiet sandy shore, a gentle greeting written on the beach shimmered under the pale moonlight as waves rolled slowly past. Far across the bay, the cape lighthouse turned its warm orange beam toward the horizon where legends met. Gliding silently over the mirror-like water passed the mysterious moonlit sea ship, sailing right past the glowing golden sea train stop. Ahead rose the sparkling cliffs of the glass isle of eternal wind, whispering welcome to every curious dreamer.", "storyZh": "在安靜沙灘的邊緣，一行寫在沙灘上的小問候在淡月光下微微閃爍，海浪緩緩沖過。海灣遠方，海角燈塔將溫暖的橘色光束轉向傳說交會的天際線。神秘的月光幽靈船正無聲滑過如鏡的海面，緩緩經過閃著金光的神隱小站。前方，永恆之風的玻璃島巍然聳立，晶瑩的懸崖在夜色中閃耀，輕聲向每一位充滿好奇心的夢想家說著歡迎。", "imagePath": "images/stories/story_127.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, breathtaking mystical moonlit ocean blended with golden sunset remnants, rich background details, no text. From a quiet sandy cove beach with gentle wave-drawn greetings in the foreground, a rocky cape lighthouse beams warm orange light across a mirrored shimmering sea. A majestic softly glowing phantom sailing ship glides peacefully past a half-submerged golden sea train station toward a breathtaking crystalline glass island rising among swirling silver winds on the horizon."}, {"id": 128, "tier": "collector", "rewardCandies": 50, "recipe": [93, 94, 100, 17, 48], "elementsSummary": "雲端疾馳的貓巴士（隱藏）、翡翠森的巨樹守護（隱藏）、吉卜力夢幻全滿星（隱藏）、玻璃瓶裡的金平糖、雨後天邊的雙彩虹", "titleEn": "The Studio Dream Finale", "titleZh": "吉卜力夢幻全滿星慶典", "storyEn": "After the final gentle shower cleared the valley, a brilliant double rainbow arched proudly above the ancient green hills. Deep beneath the luminous emerald canopy stood the towering tree guardian spirit, smiling warmly as tiny sparkles drifted down like summer snow. Suddenly, the great catbus bounded gracefully from behind the bright rainbow, carrying a gleaming glass jar overflowing with sweet star candies. Above them all shone the grand dream finale crown of stars, celebrating every story, lesson, and joyful memory collected.", "storyZh": "當最後一場細雨洗淨山谷，一道燦爛的雙彩虹驕傲地橫跨在翠綠的古老山丘上。發光的翡翠樹冠深處，高大的巨樹守護者微笑佇立，點點微光像夏雪般輕柔飄落。忽然，偉大的貓巴士優雅地從明亮的彩虹後躍出，帶著一瓶閃閃發光、裝滿甜蜜金平糖的玻璃瓶。在所有人頭頂上，吉卜力夢幻全滿星的璀璨星冠光芒萬丈，溫柔慶祝你所收集的每一個故事、每一次學習與每一段快樂回憶。", "imagePath": "images/stories/story_128.png", "imagePrompt": "Landscape Studio Ghibli watercolor illustration style, radiant joyful finale golden hour lighting after rain, rich background details, no text. A sweeping magical valley crowned by a vivid glowing double rainbow arching across bright watercolor clouds. In the foreground meadow sits an ornate clear glass jar shimmering with rainbow star candies. Behind rises the colossal benevolent emerald tree guardian spirit of the forest, while the grinning catbus leaps gracefully along a glowing rainbow trail beneath a radiant floating crown of golden dream stars."}];
+
+      async function loadStoriesCatalog() {
+        try {
+          const resp = await fetch("./stories.json", { cache: "no-store" });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (Array.isArray(data) && data.length > 0) {
+              state.storiesCatalog = data;
+              return;
+            }
+          }
+        } catch (e) {
+          // Offline / file:// / preview fallback
+        }
+        state.storiesCatalog = BUILTIN_STORIES;
+      }
+
+      function isCardOwnedByNum(num) {
+        return (state.collectedCards[String(num).padStart(3, "0")] || 0) > 0;
+      }
+
+      function checkAndUnlockStories() {
+        const catalog = state.storiesCatalog.length ? state.storiesCatalog : BUILTIN_STORIES;
+        const unlockedSet = new Set(state.unlockedStories);
+        const newly = [];
+        catalog.forEach(st => {
+          if (unlockedSet.has(st.id)) return;
+          if (Array.isArray(st.recipe) && st.recipe.length === 5 && st.recipe.every(isCardOwnedByNum)) {
+            unlockedSet.add(st.id);
+            state.unlockedStories.push(st.id);
+            newly.push(st);
+          }
+        });
+        if (newly.length > 0) {
+          storageSet(STORAGE_KEYS.UNLOCKED_STORIES, JSON.stringify(state.unlockedStories));
+          newly.forEach(st => {
+            awardCandies(st.rewardCandies || (st.tier === "collector" ? 50 : 20), `解鎖聯動故事卡 #${st.id}「${st.titleZh}」！`);
+            state.pendingStoryUnlocks.push(st);
+          });
+        }
+        return newly;
+      }
+
+      function showStoryModal(story, isCelebrate = false) {
+        if (!story) return;
+        const ingredients = (story.recipe || []).map(num => {
+          const c = CARD_CATALOG.find(x => x.num === num);
+          const label = c ? `#${c.id} ${c.name_zh}` : `#${String(num).padStart(3, "0")}`;
+          return `<span class="story-ing-pill">${escapeHtml(label)}</span>`;
+        }).join("");
+
+        const heading = isCelebrate
+          ? `<div style="font-size:0.84rem;font-weight:700;color:#8A5E08;background:#FFF3C4;display:inline-block;padding:4px 12px;border-radius:999px;margin-bottom:6px;">✨ 聯動故事圖鑑解鎖！ +${story.rewardCandies} 顆金平糖</div>`
+          : `<div style="font-size:0.78rem;font-weight:700;color:var(--sky);margin-bottom:4px;">#${story.id} · ${story.tier === "collector" ? "👑 珍藏聯動卡" : "🌿 物語聯動卡"}</div>`;
+
+        $("story-detail-body").innerHTML = `
+          ${heading}
+          <h3 id="story-modal-title" style="margin:4px 0 2px;font-size:1.22rem;color:var(--forest-dark);">${escapeHtml(story.titleZh)}</h3>
+          <div style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">${escapeHtml(story.titleEn)}</div>
+          <div class="story-thumb-wrap">
+            <img src="${escapeHtml(story.imagePath)}" alt="${escapeHtml(story.titleZh)}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';">
+            <div class="story-img-fallback" style="display:none;">
+              <div style="font-size:1.9rem;">${story.tier === "collector" ? "👑" : "🌿"}</div>
+              <div style="font-size:0.78rem;font-weight:700;">${escapeHtml(story.elementsSummary)}</div>
+              <div style="font-size:0.68rem;color:var(--ink-muted);">預留插畫路徑：${escapeHtml(story.imagePath)}</div>
+            </div>
+          </div>
+          <div style="font-size:0.74rem;font-weight:700;color:var(--ink-muted);margin-top:10px;">合成素材（5 張基礎卡）</div>
+          <div class="story-ing-row">${ingredients}</div>
+          <div class="story-read-box">
+            <div class="story-read-en">${escapeHtml(story.storyEn)}</div>
+            <div class="story-read-zh">${escapeHtml(story.storyZh)}</div>
+          </div>
+          <div class="modal-actions" style="justify-content:center;margin-top:14px;">
+            <button type="button" class="btn-primary" id="btn-close-story-modal">${isCelebrate ? "收進聯動故事館" : "關閉"}</button>
+          </div>
+        `;
+        $("btn-close-story-modal").addEventListener("click", () => {
+          $("story-detail-modal").classList.remove("show");
+          if (state.pendingStoryUnlocks.length > 0) {
+            const nextSt = state.pendingStoryUnlocks.shift();
+            setTimeout(() => showStoryModal(nextSt, true), 180);
+          }
+        });
+        $("story-detail-modal").classList.add("show");
+      }
+
+      function renderStoryGallery() {
+        const catalog = state.storiesCatalog.length ? state.storiesCatalog : BUILTIN_STORIES;
+        const unlockedSet = new Set(state.unlockedStories);
+        const linkList = catalog.filter(s => s.tier === "link");
+        const colList = catalog.filter(s => s.tier === "collector");
+        const linkUnlocked = linkList.filter(s => unlockedSet.has(s.id)).length;
+        const colUnlocked = colList.filter(s => unlockedSet.has(s.id)).length;
+
+        if ($("story-unlocked-count")) $("story-unlocked-count").textContent = String(linkUnlocked + colUnlocked);
+        if ($("story-link-count")) $("story-link-count").textContent = `${linkUnlocked} / ${linkList.length}`;
+        if ($("story-collector-count")) $("story-collector-count").textContent = `${colUnlocked} / ${colList.length}`;
+
+        const renderGroup = (arr, targetId) => {
+          const box = $(targetId);
+          if (!box) return;
+          box.innerHTML = arr.map(st => {
+            const isUnlocked = unlockedSet.has(st.id);
+            const dots = (st.recipe || []).map(num => `<span class="story-dot ${isCardOwnedByNum(num) ? "owned" : ""}"></span>`).join("");
+            const nums = (st.recipe || []).map(n => `#${String(n).padStart(3, "0")}`).join(" ");
+            if (isUnlocked) {
+              return `
+                <button type="button" class="story-card unlocked ${st.tier === "collector" ? "collector" : ""}" data-story-id="${st.id}">
+                  <span class="col-num">#${st.id}</span>
+                  <span style="font-size:1.8rem;">${st.tier === "collector" ? "👑" : "📖"}</span>
+                  <span class="col-name" style="font-size:0.82rem;">${escapeHtml(st.titleZh)}</span>
+                  <span class="story-reward-pill">✅ 已送 +${st.rewardCandies} 糖</span>
+                </button>
+              `;
+            }
+            return `
+              <div class="story-card locked ${st.tier === "collector" ? "collector" : ""}">
+                <span class="col-num">#${st.id}</span>
+                <span style="font-size:1.6rem;opacity:0.5;">🔒</span>
+                <span class="col-name" style="font-size:0.78rem;color:var(--ink-muted);">${escapeHtml(st.titleZh)}</span>
+                <div class="story-dots">${dots}</div>
+                <div class="story-recipe-nums">${nums}</div>
+                <span class="story-reward-pill">+${st.rewardCandies} 糖</span>
+              </div>
+            `;
+          }).join("");
+
+          box.querySelectorAll("[data-story-id]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const sid = Number(btn.getAttribute("data-story-id"));
+              const st = catalog.find(x => x.id === sid);
+              if (st) showStoryModal(st, false);
+            });
+          });
+        };
+
+        renderGroup(linkList, "story-grid-link");
+        renderGroup(colList, "story-grid-collector");
       }
 
       function renderGachaGallery() {
@@ -5851,7 +6930,6 @@ STRICT RULES:
         });
         $("btn-vocab-bank").addEventListener("click", openVocabBank);
         $("btn-settings").addEventListener("click", openApiModal);
-        $("chat-open-settings").addEventListener("click", openApiModal);
 
         // Flip all cards
         $("btn-flip-all").addEventListener("click", () => {
@@ -5893,57 +6971,6 @@ STRICT RULES:
           if (!firstSent) return;
           startShadowingPractice(firstSent, $("adult-speech-feedback"), $("btn-mic-adult"));
         });
-        $("btn-go-chat-notes").addEventListener("click", () => {
-          state.chatHasNewSummary = false;
-          updateChatStatusUI();
-          renderChatNotesPage();
-          switchTab("chat-notes", true);
-        });
-        $("btn-back-chat").addEventListener("click", () => {
-          switchTab("chat", true);
-        });
-        $("btn-reset-chat-topic").addEventListener("click", () => {
-          resetChatTopic();
-          switchTab("chat", true);
-        });
-        $("btn-chat-mic").addEventListener("click", () => {
-          const btn = $("btn-chat-mic");
-          if (!SpeechRecCtor) {
-            showToast("此瀏覽器目前不支援語音輸入。");
-            return;
-          }
-          if (activeRecognition) {
-            try { activeRecognition.stop(); } catch (e) {}
-            activeRecognition = null;
-            btn.classList.remove("listening");
-            return;
-          }
-          stopSpeech();
-          const rec = new SpeechRecCtor();
-          activeRecognition = rec;
-          rec.lang = state.accent || "en-GB";
-          rec.interimResults = false;
-          rec.maxAlternatives = 1;
-          btn.classList.add("listening");
-          rec.onresult = (ev) => {
-            const spoken = ev.results?.[0]?.[0]?.transcript || "";
-            if (spoken) {
-              const inp = $("chat-input");
-              inp.value = (inp.value ? inp.value.trim() + " " : "") + spoken;
-              inp.focus();
-            }
-          };
-          rec.onerror = () => showToast("未能接收語音，請再試一次。");
-          rec.onend = () => {
-            activeRecognition = null;
-            btn.classList.remove("listening");
-          };
-          try { rec.start(); } catch (e) {
-            activeRecognition = null;
-            btn.classList.remove("listening");
-          }
-        });
-
         // Export / Import Backup handlers
         $("btn-export-data").addEventListener("click", () => {
           const payload = {
@@ -5954,6 +6981,12 @@ STRICT RULES:
             ghibli_growth: state.growth,
             challenge_history: state.challengeHistory,
             collected_cards: state.collectedCards,
+            dup_count: state.dupCount,
+            dup_streak: state.dupStreak,
+            unlocked_stories: state.unlockedStories,
+            multi_sentences: state.multiSentences,
+            writing_reports_history: state.writingReports,
+            today_writing: state.writing,
             ghibli_accent: state.accent,
             ghibli_rate: state.rate,
             today_date: state.today,
@@ -6004,6 +7037,30 @@ STRICT RULES:
             if (d.collected_cards && typeof d.collected_cards === "object") {
               state.collectedCards = d.collected_cards;
               storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
+            }
+            if (d.dup_count !== undefined) {
+              state.dupCount = Math.max(0, Number(d.dup_count) || 0);
+              storageSet(STORAGE_KEYS.DUP_COUNT, String(state.dupCount));
+            }
+            if (d.dup_streak !== undefined) {
+              state.dupStreak = Math.max(0, Number(d.dup_streak) || 0);
+              storageSet(STORAGE_KEYS.DUP_STREAK, String(state.dupStreak));
+            }
+            if (Array.isArray(d.unlocked_stories)) {
+              state.unlockedStories = d.unlocked_stories;
+              storageSet(STORAGE_KEYS.UNLOCKED_STORIES, JSON.stringify(state.unlockedStories));
+            }
+            if (d.multi_sentences && typeof d.multi_sentences === "object") {
+              state.multiSentences = d.multi_sentences;
+              storageSet(STORAGE_KEYS.MULTI_SENTENCES, JSON.stringify(state.multiSentences));
+            }
+            if (Array.isArray(d.writing_reports_history)) {
+              state.writingReports = d.writing_reports_history;
+              storageSet(STORAGE_KEYS.WRITING_REPORTS, JSON.stringify(state.writingReports));
+            }
+            if (d.today_writing && d.today_date) {
+              storageSet(STORAGE_KEYS.WRITING_PREFIX + d.today_date, JSON.stringify(d.today_writing));
+              if (d.today_date === state.today) state.writing = d.today_writing;
             }
             if (d.today_lesson && d.today_date) {
               storageSet(STORAGE_KEYS.LESSON_PREFIX + d.today_date, JSON.stringify(d.today_lesson));
@@ -6071,12 +7128,74 @@ STRICT RULES:
           showToast(state.rate <= 0.8 ? "已切換為慢速清晰版 🐢 0.75x" : "已切換為正常語速 🐰 1.0x");
         });
 
-        // Chat
-        $("chat-form").addEventListener("submit", (e) => {
-          e.preventDefault();
-          sendChatMessage($("chat-input").value);
+        // Writing Challenge Station bindings
+        document.querySelectorAll("[data-wstep]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            setWritingStep(Number(btn.getAttribute("data-wstep")));
+          });
         });
-        $("btn-clear-chat").addEventListener("click", resetChatTopic);
+        $("btn-writing-new-topic").addEventListener("click", generateNewWritingTopic);
+        $("btn-w-retry-new").addEventListener("click", generateNewWritingTopic);
+        $("btn-w-check-step1").addEventListener("click", checkStep1);
+        $("btn-w-to-step2").addEventListener("click", () => setWritingStep(2));
+        $("btn-w-check-step2").addEventListener("click", checkStep2);
+        $("btn-w-to-step3").addEventListener("click", () => setWritingStep(3));
+        $("btn-w-submit-step3").addEventListener("click", submitStep3);
+        $("mood-card-A").addEventListener("click", () => {
+          if (!state.writing) return;
+          state.writing.step3.mode = "A";
+          saveWritingState();
+          renderWritingStation();
+        });
+        $("mood-card-B").addEventListener("click", () => {
+          if (!state.writing) return;
+          state.writing.step3.mode = "B";
+          saveWritingState();
+          renderWritingStation();
+        });
+        $("w-step3-input").addEventListener("input", () => {
+          const wc = countEnglishWords($("w-step3-input").value);
+          $("w-step3-wc").textContent = `目前 ${wc} 字`;
+          if (state.writing) {
+            state.writing.step3.userText = $("w-step3-input").value;
+            saveWritingState();
+          }
+        });
+        $("btn-dup-exchange").addEventListener("click", exchangeDuplicatesForNewCard);
+
+        // V4 Bindings: Gallery Tabs & Writing History Modal
+        document.querySelectorAll("[data-gtab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const tab = btn.getAttribute("data-gtab");
+            state.galleryTab = tab;
+            $("gtab-base").classList.toggle("active", tab === "base");
+            $("gtab-stories").classList.toggle("active", tab === "stories");
+            $("gacha-view-base").style.display = tab === "base" ? "block" : "none";
+            $("gacha-view-stories").style.display = tab === "stories" ? "block" : "none";
+            if (tab === "stories") renderStoryGallery();
+          });
+        });
+        if ($("btn-open-writing-history")) {
+          $("btn-open-writing-history").addEventListener("click", () => {
+            renderWritingHistoryModal();
+            $("writing-history-modal").classList.add("show");
+          });
+        }
+        if ($("btn-w-copy-report")) {
+          $("btn-w-copy-report").addEventListener("click", copyCurrentWritingReport);
+        }
+        if ($("btn-w-round2")) {
+          $("btn-w-round2").addEventListener("click", startNextWritingRound);
+        }
+        if ($("btn-close-writing-history")) {
+          $("btn-close-writing-history").addEventListener("click", () => $("writing-history-modal").classList.remove("show"));
+        }
+        loadStoriesCatalog().then(() => {
+          checkAndUnlockStories();
+          renderStoryGallery();
+        });
+        setTimeout(() => { ensureMultiSentencesForLesson(); }, 1200);
+
 
         // Modals
         $("api-save-btn").addEventListener("click", async () => {
@@ -6100,7 +7219,13 @@ STRICT RULES:
           showToast("已載入預設森林課程，隨時可點右上角 ⚙️ 補填金鑰。");
         });
         $("vocab-modal-close").addEventListener("click", () => $("vocab-modal").classList.remove("show"));
-        $("btn-close-reveal").addEventListener("click", () => $("gacha-reveal-modal").classList.remove("show"));
+        $("btn-close-reveal").addEventListener("click", () => {
+          $("gacha-reveal-modal").classList.remove("show");
+          if (state.pendingStoryUnlocks.length > 0) {
+            const nextSt = state.pendingStoryUnlocks.shift();
+            setTimeout(() => showStoryModal(nextSt, true), 180);
+          }
+        });
 
         // Clickable Hero Stats -> Linked Pages
         $("stat-btn-today").addEventListener("click", () => switchTab("vocab", true));
