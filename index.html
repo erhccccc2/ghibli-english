@@ -3079,7 +3079,6 @@
       </div>
 
       <div class="top-actions">
-        <button type="button" class="btn-sync-status" id="btn-daily-sync" title="一鍵預先生成今日所有離線素材">🔄 同步今日 AI 素材</button>
         <button class="btn-ghost" id="btn-reroll" title="生成全新的今日主題課程">
           <span>🔄</span><span class="hide-sm">換個主題</span>
         </button>
@@ -3679,6 +3678,7 @@
             <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;">
           </label>
           <button type="button" class="btn-ghost" id="btn-import-text" style="padding:6px 11px;font-size:0.78rem;">♻️ 從文字框還原</button>
+          <button type="button" class="btn-ghost" id="btn-settings-resync" style="padding:6px 11px;font-size:0.78rem;">🔄 重新同步今日 AI 素材</button>
         </div>
         <textarea class="backup-textarea" id="backup-textarea" placeholder="按「匯出」會自動下載 .json 並顯示備份文字；若要還原，也可將備份文字貼在這裡再按「從文字框還原」。"></textarea>
       </div>
@@ -4364,44 +4364,109 @@
       }
 
       // Gemini API helper supporting both legacy AIza (?key=) and new AQ. (x-goog-api-key header) with 15s timeout
-      async function callGemini(body, timeoutMs = 15000) {
-        const savedApiKey = state.apiKey.trim();
-        if (!savedApiKey) throw new Error("NO_API_KEY");
-        const isLegacyKey = savedApiKey.startsWith("AIza");
-        const baseUrl = "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.5-flash-lite:generateContent";
-        const url = isLegacyKey
-          ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}`
-          : baseUrl;
-        const headers = { "Content-Type": "application/json" };
-        if (!isLegacyKey) {
-          headers["x-goog-api-key"] = savedApiKey;
+      function extractJsonSafe(rawText) {
+        const s = String(rawText || "").replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
+        try { return JSON.parse(s); } catch (_) {}
+        const objMatch = s.match(/\{[\s\S]*\}/);
+        if (objMatch) {
+          try { return JSON.parse(objMatch[0]); } catch (_) {}
         }
+        const arrMatch = s.match(/\[[\s\S]*\]/);
+        if (arrMatch) {
+          try { return JSON.parse(arrMatch[0]); } catch (_) {}
+        }
+        throw new Error("JSON_PARSE_FAILED");
+      }
+
+      function normalizeGeminiPayload(body, stripConfig = false) {
+        const rawContents = Array.isArray(body?.contents) ? body.contents : [];
+        const cleanContents = rawContents.map(c => ({
+          ...(c?.role ? { role: c.role } : {}),
+          parts: (Array.isArray(c?.parts) ? c.parts : []).map(p => ({ text: String(p?.text || "") }))
+        }));
+        const out = { contents: cleanContents };
+        if (!stripConfig && body?.generationConfig && typeof body.generationConfig === "object") {
+          const gc = { ...body.generationConfig };
+          out.generationConfig = gc;
+        }
+        return out;
+      }
+
+      async function _callGeminiOnce(modelName, savedApiKey, payloadObj, timeoutMs) {
+        const isLegacyKey = savedApiKey.startsWith("AIza");
+        const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
+        const url = isLegacyKey ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}` : baseUrl;
+        const headers = { "Content-Type": "application/json" };
+        if (!isLegacyKey) headers["x-goog-api-key"] = savedApiKey;
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
           const res = await fetch(url, {
             method: "POST",
             headers,
-            body: JSON.stringify(body),
+            body: JSON.stringify(payloadObj),
             signal: controller.signal
           });
           if (!res.ok) {
             let errMsg = res.statusText || "Unknown error";
             try {
               const j = await res.json();
-              if (j && j.error) {
-                errMsg = [j.error.status, j.error.message].filter(Boolean).join(" — ") || errMsg;
-              }
+              if (j && j.error) errMsg = [j.error.status, j.error.message].filter(Boolean).join(" — ") || errMsg;
             } catch (_) {}
-            throw new Error(`HTTP ${res.status}: ${errMsg}`);
+            const err = new Error(`HTTP ${res.status}: ${errMsg}`);
+            err.httpStatus = res.status;
+            throw err;
           }
           return await res.json();
         } catch (err) {
-          if (err && err.name === "AbortError") throw new Error("TIMEOUT_15S: 連線超過 15 秒未回應");
+          if (err && err.name === "AbortError") {
+            const te = new Error("TIMEOUT_15S: 連線超過 15 秒未回應");
+            te.httpStatus = 503;
+            throw te;
+          }
           throw err;
         } finally {
           clearTimeout(timer);
         }
+      }
+
+      async function callGemini(body, timeoutMs = 15000) {
+        const savedApiKey = String(state.apiKey || "").trim();
+        if (!savedApiKey) throw new Error("NO_API_KEY");
+        const models = ["gemini-3.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
+        const retryDelays = [1500, 3000, 5000];
+        let lastErr = null;
+
+        for (let mIdx = 0; mIdx < models.length; mIdx++) {
+          const modelName = models[mIdx];
+          const maxRetries = mIdx === 0 ? retryDelays.length : 1;
+          for (let attempt = 0; attempt <= maxRetries; attempt++) {
+            try {
+              return await _callGeminiOnce(modelName, savedApiKey, normalizeGeminiPayload(body, false), timeoutMs);
+            } catch (err) {
+              lastErr = err;
+              // 400 parameter downgrade: strip responseMimeType / extra generationConfig and retry immediately
+              if (err && err.httpStatus === 400) {
+                try {
+                  return await _callGeminiOnce(modelName, savedApiKey, normalizeGeminiPayload(body, true), timeoutMs);
+                } catch (err2) {
+                  lastErr = err2;
+                  break;
+                }
+              }
+              // 503 / 429 / timeout exponential backoff retry
+              const isBusy = err && (err.httpStatus === 503 || err.httpStatus === 429 || String(err.message || "").includes("TIMEOUT"));
+              if (isBusy && attempt < maxRetries) {
+                const waitMs = retryDelays[Math.min(attempt, retryDelays.length - 1)];
+                showToast(`🌿 AI 老師正在思考中（尖峰時段自動排隊重試第 ${attempt + 1} 次）...`, waitMs + 200);
+                await new Promise(r => setTimeout(r, waitMs));
+                continue;
+              }
+              break;
+            }
+          }
+        }
+        throw lastErr || new Error("AI 服務暫時繁忙，請稍後再試。");
       }
 
       // Defensive JSON sanitizer so missing secondary fields never break rendering
@@ -4951,11 +5016,20 @@ Constraints:
         if ($("btn-skip-daily-sync")) {
           $("btn-skip-daily-sync").addEventListener("click", () => {
             $("vpn-sync-modal").classList.remove("show");
-            showToast("已進入離線模式，隨時可點擊上方「🔄 同步今日 AI 素材」補同步！");
+            state.vpnSyncDismissedDate = state.today;
+            storageSet("ghibli_vpn_dismissed_date", state.today);
+            showToast("已進入離線模式，隨時可從右上角「⚙️ 設定」重新同步今日 AI 素材！");
+          });
+        }
+        if ($("btn-settings-resync")) {
+          $("btn-settings-resync").addEventListener("click", () => {
+            $("api-modal").classList.remove("show");
+            $("sync-error-box").style.display = "none";
+            $("vpn-sync-modal").classList.add("show");
           });
         }
         // Auto-open Daily VPN Sync modal once per day on first open
-        if (state.lastDailySyncDate !== state.today && state.apiKey) {
+        if (state.lastDailySyncDate !== state.today && storageGet("ghibli_vpn_dismissed_date") !== state.today && state.apiKey) {
           setTimeout(() => { $("vpn-sync-modal").classList.add("show"); }, 650);
         }
 
@@ -5154,7 +5228,7 @@ Words: ${listStr}`
 
       function updateDailySyncStatusButton() {
         const btn = $("btn-daily-sync");
-        if (!btn) return;
+        if (!btn) return; // Removed from top bar to preserve full brand title width
         const isReady = state.lastDailySyncDate === state.today;
         btn.classList.toggle("ready", isReady);
         btn.textContent = isReady ? "✅ 今日素材已就緒" : "🔄 同步今日 AI 素材";
@@ -6252,7 +6326,8 @@ Return ONLY valid JSON:
           list.innerHTML = `<div class="w-history-card" style="text-align:center;color:var(--ink-muted);">目前尚未有已存檔的整合報告，完成一次 4 頁作文挑戰就會自動永久記錄在這裡喔！</div>`;
           return;
         }
-        list.innerHTML = reports.map(rep => `
+        const overLimitNote = reports.length >= 100 ? `<div class="w-history-card" style="background:#FFF6D8;border-color:#D49B27;color:#6B4D0C;font-size:0.78rem;font-weight:700;">💡 歷史報告已累積 ${reports.length} 篇！建議到右上角「⚙️ 設定 → 匯出學習進度」備份保存，以節省瀏覽器空間。</div>` : "";
+        list.innerHTML = overLimitNote + reports.map(rep => `
           <div class="w-history-card">
             <div class="w-history-meta">
               <span>📅 ${escapeHtml(rep.date)} · 第 ${rep.round || 1} 次挑戰（選項 ${escapeHtml(rep.mode || "A")}）</span>
