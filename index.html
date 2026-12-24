@@ -3054,6 +3054,57 @@
       transition: width 0.35s ease;
     }
 
+
+    /* === V8: Lively 2-Story Reading & Offline Touch-Sweep Phrase Panel === */
+    .story-tab-bar {
+      display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 12px;
+    }
+    .rd-story-tab {
+      flex: 1; min-width: 150px; padding: 8px 12px; border-radius: 12px;
+      border: 1px solid rgba(74, 124, 89, 0.25); background: #FFFDF8;
+      font-family: inherit; font-size: 0.83rem; font-weight: 700; color: var(--ink-muted);
+      cursor: pointer; transition: 0.16s ease;
+    }
+    .rd-story-tab.active {
+      background: linear-gradient(135deg, var(--forest), #3B6648);
+      color: #fff; border-color: transparent;
+      box-shadow: 0 4px 10px rgba(74, 124, 89, 0.2);
+    }
+    .rd-story-box {
+      background: #FFFDF8; border: 1px solid rgba(74, 124, 89, 0.2);
+      border-radius: 16px; padding: 14px 16px; line-height: 1.95; font-size: 1.02rem;
+      color: #2D3A2E; user-select: none; -webkit-user-select: none;
+      touch-action: pan-y;
+    }
+    .rd-word {
+      display: inline; padding: 1px 2px; border-radius: 5px; cursor: pointer;
+      transition: background 0.12s ease;
+    }
+    .rd-word:hover { background: rgba(107, 162, 146, 0.18); }
+    .rd-word.vocab-hl {
+      background: rgba(232, 185, 96, 0.34); color: #5E4108; font-weight: 700;
+      border-bottom: 2px solid #D49B27;
+    }
+    .rd-word.sweep-hl {
+      background: #FFE58F !important; color: #3A2A00 !important;
+      border-radius: 6px; box-shadow: 0 0 0 1px rgba(212, 155, 39, 0.5);
+    }
+    .offline-phrase-panel {
+      display: none; margin-top: 12px; padding: 13px 15px; border-radius: 14px;
+      background: linear-gradient(145deg, #FBF6E6 0%, #EEF6F0 100%);
+      border: 1.5px solid rgba(212, 155, 39, 0.45);
+      box-shadow: 0 6px 16px rgba(45, 58, 46, 0.08);
+    }
+    .offline-phrase-panel.show { display: block; }
+    .phrase-sweep-hint {
+      font-size: 0.75rem; color: var(--sky); font-weight: 700; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 5px; flex-wrap: wrap;
+    }
+    .phrase-chunk-item {
+      padding: 6px 9px; border-radius: 9px; background: rgba(255,253,248,0.85);
+      border: 1px solid rgba(74, 124, 89, 0.18); margin-top: 6px; font-size: 0.84rem;
+    }
+
   </style>
 </head>
 <body>
@@ -3280,13 +3331,37 @@
       <div class="section-card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">📖 主題短文閱讀（BBC 趣味新聞風）</h2>
-            <p class="section-desc">已標示今日 6 個生字；按底部木質播放器可「逐句暖黃同步高亮」，點擊文章中任何單字即可即時查字。</p>
+            <h2 class="section-title">📖 每日生動短文閱讀（離線連掃查片語）</h2>
+            <p class="section-desc">CEFR A2–B1 第一人稱輕鬆小品，已暖色標示今日 6 個生字。單點查單字，<strong>按住橫向連掃</strong>可離線看片語與整句解釋！</p>
           </div>
           <button class="btn-sun" id="btn-read-here">▶ 朗讀全文</button>
         </div>
 
-        <div class="passage-box" id="passage-box"></div>
+        <div class="story-tab-bar" role="tablist" aria-label="短文切換">
+          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0">☕ 短文 1：生活趣事</button>
+          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1">🌿 短文 2：趣味見聞／微故事</button>
+        </div>
+        <div id="rd-story-title-bar" style="font-size:0.96rem;font-weight:700;color:var(--forest-dark);margin-bottom:6px;"></div>
+        <div class="phrase-sweep-hint">👆 手機小技巧：按住單字橫向滑動 2 個字以上，放開立刻顯示離線片語與整句翻譯！</div>
+
+        <div class="rd-story-box" id="rd-lively-box"></div>
+        <div class="passage-box" id="passage-box" style="display:none;"></div>
+
+        <!-- Offline Touch-Sweep Phrase & Sentence Analysis Panel -->
+        <div class="offline-phrase-panel" id="offline-phrase-panel" aria-live="polite">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <span style="font-size:0.72rem;font-weight:700;color:#8A5E08;background:#FFF3C4;padding:2px 8px;border-radius:999px;">📖 片語與整句離線解析</span>
+              <div style="font-size:1.06rem;font-weight:700;color:var(--forest-dark);margin-top:4px;" id="op-phrase-en">—</div>
+            </div>
+            <div style="display:flex;gap:6px;align-items:center;">
+              <button type="button" class="audio-chip small" id="op-speak-btn">🔊 朗讀選取片段</button>
+              <button type="button" class="btn-ghost" id="op-close-btn" style="padding:4px 9px;font-size:0.74rem;">✕</button>
+            </div>
+          </div>
+          <div id="op-chunks-box" style="margin-top:8px;"></div>
+          <div id="op-sentence-box" style="margin-top:8px;padding-top:8px;border-top:1px dashed rgba(74,124,89,0.28);font-size:0.84rem;line-height:1.55;"></div>
+        </div>
 
         <!-- Word Lookup Popup Area -->
         <div class="lookup-panel" id="lookup-panel" aria-live="polite">
@@ -3627,9 +3702,10 @@
       </p>
       <div class="sync-bar-track"><div class="sync-bar-fill" id="sync-bar-fill"></div></div>
       <div class="sync-stage-list">
-        <div class="sync-stage-item" id="sync-stage-1"><span>1/3 確保今日單字庫就緒</span><span id="sync-stage-1-st">待機</span></div>
-        <div class="sync-stage-item" id="sync-stage-2"><span>2/3 批次擴充單字自然多例句（每字 3 句）</span><span id="sync-stage-2-st">待機</span></div>
-        <div class="sync-stage-item" id="sync-stage-3"><span>3/3 預生成今日第 1 & 2 輪不重複作文題組</span><span id="sync-stage-3-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-1"><span>1/4 確保今日單字庫就緒</span><span id="sync-stage-1-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-2"><span>2/4 批次擴充單字自然多例句（每字 3 句）</span><span id="sync-stage-2-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-3"><span>3/4 生成 2 篇生動短文與離線意群解析</span><span id="sync-stage-3-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-4"><span>4/4 預生成今日第 1 & 2 輪不重複作文題組</span><span id="sync-stage-4-st">待機</span></div>
       </div>
       <div id="sync-error-box" style="display:none;font-size:0.8rem;font-weight:700;color:#8A2C22;background:#FBE9E5;border:1px solid #DF968B;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
       <div class="modal-actions" style="justify-content:center;flex-wrap:wrap;gap:8px;">
@@ -3768,6 +3844,7 @@
         LAST_DAILY_SYNC: "lastDailySyncDate",
         WRITING_PRESETS_PREFIX: "ghibli_writing_presets_",
         USED_QUIZ_SENTENCES: "ghibli_used_quiz_sentences",
+        READING_STORIES_PREFIX: "reading_stories_v2_",
         WRITING_PREFIX: "ghibli_writing_",
         LESSON_PREFIX: "ghibli_lesson_",
         CHAT_PREFIX: "ghibli_chat_v2_",
@@ -4142,6 +4219,8 @@
         lastDailySyncDate: storageGet(STORAGE_KEYS.LAST_DAILY_SYNC) || "",
         usedQuizSentencesByWord: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.USED_QUIZ_SENTENCES) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
         writingPresets: null,
+        readingStories: null,
+        activeReadingIdx: 0,
         vocabExIndex: {},
         storiesCatalog: [],
         pendingStoryUnlocks: [],
@@ -5033,6 +5112,29 @@ Constraints:
           setTimeout(() => { $("vpn-sync-modal").classList.add("show"); }, 650);
         }
 
+
+        // V8: Lively Reading Stories load & tab bindings
+        try {
+          const cachedRd = JSON.parse(storageGet(STORAGE_KEYS.READING_STORIES_PREFIX + state.today) || "null");
+          if (Array.isArray(cachedRd) && cachedRd.length >= 2) state.readingStories = cachedRd;
+        } catch (e) {}
+        renderLivelyReading();
+        document.querySelectorAll("[data-rdtab]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state.activeReadingIdx = Number(btn.getAttribute("data-rdtab")) || 0;
+            $("offline-phrase-panel")?.classList.remove("show");
+            renderLivelyReading();
+          });
+        });
+        $("op-close-btn")?.addEventListener("click", () => {
+          $("offline-phrase-panel")?.classList.remove("show");
+          clearSweepHighlights();
+        });
+        $("op-speak-btn")?.addEventListener("click", () => {
+          const p = $("op-speak-btn").getAttribute("data-speak-phrase");
+          if (p) speakText(p);
+        });
+
         renderVocabSlotBar();
       }
 
@@ -5367,25 +5469,31 @@ Return ONLY valid JSON:
         fill.style.width = "18%";
 
         try {
-          // Stage 1/3: Ensure today's lesson vocab is ready
+          // Stage 1/4: Ensure today's lesson vocab is ready
           if (!state.lessonIsAI) {
             await generateDailyLesson(false);
           }
           setSyncStageUI(1, "done", "✅ 完成");
-          fill.style.width = "38%";
+          fill.style.width = "28%";
 
-          // Stage 2/3: Batch expand natural multi-sentences
+          // Stage 2/4: Batch expand natural multi-sentences
           setSyncStageUI(2, "active", "擴充中...");
           const weakItems = state.learnedVocab.filter(v => state.weakVocab.includes(String(v.word || "").toLowerCase()));
           await batchExpandSentencesForWords([...(state.lesson.vocab || []), ...weakItems.slice(0, 6)]);
           renderVocabCards();
           setSyncStageUI(2, "done", "✅ 完成");
-          fill.style.width = "72%";
+          fill.style.width = "54%";
 
-          // Stage 3/3: Pre-generate Round 1 & Round 2 non-repeating writing prompts
-          setSyncStageUI(3, "active", "出題中...");
-          await preGenerateBothWritingRounds();
+          // Stage 3/4: Generate 2 lively daily reading stories + offline sentences/chunks
+          setSyncStageUI(3, "active", "寫作中...");
+          await generateDailyReadingStories();
           setSyncStageUI(3, "done", "✅ 完成");
+          fill.style.width = "78%";
+
+          // Stage 4/4: Pre-generate Round 1 & Round 2 non-repeating writing prompts
+          setSyncStageUI(4, "active", "出題中...");
+          await preGenerateBothWritingRounds();
+          setSyncStageUI(4, "done", "✅ 完成");
           fill.style.width = "100%";
 
           state.lastDailySyncDate = state.today;
@@ -5404,6 +5512,301 @@ Return ONLY valid JSON:
           btn.disabled = false;
           skipBtn.disabled = false;
         }
+      }
+
+
+      const COMMON_PHRASE_DICT = {
+        "a cup of": { meaning: "一杯…", note: "後面可接 tea / coffee / warm milk。" },
+        "right away": { meaning: "馬上、立刻", note: "日常口語比 immediately 更親切自然。" },
+        "ended up": { meaning: "結果最後…", note: "常接 V-ing 或地點，描述意想不到的結果。" },
+        "look forward to": { meaning: "期待…", note: "後面要接名詞或 V-ing。" },
+        "fall asleep": { meaning: "睡著", note: "形容慢慢進入夢鄉的瞬間。" },
+        "take a break": { meaning: "休息一下", note: "讀書或工作累了都可以用。" },
+        "by chance": { meaning: "巧合地、偶然", note: "例如 met her by chance（巧遇她）。" },
+        "slow down": { meaning: "放慢腳步", note: "也可用在提醒自己慢生活。" },
+        "at the corner": { meaning: "在街角", note: "常用來指小店、咖啡廳的位置。" },
+        "a little bit": { meaning: "有一點點", note: "口語中常把語氣變得更溫柔。" },
+        "pick up": { meaning: "順便買／撿起", note: "日常生活最高頻片語之一。" },
+        "smile at": { meaning: "對…微笑", note: "後面接受詞（人或小動物）。" }
+      };
+
+      const DEFAULT_READING_STORIES = [
+        {
+          id: "story1",
+          tag: "☕ 生活趣事",
+          title_en: "A Rainy Bakery Surprise",
+          title_zh: "雨天轉角麵包店的小驚喜",
+          sentences: [
+            { en: "On Saturday morning, the street looked cool and misty after a quick shower.", zh: "星期六早上，一場陣雨過後，整條街看起來涼爽又霧氣濛濛。" },
+            { en: "I ran into a cozy bakery at the corner to hide from the rain.", zh: "我跑進街角一間溫暖舒適的麵包店避雨。" },
+            { en: "Right away, the sweet fragrance of fresh bread made me smile.", zh: "新鮮麵包的甜美清香立刻讓我露出笑容。" },
+            { en: "While the barista began to brew my warm tea, a tiny puppy sat near my shoe and begged for crumbs.", zh: "就在店員開始幫我泡熱茶時，一隻小小狗坐在我的鞋邊討麵包屑。" },
+            { en: "I planned to leave early, but I ended up staying for an hour in that peaceful shop.", zh: "我原本打算早點離開，結果卻在這個寧靜的小店待了一個小時。" },
+            { en: "After the sky cleared, I decided to wander home slowly with two butter rolls.", zh: "天空放晴後，我決定提著兩個奶油捲慢慢漫步回家。" }
+          ],
+          chunks: [
+            { phrase: "cool and misty", meaning: "涼爽又霧氣濛濛", note: "兩個形容詞並列，描繪天氣最有畫面感。" },
+            { phrase: "at the corner", meaning: "在轉角／街角", note: "指兩條街交會處的位置。" },
+            { phrase: "hide from the rain", meaning: "避雨", note: "日常超實用的生活動作表達。" },
+            { phrase: "Right away", meaning: "立刻、馬上", note: "放在句首讓故事節奏更輕快。" },
+            { phrase: "sweet fragrance", meaning: "甜美的清香", note: "常用來形容花香、茶香或烘焙香氣。" },
+            { phrase: "ended up staying", meaning: "結果最後留下來了", note: "end up + V-ing 表示意料之外的結果。" },
+            { phrase: "wander home slowly", meaning: "慢慢晃回家", note: "比 walk home 多了悠閒散步的感覺。" }
+          ]
+        },
+        {
+          id: "story2",
+          tag: "🌿 趣味見聞／微故事",
+          title_en: "The Little Cat Stationmaster",
+          title_zh: "小貓咪站長與舊車票",
+          sentences: [
+            { en: "In a quiet town in Japan, there is a small wooden train station surrounded by misty hills.", zh: "在日本一個安靜的小鎮裡，有一座被薄霧山丘環繞的小木造火車站。" },
+            { en: "Many travelers wander off the main road just to meet its famous furry boss.", zh: "許多旅人特地離開大馬路，只為了遇見站裡那位毛茸茸的明星站長。" },
+            { en: "She is a plump orange cat who loves napping inside a cozy basket beside the ticket gate.", zh: "牠是一隻圓滾滾的橘貓，最喜歡睡在驗票口旁溫暖舒適的籃子裡。" },
+            { en: "Every morning, station workers brew warm roasted tea as the gentle fragrance drifts onto the platform.", zh: "每天早上，站務人員都會沖泡溫熱的焙茶，淡淡清香輕輕飄到月台上。" },
+            { en: "When the evening train arrives, everyone slows down and takes a peaceful photo together.", zh: "當傍晚列車進站時，每個人都會放慢腳步，一起拍下寧靜又溫暖的照片。" }
+          ],
+          chunks: [
+            { phrase: "surrounded by misty hills", meaning: "被薄霧山丘環繞", note: "be surrounded by + 地貌，很適合旅遊描寫。" },
+            { phrase: "wander off the main road", meaning: "繞離大馬路去逛逛", note: "常用來形容旅行時的意外驚喜。" },
+            { phrase: "beside the ticket gate", meaning: "在驗票口旁邊", note: "beside 比 next to 更有文學畫面感。" },
+            { phrase: "gentle fragrance", meaning: "溫柔的淡淡清香", note: "形容不刺鼻、讓人安心的香氣。" },
+            { phrase: "slows down", meaning: "放慢腳步", note: "既能指速度慢下來，也能指生活步調放緩。" }
+          ]
+        }
+      ];
+
+      function getActiveReadingStories() {
+        if (Array.isArray(state.readingStories) && state.readingStories.length >= 2) {
+          return state.readingStories;
+        }
+        return DEFAULT_READING_STORIES;
+      }
+
+      async function generateDailyReadingStories() {
+        const vocabArr = (state.lesson.vocab || []).slice(0, 6);
+        const vocabStr = vocabArr.map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
+        const data = await callGemini({
+          contents: [{
+            role: "user",
+            parts: [{
+              text: `Write TWO lively, warm, easy CEFR A2-B1 short stories (110-140 English words each) that naturally include these 6 words: ${vocabStr}.
+Strictly NO pretentious/rare words (never use celluloid, projectionist, hypnotic, etc.) and NO stiff textbook tone. Use friendly first-person (I/We) or charming character voice with everyday details and light humor.
+- Story 1: Fun everyday slice-of-life (food, pets, market, weekend outing, baking mishap).
+- Story 2: BBC fun travel/nature tidbit OR gentle Ghibli-like micro-story.
+Return ONLY valid JSON:
+{
+  "stories": [
+    {
+      "tag": "☕ 生活趣事",
+      "title_en": "...",
+      "title_zh": "繁體中文標題",
+      "sentences": [{"en": "sentence 1.", "zh": "流暢繁中翻譯"}, ...],
+      "chunks": [{"phrase": "2-6 word phrase from story", "meaning": "自然繁中解釋", "note": "極簡白話用法提示"}, ...]
+    },
+    {
+      "tag": "🌿 趣味見聞／微故事",
+      "title_en": "...",
+      "title_zh": "繁體中文標題",
+      "sentences": [{"en": "...", "zh": "..."}],
+      "chunks": [{"phrase": "...", "meaning": "...", "note": "..."}]
+    }
+  ]
+}`
+            }]
+          }],
+          generationConfig: { temperature: 0.72, responseMimeType: "application/json" }
+        }, 20000);
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = extractJsonSafe(raw);
+        if (parsed && Array.isArray(parsed.stories) && parsed.stories.length >= 2) {
+          state.readingStories = parsed.stories.slice(0, 2);
+          storageSet(STORAGE_KEYS.READING_STORIES_PREFIX + state.today, JSON.stringify(state.readingStories));
+          renderLivelyReading();
+          return state.readingStories;
+        }
+        throw new Error("短文回傳格式不完整");
+      }
+
+      function clearSweepHighlights() {
+        document.querySelectorAll(".rd-word.sweep-hl").forEach(el => el.classList.remove("sweep-hl"));
+      }
+
+      function showOfflinePhraseAnalysis(selectedText, sidx) {
+        const stories = getActiveReadingStories();
+        const story = stories[state.activeReadingIdx] || stories[0];
+        const cleanPhrase = selectedText.replace(/\s+/g, " ").trim();
+        if (!cleanPhrase) return;
+        const lowSel = cleanPhrase.toLowerCase();
+
+        $("op-phrase-en").textContent = cleanPhrase;
+        $("op-speak-btn").setAttribute("data-speak-phrase", cleanPhrase);
+
+        // 1. Offline fuzzy match against cached chunks
+        const selWords = new Set(lowSel.replace(/[^a-z'\s]/g, "").split(/\s+/).filter(Boolean));
+        const matchedChunks = [];
+        (story.chunks || []).forEach(ch => {
+          const cLow = String(ch.phrase || "").toLowerCase();
+          if (!cLow) return;
+          if (lowSel.includes(cLow) || cLow.includes(lowSel)) {
+            matchedChunks.push({ ...ch, score: 100 });
+          } else {
+            const cw = cLow.replace(/[^a-z'\s]/g, "").split(/\s+/).filter(Boolean);
+            const overlap = cw.filter(w => selWords.has(w)).length;
+            if (overlap >= 1 && overlap >= Math.ceil(cw.length * 0.5)) {
+              matchedChunks.push({ ...ch, score: overlap * 10 });
+            }
+          }
+        });
+        matchedChunks.sort((a, b) => b.score - a.score);
+
+        // 2. Fallback to built-in COMMON_PHRASE_DICT if no cached chunk matched
+        if (!matchedChunks.length) {
+          Object.entries(COMMON_PHRASE_DICT).forEach(([k, val]) => {
+            if (lowSel.includes(k) || k.includes(lowSel)) {
+              matchedChunks.push({ phrase: k, meaning: val.meaning, note: val.note });
+            }
+          });
+        }
+
+        // 3. Fallback word-by-word lookup from today's & learned vocab
+        let chunkHtml = "";
+        if (matchedChunks.length) {
+          chunkHtml = matchedChunks.slice(0, 3).map(ch => `
+            <div class="phrase-chunk-item">
+              <strong style="color:var(--forest-dark);">${escapeHtml(ch.phrase)}</strong>：${escapeHtml(ch.meaning)}
+              ${ch.note ? `<div style="font-size:0.76rem;color:var(--ink-muted);margin-top:2px;">💡 ${escapeHtml(ch.note)}</div>` : ""}
+            </div>
+          `).join("");
+        } else {
+          const vocabMap = new Map();
+          [...(state.lesson.vocab || []), ...state.learnedVocab].forEach(v => {
+            if (v && v.word) vocabMap.set(v.word.toLowerCase(), v.meaning_zh || "");
+          });
+          const hits = Array.from(selWords).filter(w => vocabMap.has(w)).map(w => `<strong>${escapeHtml(w)}</strong>：${escapeHtml(vocabMap.get(w))}`);
+          chunkHtml = hits.length
+            ? `<div class="phrase-chunk-item">${hits.join(" · ")}</div>`
+            : `<div class="phrase-chunk-item" style="color:var(--ink-muted);">離線模式已顯示下方所屬完整句子的中文翻譯，讓你直接看語境理解這段意思喔！</div>`;
+        }
+        $("op-chunks-box").innerHTML = chunkHtml;
+
+        const sentObj = (story.sentences || [])[sidx];
+        $("op-sentence-box").innerHTML = sentObj
+          ? `<div style="font-weight:700;color:var(--forest-dark);">所在完整句子：</div><div>${escapeHtml(sentObj.en)}</div><div style="color:var(--ink-muted);margin-top:2px;">${escapeHtml(sentObj.zh)}</div>`
+          : "";
+
+        $("offline-phrase-panel").classList.add("show");
+      }
+
+      function renderLivelyReading() {
+        const box = $("rd-lively-box");
+        if (!box) return;
+        const stories = getActiveReadingStories();
+        const idx = state.activeReadingIdx % stories.length;
+        const story = stories[idx] || stories[0];
+
+        if ($("rd-tab-0")) $("rd-tab-0").classList.toggle("active", idx === 0);
+        if ($("rd-tab-1")) $("rd-tab-1").classList.toggle("active", idx === 1);
+        if ($("rd-story-title-bar")) {
+          $("rd-story-title-bar").textContent = `${story.tag || "📖"} ${story.title_en}｜${story.title_zh}`;
+        }
+
+        const todayVocabSet = new Set((state.lesson.vocab || []).map(v => String(v.word || "").toLowerCase()));
+        let globalIdx = 0;
+        const spanTokens = [];
+        (story.sentences || []).forEach((s, sidx) => {
+          const words = String(s.en || "").split(/\s+/).filter(Boolean);
+          words.forEach(w => {
+            const clean = w.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+            const isVocab = todayVocabSet.has(clean) || (clean.length > 3 && Array.from(todayVocabSet).some(tv => clean.startsWith(tv)));
+            spanTokens.push(`<span class="rd-word ${isVocab ? "vocab-hl" : ""}" data-gidx="${globalIdx}" data-sidx="${sidx}" data-clean="${escapeHtml(clean)}">${escapeHtml(w)}</span>`);
+            globalIdx++;
+          });
+        });
+        box.innerHTML = spanTokens.join(" ");
+
+        // Update passage-zh so toggle button works seamlessly too
+        if ($("passage-zh")) {
+          $("passage-zh").textContent = (story.sentences || []).map(s => s.zh).join("");
+        }
+
+        // Bind Tap + Touch-Drag (touchstart/touchmove/touchend) & Mouse Drag
+        let dragStart = null;
+        let dragEnd = null;
+        let dragging = false;
+
+        const highlightRange = (a, b) => {
+          clearSweepHighlights();
+          const lo = Math.min(a, b), hi = Math.max(a, b);
+          for (let i = lo; i <= hi; i++) {
+            const el = box.querySelector(`[data-gidx="${i}"]`);
+            if (el) el.classList.add("sweep-hl");
+          }
+        };
+
+        const finishSelection = () => {
+          if (dragStart === null) return;
+          const lo = Math.min(dragStart, dragEnd ?? dragStart);
+          const hi = Math.max(dragStart, dragEnd ?? dragStart);
+          if (hi > lo) {
+            const parts = [];
+            let firstSidx = 0;
+            for (let i = lo; i <= hi; i++) {
+              const el = box.querySelector(`[data-gidx="${i}"]`);
+              if (el) {
+                if (parts.length === 0) firstSidx = Number(el.getAttribute("data-sidx")) || 0;
+                parts.push(el.textContent);
+              }
+            }
+            showOfflinePhraseAnalysis(parts.join(" "), firstSidx);
+          } else {
+            clearSweepHighlights();
+            const el = box.querySelector(`[data-gidx="${lo}"]`);
+            const clean = el?.getAttribute("data-clean");
+            if (clean) lookupWord(clean);
+          }
+          dragStart = null; dragEnd = null; dragging = false;
+        };
+
+        box.ontouchstart = (e) => {
+          const t = e.target.closest(".rd-word");
+          if (!t) return;
+          dragStart = Number(t.getAttribute("data-gidx"));
+          dragEnd = dragStart;
+          dragging = true;
+          highlightRange(dragStart, dragEnd);
+        };
+        box.ontouchmove = (e) => {
+          if (!dragging) return;
+          const touch = e.touches[0];
+          const el = document.elementFromPoint(touch.clientX, touch.clientY)?.closest?.(".rd-word");
+          if (el && box.contains(el)) {
+            const cur = Number(el.getAttribute("data-gidx"));
+            if (cur !== dragEnd) {
+              dragEnd = cur;
+              highlightRange(dragStart, dragEnd);
+            }
+            if (dragEnd !== dragStart) e.preventDefault();
+          }
+        };
+        box.ontouchend = finishSelection;
+        box.onmousedown = (e) => {
+          const t = e.target.closest(".rd-word");
+          if (!t) return;
+          dragStart = Number(t.getAttribute("data-gidx"));
+          dragEnd = dragStart;
+          dragging = true;
+          highlightRange(dragStart, dragEnd);
+        };
+        box.onmousemove = (e) => {
+          if (!dragging) return;
+          const el = e.target.closest?.(".rd-word");
+          if (el && box.contains(el)) {
+            dragEnd = Number(el.getAttribute("data-gidx"));
+            highlightRange(dragStart, dragEnd);
+          }
+        };
+        box.onmouseup = finishSelection;
       }
 
       function renderVocabCards() {
@@ -7558,6 +7961,7 @@ Student draft: "${text}"`
             last_daily_sync_date: state.lastDailySyncDate,
             used_quiz_sentences: state.usedQuizSentencesByWord,
             today_writing_presets: state.writingPresets,
+            today_reading_stories: state.readingStories,
             today_writing: state.writing,
             ghibli_accent: state.accent,
             ghibli_rate: state.rate,
@@ -7646,6 +8050,10 @@ Student draft: "${text}"`
             if (d.today_writing_presets && d.today_date) {
               storageSet(STORAGE_KEYS.WRITING_PRESETS_PREFIX + d.today_date, JSON.stringify(d.today_writing_presets));
               if (d.today_date === state.today) state.writingPresets = d.today_writing_presets;
+            }
+            if (Array.isArray(d.today_reading_stories) && d.today_date) {
+              storageSet(STORAGE_KEYS.READING_STORIES_PREFIX + d.today_date, JSON.stringify(d.today_reading_stories));
+              if (d.today_date === state.today) { state.readingStories = d.today_reading_stories; renderLivelyReading(); }
             }
             if (d.today_writing && d.today_date) {
               storageSet(STORAGE_KEYS.WRITING_PREFIX + d.today_date, JSON.stringify(d.today_writing));
