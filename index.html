@@ -3012,6 +3012,48 @@
       font-size: 0.76rem; color: var(--ink-muted); line-height: 1.45;
     }
 
+
+    /* === V6: Daily VPN Sync Modal & 3-Stage Progress Bar === */
+    .btn-sync-status {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 11px; border-radius: 999px; font-family: inherit;
+      font-size: 0.76rem; font-weight: 700; cursor: pointer;
+      border: 1px solid rgba(74, 124, 89, 0.35);
+      background: linear-gradient(135deg, #FFF8E3, #F5E9C3); color: #6B4D0C;
+      transition: 0.18s ease;
+    }
+    .btn-sync-status.ready {
+      background: #E2F1E6; border-color: rgba(74, 124, 89, 0.42); color: var(--forest-dark);
+    }
+    .btn-sync-status:hover { transform: translateY(-1px); }
+    .sync-stage-list {
+      display: flex; flex-direction: column; gap: 8px; margin: 14px 0; text-align: left;
+    }
+    .sync-stage-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 12px;
+      background: #F6F4EE; border: 1px solid rgba(74, 124, 89, 0.16);
+      font-size: 0.82rem; font-weight: 700; color: var(--ink-muted);
+    }
+    .sync-stage-item.active {
+      background: #FFF6D8; border-color: #D49B27; color: #6B4D0C;
+    }
+    .sync-stage-item.done {
+      background: #E2F1E6; border-color: rgba(74, 124, 89, 0.4); color: var(--forest-dark);
+    }
+    .sync-stage-item.err {
+      background: #FBE9E5; border-color: #C95B4E; color: #8A2C22;
+    }
+    .sync-bar-track {
+      width: 100%; height: 10px; border-radius: 999px;
+      background: #E8E6DF; overflow: hidden; margin-top: 8px;
+    }
+    .sync-bar-fill {
+      height: 100%; width: 0%; border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky), var(--forest));
+      transition: width 0.35s ease;
+    }
+
   </style>
 </head>
 <body>
@@ -3037,6 +3079,7 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" class="btn-sync-status" id="btn-daily-sync" title="一鍵預先生成今日所有離線素材">🔄 同步今日 AI 素材</button>
         <button class="btn-ghost" id="btn-reroll" title="生成全新的今日主題課程">
           <span>🔄</span><span class="hide-sm">換個主題</span>
         </button>
@@ -3574,6 +3617,29 @@
     <div class="modal-card" style="max-width:520px;max-height:86vh;overflow-y:auto;text-align:center;" id="story-detail-body"></div>
   </div>
 
+
+  <!-- Daily First-Open VPN Sync Modal -->
+  <div class="overlay" id="vpn-sync-modal" role="dialog" aria-modal="true" aria-labelledby="vpn-sync-title">
+    <div class="modal-card" style="max-width:480px;text-align:center;">
+      <div style="font-size:2rem;margin-bottom:4px;">🌿</div>
+      <h2 class="modal-title" id="vpn-sync-title" style="justify-content:center;margin-bottom:6px;">🌿 早安！今日首次學習準備</h2>
+      <p style="font-size:0.86rem;line-height:1.6;color:var(--ink-muted);margin:0 0 10px;">
+        請先開啟一次 VPN 連線，點擊下方按鈕自動生成今日所有單字自然多例句、8 時段挑戰題庫與兩輪作文題目。完成後即可關閉 VPN，全天輕鬆離線練習！
+      </p>
+      <div class="sync-bar-track"><div class="sync-bar-fill" id="sync-bar-fill"></div></div>
+      <div class="sync-stage-list">
+        <div class="sync-stage-item" id="sync-stage-1"><span>1/3 確保今日單字庫就緒</span><span id="sync-stage-1-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-2"><span>2/3 批次擴充單字自然多例句（每字 3 句）</span><span id="sync-stage-2-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-3"><span>3/3 預生成今日第 1 & 2 輪不重複作文題組</span><span id="sync-stage-3-st">待機</span></div>
+      </div>
+      <div id="sync-error-box" style="display:none;font-size:0.8rem;font-weight:700;color:#8A2C22;background:#FBE9E5;border:1px solid #DF968B;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
+      <div class="modal-actions" style="justify-content:center;flex-wrap:wrap;gap:8px;">
+        <button type="button" class="btn-primary" id="btn-run-daily-sync">已開啟 VPN，立即一鍵生成 ✨</button>
+        <button type="button" class="btn-ghost" id="btn-skip-daily-sync">稍後再說（先進入離線模式）</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Wooden Speech Control Bar -->
   <div class="wood-player" role="region" aria-label="英文朗讀控制列">
     <div class="player-group">
@@ -3699,6 +3765,9 @@
         MULTI_SENTENCES: "ghibli_multi_sentences_v1",
         WRITING_REPORTS: "writing_reports_history",
         VOCAB_SLOT_CLAIMS: "ghibli_vocab_slot_claims",
+        LAST_DAILY_SYNC: "lastDailySyncDate",
+        WRITING_PRESETS_PREFIX: "ghibli_writing_presets_",
+        USED_QUIZ_SENTENCES: "ghibli_used_quiz_sentences",
         WRITING_PREFIX: "ghibli_writing_",
         LESSON_PREFIX: "ghibli_lesson_",
         CHAT_PREFIX: "ghibli_chat_v2_",
@@ -3745,7 +3814,12 @@
             meaning_zh: "多霧的、霧氣濛濛的",
             forms: "比較級：mistier / 最高級：mistiest",
             example: "Early in the morning, the green valley looks calm and misty.",
-            example_zh: "清晨時分，這片綠色山谷看起來平靜又霧氣濛濛。"
+            example_zh: "清晨時分，這片綠色山谷看起來平靜又霧氣濛濛。",
+            sentences: [
+              { en: "Early in the morning, the green valley looks calm and misty.", zh: "清晨時分，這片綠色山谷看起來平靜又霧氣濛濛。" },
+              { en: "We put on warm jackets because the harbor was cool and misty today.", zh: "今天港口又涼又起霧，所以我們穿上了保暖外套。" },
+              { en: "The distant mountains slowly disappeared behind a misty veil.", zh: "遠方的山巒慢慢消失在薄霧的面紗背後。" }
+            ]
           },
           {
             word: "cozy",
@@ -3754,7 +3828,12 @@
             meaning_zh: "溫暖舒適的、愜意的",
             forms: "比較級：cozier / 最高級：coziest",
             example: "We sat inside the cozy wooden room while rain tapped on the window.",
-            example_zh: "當雨點輕敲窗戶時，我們坐在溫暖舒適的木屋裡。"
+            example_zh: "當雨點輕敲窗戶時，我們坐在溫暖舒適的木屋裡。",
+            sentences: [
+              { en: "We sat inside the cozy wooden room while rain tapped on the window.", zh: "當雨點輕敲窗戶時，我們坐在溫暖舒適的木屋裡。" },
+              { en: "This corner cafe is small, warm, and cozy for reading.", zh: "這間轉角咖啡店不大，卻溫暖愜意，非常適合閱讀。" },
+              { en: "She curled up on the sofa under a cozy wool blanket.", zh: "她蜷縮在沙發上，蓋著一條溫暖舒適的羊毛毯。" }
+            ]
           },
           {
             word: "brew",
@@ -3763,7 +3842,12 @@
             meaning_zh: "沖泡、沏（茶或咖啡）",
             forms: "三態：brew / brewed / brewed",
             example: "My grandmother likes to brew a fresh pot of green tea every afternoon.",
-            example_zh: "我外婆喜歡每天下午沖泡一壺新鮮的綠茶。"
+            example_zh: "我外婆喜歡每天下午沖泡一壺新鮮的綠茶。",
+            sentences: [
+              { en: "My grandmother likes to brew a fresh pot of green tea every afternoon.", zh: "我外婆喜歡每天下午沖泡一壺新鮮的綠茶。" },
+              { en: "Wait three minutes so the black tea can brew properly.", zh: "等三分鐘，讓紅茶充分沖泡出香氣。" },
+              { en: "I always brew a warm cup of coffee before opening my laptop.", zh: "打開電腦前，我總是會先泡一杯暖呼呼的咖啡。" }
+            ]
           },
           {
             word: "wander",
@@ -3772,7 +3856,12 @@
             meaning_zh: "漫步、閒逛",
             forms: "三態：wander / wandered / wandered",
             example: "After lunch, we decided to wander along the quiet forest path.",
-            example_zh: "午飯後，我們決定沿著安靜的森林小徑漫步。"
+            example_zh: "午飯後，我們決定沿著安靜的森林小徑漫步。",
+            sentences: [
+              { en: "After lunch, we decided to wander along the quiet forest path.", zh: "午飯後，我們決定沿著安靜的森林小徑漫步。" },
+              { en: "On Sundays, I love to wander through the old book market with no plan.", zh: "星期天我最喜歡毫無計畫地逛舊書市集。" },
+              { en: "They stopped to take photos while they wandered beside the river.", zh: "他們在河邊漫步時停下來拍了幾張照片。" }
+            ]
           },
           {
             word: "fragrance",
@@ -3781,7 +3870,12 @@
             meaning_zh: "芬芳、清香",
             forms: "複數：fragrances",
             example: "The gentle fragrance of roasted leaves filled the small kitchen.",
-            example_zh: "烘烤茶葉的淡淡清香瀰漫了整間小廚房。"
+            example_zh: "烘烤茶葉的淡淡清香瀰漫了整間小廚房。",
+            sentences: [
+              { en: "The gentle fragrance of roasted leaves filled the small kitchen.", zh: "烘烤茶葉的淡淡清香瀰漫了整間小廚房。" },
+              { en: "Fresh jasmine flowers carry a sweet fragrance after sunset.", zh: "日落後，新鮮的茉莉花會散發出甜美的芬芳。" },
+              { en: "I opened the jar and smiled at the soft fragrance of cinnamon.", zh: "我打開罐子，聞到肉桂淡淡的清香不禁微笑。" }
+            ]
           },
           {
             word: "peaceful",
@@ -3790,7 +3884,12 @@
             meaning_zh: "寧靜的、祥和的",
             forms: "副詞：peacefully",
             example: "Listening to soft wind in the pines makes me feel peaceful.",
-            example_zh: "聽著松樹間輕柔的風聲，讓我感到非常寧靜。"
+            example_zh: "聽著松樹間輕柔的風聲，讓我感到非常寧靜。",
+            sentences: [
+              { en: "Listening to soft wind in the pines makes me feel peaceful.", zh: "聽著松樹間輕柔的風聲，讓我感到非常寧靜。" },
+              { en: "The lakeside park is especially peaceful early on Sunday mornings.", zh: "星期天清晨的湖畔公園特別寧靜祥和。" },
+              { en: "Taking a short walk without my phone gives me a peaceful mind.", zh: "不帶手機出去短暫散步，能讓我的心情平靜下來。" }
+            ]
           }
         ],
         passage: "High above a small town, there is a tiny wooden shop on a misty hill. Every morning, a kind baker named Mina opens the windows to let the cool mountain air inside. Guests love to wander up the stone path just to visit her cozy tea house. When someone arrives, Mina smiles and begins to brew a warm cup of herbal tea. Soon, a sweet fragrance of pine honey and roasted leaves fills the room. Visitors often sit by the window, watch drifting clouds, and write in their notebooks. There is no loud traffic or bright city screen here. Instead, you only hear birds singing and the kettle humming softly. Many travelers say this peaceful corner helps them slow down and enjoy simple moments again.",
@@ -4040,6 +4139,9 @@
         multiSentences: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.MULTI_SENTENCES) || "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } })(),
         writingReports: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.WRITING_REPORTS) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
         vocabSlotClaims: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
+        lastDailySyncDate: storageGet(STORAGE_KEYS.LAST_DAILY_SYNC) || "",
+        usedQuizSentencesByWord: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.USED_QUIZ_SENTENCES) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
+        writingPresets: null,
         vocabExIndex: {},
         storiesCatalog: [],
         pendingStoryUnlocks: [],
@@ -4830,6 +4932,33 @@ Constraints:
           showToast(`本時段（${pad2(info.slotHour)}:00 檔）糖果已領取，下一個領糖時段為 ${pad2(info.nextSlotHour)}:00 開始！`, 3800);
           renderCandyGuide();
         }
+
+        // V6: Daily VPN Sync Modal wiring
+        try {
+          const cachedPresets = JSON.parse(storageGet(STORAGE_KEYS.WRITING_PRESETS_PREFIX + state.today) || "null");
+          if (cachedPresets && cachedPresets.round1 && cachedPresets.round2) state.writingPresets = cachedPresets;
+        } catch (e) {}
+        updateDailySyncStatusButton();
+        if ($("btn-daily-sync")) {
+          $("btn-daily-sync").addEventListener("click", () => {
+            $("sync-error-box").style.display = "none";
+            $("vpn-sync-modal").classList.add("show");
+          });
+        }
+        if ($("btn-run-daily-sync")) {
+          $("btn-run-daily-sync").addEventListener("click", runDailyVpnSync);
+        }
+        if ($("btn-skip-daily-sync")) {
+          $("btn-skip-daily-sync").addEventListener("click", () => {
+            $("vpn-sync-modal").classList.remove("show");
+            showToast("已進入離線模式，隨時可點擊上方「🔄 同步今日 AI 素材」補同步！");
+          });
+        }
+        // Auto-open Daily VPN Sync modal once per day on first open
+        if (state.lastDailySyncDate !== state.today && state.apiKey) {
+          setTimeout(() => { $("vpn-sync-modal").classList.add("show"); }, 650);
+        }
+
         renderVocabSlotBar();
       }
 
@@ -4944,13 +5073,7 @@ Constraints:
 
       // Render System 1: 3D Flip Cards
 
-      function makeFallbackSentences(word, meaningZh) {
-        const w = String(word || "word").trim();
-        return [
-          { en: `I learned the word "${w}" during my quiet morning walk today.`, zh: `今天安靜晨間散步時，我學會了「${meaningZh || w}」（${w}）這個字。` },
-          { en: `My friend used "${w}" in a friendly chat at the cafe.`, zh: `我的朋友在咖啡店閒聊時用了「${w}」這個字。` }
-        ];
-      }
+      // Canned templates completely removed — use real AI sentences or authentic lesson sentences only.
 
       function getVocabSentences(item) {
         if (!item) return [];
@@ -4978,11 +5101,7 @@ Constraints:
             if (s && s.en) pushUnique(s.en, s.zh || "");
           });
         }
-        if (collected.length < 3) {
-          makeFallbackSentences(item.word, item.meaning_zh).forEach(s => {
-            if (collected.length < 3) pushUnique(s.en, s.zh);
-          });
-        }
+        // Keep only authentic natural sentences (no canned filler templates)
         return collected;
       }
 
@@ -5029,6 +5148,187 @@ Words: ${listStr}`
           }
         } catch (e) {
           // Graceful fallback silently keeps built-in >= 3 sentences
+        }
+      }
+
+
+      function updateDailySyncStatusButton() {
+        const btn = $("btn-daily-sync");
+        if (!btn) return;
+        const isReady = state.lastDailySyncDate === state.today;
+        btn.classList.toggle("ready", isReady);
+        btn.textContent = isReady ? "✅ 今日素材已就緒" : "🔄 同步今日 AI 素材";
+      }
+
+      function setSyncStageUI(stageNum, status, text) {
+        const el = $(`sync-stage-${stageNum}`);
+        const st = $(`sync-stage-${stageNum}-st`);
+        if (el) el.className = `sync-stage-item ${status}`;
+        if (st) st.textContent = text;
+      }
+
+      async function batchExpandSentencesForWords(wordsArr) {
+        const need = wordsArr.filter(item => {
+          if (!item || !item.word) return false;
+          const low = String(item.word).toLowerCase();
+          const cur = getVocabSentences(item);
+          const cached = state.multiSentences[low];
+          return cur.length < 3 || (!Array.isArray(cached) || cached.length < 2);
+        });
+        if (!need.length) return 0;
+
+        // Deduplicate & chunk into batches of 8 words
+        const seen = new Set();
+        const uniqueNeed = need.filter(w => {
+          const l = w.word.toLowerCase();
+          if (seen.has(l)) return false;
+          seen.add(l); return true;
+        }).slice(0, 18);
+
+        let updatedCount = 0;
+        for (let i = 0; i < uniqueNeed.length; i += 6) {
+          const chunk = uniqueNeed.slice(i, i + 6);
+          const listStr = chunk.map(v => `${v.word} (${v.meaning_zh || ""})`).join("; ");
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `For each English word below (CEFR A2-B1), write 3 distinct, natural, warm everyday example sentences with accurate Traditional Chinese translations. Strictly NO canned meta-sentences like "I learned the word...". Return ONLY valid JSON mapping lowercase word to an array of 3 objects:
+{"word": [{"en": "...", "zh": "..."}, {"en": "...", "zh": "..."}, {"en": "...", "zh": "..."}]}
+Words: ${listStr}`
+              }]
+            }],
+            generationConfig: { temperature: 0.65, responseMimeType: "application/json" }
+          });
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+          chunk.forEach(item => {
+            const low = item.word.toLowerCase();
+            const arr = parsed[low] || parsed[item.word];
+            if (Array.isArray(arr) && arr.length >= 1) {
+              const clean = arr.filter(x => x && x.en).slice(0, 3).map(x => ({ en: String(x.en).trim(), zh: String(x.zh || "").trim() }));
+              if (clean.length) {
+                state.multiSentences[low] = clean;
+                updatedCount++;
+              }
+            }
+          });
+        }
+        if (updatedCount > 0) {
+          storageSet(STORAGE_KEYS.MULTI_SENTENCES, JSON.stringify(state.multiSentences));
+        }
+        return updatedCount;
+      }
+
+      async function preGenerateBothWritingRounds() {
+        const weekPool = (state.learnedVocab.length >= 4 ? state.learnedVocab.slice(-20) : (state.lesson.vocab || []));
+        const todayPool = state.lesson.vocab || [];
+        const weekStr = weekPool.map(v => `${v.word} (${v.meaning_zh})`).join(", ");
+        const todayStr = todayPool.map(v => `${v.word} (${v.meaning_zh})`).join(", ");
+
+        const data = await callGemini({
+          contents: [{
+            role: "user",
+            parts: [{
+              text: `Create TWO completely non-repeating beginner A2-B1 writing challenge rounds for a Hong Kong learner (use warm Hong Kong Cantonese hints).
+Weekly pool: ${weekStr}
+Today pool: ${todayStr}
+Return ONLY valid JSON:
+{
+  "round1": {
+    "topic": "輕鬆小主題1（繁中）",
+    "step1": [
+      {"word": "w1", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
+      {"word": "w2", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
+    ],
+    "step2": {
+      "prompt": "日常生活小題目1（廣東話）",
+      "words": [{"word": "t1", "meaning": "繁中"}, {"word": "t2", "meaning": "繁中"}, {"word": "t3", "meaning": "繁中"}]
+    }
+  },
+  "round2": {
+    "topic": "完全不同的輕鬆小主題2（繁中）",
+    "step1": [
+      {"word": "w3", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
+      {"word": "w4", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
+    ],
+    "step2": {
+      "prompt": "完全不同的生活小題目2（廣東話）",
+      "words": [{"word": "t4", "meaning": "繁中"}, {"word": "t5", "meaning": "繁中"}, {"word": "t6", "meaning": "繁中"}]
+    }
+  }
+}`
+            }]
+          }],
+          generationConfig: { temperature: 0.7, responseMimeType: "application/json" }
+        });
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+        if (parsed.round1 && parsed.round2) {
+          state.writingPresets = parsed;
+          storageSet(STORAGE_KEYS.WRITING_PRESETS_PREFIX + state.today, JSON.stringify(parsed));
+          return parsed;
+        }
+        throw new Error("作文預生成格式不完整");
+      }
+
+      async function runDailyVpnSync() {
+        const btn = $("btn-run-daily-sync");
+        const skipBtn = $("btn-skip-daily-sync");
+        const errBox = $("sync-error-box");
+        const fill = $("sync-bar-fill");
+        errBox.style.display = "none";
+
+        if (!state.apiKey) {
+          errBox.style.display = "block";
+          errBox.textContent = "⚠️ 尚未設定 Gemini API Key，請先點右上角 ⚙️ 填入金鑰後再同步！";
+          return;
+        }
+
+        btn.disabled = true;
+        skipBtn.disabled = true;
+        setSyncStageUI(1, "active", "進行中...");
+        setSyncStageUI(2, "", "待機");
+        setSyncStageUI(3, "", "待機");
+        fill.style.width = "18%";
+
+        try {
+          // Stage 1/3: Ensure today's lesson vocab is ready
+          if (!state.lessonIsAI) {
+            await generateDailyLesson(false);
+          }
+          setSyncStageUI(1, "done", "✅ 完成");
+          fill.style.width = "38%";
+
+          // Stage 2/3: Batch expand natural multi-sentences
+          setSyncStageUI(2, "active", "擴充中...");
+          const weakItems = state.learnedVocab.filter(v => state.weakVocab.includes(String(v.word || "").toLowerCase()));
+          await batchExpandSentencesForWords([...(state.lesson.vocab || []), ...weakItems.slice(0, 6)]);
+          renderVocabCards();
+          setSyncStageUI(2, "done", "✅ 完成");
+          fill.style.width = "72%";
+
+          // Stage 3/3: Pre-generate Round 1 & Round 2 non-repeating writing prompts
+          setSyncStageUI(3, "active", "出題中...");
+          await preGenerateBothWritingRounds();
+          setSyncStageUI(3, "done", "✅ 完成");
+          fill.style.width = "100%";
+
+          state.lastDailySyncDate = state.today;
+          storageSet(STORAGE_KEYS.LAST_DAILY_SYNC, state.today);
+          updateDailySyncStatusButton();
+          showToast("✅ 今日所有學習素材已儲存至本機！現在可以放心關閉 VPN 囉！", 4500);
+          setTimeout(() => { $("vpn-sync-modal").classList.remove("show"); }, 900);
+        } catch (err) {
+          errBox.style.display = "block";
+          errBox.textContent = `⚠️ 連線失敗，請確認 VPN 是否已開啟，然後再試一次（${err?.message || "網路逾時"}）`;
+          btn.textContent = "🔄 重新嘗試一鍵生成";
+          if (fill.style.width === "18%") setSyncStageUI(1, "err", "失敗");
+          else if (fill.style.width === "38%") setSyncStageUI(2, "err", "失敗");
+          else setSyncStageUI(3, "err", "失敗");
+        } finally {
+          btn.disabled = false;
+          skipBtn.disabled = false;
         }
       }
 
@@ -5173,24 +5473,52 @@ Words: ${listStr}`
         ];
         const uniquePool = Array.from(new Set(allOptionPool.filter(Boolean)));
 
-        state.quizItems = selected.map((item, idx) => {
-          const targetWord = item.word;
+        const usedTargetWords = new Set();
+        const usedQuestionTexts = new Set();
+        state.quizItems = [];
+        selected.forEach((item, idx) => {
+          const targetWord = String(item.word || "").trim();
+          const lowTarget = targetWord.toLowerCase();
+          if (!targetWord || usedTargetWords.has(lowTarget)) return;
+          usedTargetWords.add(lowTarget);
+
           const regex = new RegExp(`\\b${targetWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es|ed|ing|er|est)?\\b`, "i");
           const exPool = getVocabSentences(item);
+          const prevUsed = new Set(Array.isArray(state.usedQuizSentencesByWord[lowTarget]) ? state.usedQuizSentencesByWord[lowTarget] : []);
           const matchingEx = exPool.filter(s => s.en && regex.test(s.en));
-          const pickedEx = matchingEx.length
-            ? matchingEx[Math.floor(Math.random() * matchingEx.length)]
-            : (exPool.length ? exPool[Math.floor(Math.random() * exPool.length)] : { en: item.example || "", zh: item.example_zh || "" });
+          const unseenMatching = matchingEx.filter(s => !prevUsed.has(s.en));
+          const candidateList = unseenMatching.length ? unseenMatching : (matchingEx.length ? matchingEx : exPool);
+
+          let pickedEx = null;
+          for (const cand of shuffle(candidateList)) {
+            const stem = cand.en && regex.test(cand.en) ? cand.en.replace(regex, "________") : cand.en;
+            if (stem && !usedQuestionTexts.has(stem.toLowerCase())) {
+              pickedEx = cand;
+              break;
+            }
+          }
+          if (!pickedEx) pickedEx = candidateList[0] || { en: item.example || "", zh: item.example_zh || "" };
+
           const blankSentence = pickedEx.en && regex.test(pickedEx.en)
             ? pickedEx.en.replace(regex, "________")
-            : `Choose the best word that means "${item.meaning_zh}": ________`;
+            : `選出符合「${item.meaning_zh}」的單字：________`;
+          usedQuestionTexts.add(blankSentence.toLowerCase());
+
+          // Persist cross-attempt history (reset once all sentences for this word have been tested)
+          if (!Array.isArray(state.usedQuizSentencesByWord[lowTarget])) state.usedQuizSentencesByWord[lowTarget] = [];
+          if (!state.usedQuizSentencesByWord[lowTarget].includes(pickedEx.en) && pickedEx.en) {
+            state.usedQuizSentencesByWord[lowTarget].push(pickedEx.en);
+          }
+          if (matchingEx.length > 0 && state.usedQuizSentencesByWord[lowTarget].length >= matchingEx.length) {
+            state.usedQuizSentencesByWord[lowTarget] = [pickedEx.en];
+          }
 
           const distractors = shuffle(
-            uniquePool.filter(w => w.toLowerCase() !== targetWord.toLowerCase())
+            uniquePool.filter(w => w.toLowerCase() !== lowTarget)
           ).slice(0, 3);
           const options = shuffle([targetWord, ...distractors]);
 
-          return {
+          state.quizItems.push({
             id: `q_${idx}_${targetWord}`,
             word: targetWord,
             meaning_zh: item.meaning_zh,
@@ -5198,8 +5526,9 @@ Words: ${listStr}`
             sentence_zh: pickedEx.zh || item.example_zh || "",
             options,
             sourceType: item.sourceType
-          };
+          });
         });
+        storageSet(STORAGE_KEYS.USED_QUIZ_SENTENCES, JSON.stringify(state.usedQuizSentencesByWord));
 
         state.quizAnswers = {};
         $("quiz-subtitle").textContent = pickedWeak.length > 0
@@ -7151,6 +7480,9 @@ Student draft: "${text}"`
             multi_sentences: state.multiSentences,
             writing_reports_history: state.writingReports,
             vocab_slot_claims: state.vocabSlotClaims,
+            last_daily_sync_date: state.lastDailySyncDate,
+            used_quiz_sentences: state.usedQuizSentencesByWord,
+            today_writing_presets: state.writingPresets,
             today_writing: state.writing,
             ghibli_accent: state.accent,
             ghibli_rate: state.rate,
@@ -7226,6 +7558,19 @@ Student draft: "${text}"`
             if (d.vocab_slot_claims && typeof d.vocab_slot_claims === "object" && !Array.isArray(d.vocab_slot_claims)) {
               state.vocabSlotClaims = d.vocab_slot_claims;
               storageSet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS, JSON.stringify(state.vocabSlotClaims));
+            }
+            if (typeof d.last_daily_sync_date === "string") {
+              state.lastDailySyncDate = d.last_daily_sync_date;
+              storageSet(STORAGE_KEYS.LAST_DAILY_SYNC, state.lastDailySyncDate);
+              updateDailySyncStatusButton();
+            }
+            if (d.used_quiz_sentences && typeof d.used_quiz_sentences === "object") {
+              state.usedQuizSentencesByWord = d.used_quiz_sentences;
+              storageSet(STORAGE_KEYS.USED_QUIZ_SENTENCES, JSON.stringify(state.usedQuizSentencesByWord));
+            }
+            if (d.today_writing_presets && d.today_date) {
+              storageSet(STORAGE_KEYS.WRITING_PRESETS_PREFIX + d.today_date, JSON.stringify(d.today_writing_presets));
+              if (d.today_date === state.today) state.writingPresets = d.today_writing_presets;
             }
             if (d.today_writing && d.today_date) {
               storageSet(STORAGE_KEYS.WRITING_PREFIX + d.today_date, JSON.stringify(d.today_writing));
