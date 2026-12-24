@@ -3105,6 +3105,21 @@
       border: 1px solid rgba(74, 124, 89, 0.18); margin-top: 6px; font-size: 0.84rem;
     }
 
+
+    /* === V10: Writing Station Detailed Error-Point Breakdown === */
+    .error-points-list {
+      margin: 6px 0 0; padding: 0; list-style: none;
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .error-point-item {
+      padding: 7px 10px; border-radius: 10px;
+      background: #FFFDF8; border: 1px solid rgba(212, 155, 39, 0.3);
+      font-size: 0.79rem; line-height: 1.5; text-align: left;
+    }
+    .error-point-item .ep-issue { color: #9A3F33; font-weight: 700; }
+    .error-point-item .ep-reason { color: #4B574C; margin-top: 2px; }
+    .error-point-item .ep-fix { color: var(--forest-dark); font-weight: 700; margin-top: 2px; }
+
   </style>
 </head>
 <body>
@@ -3335,6 +3350,11 @@
             <p class="section-desc">CEFR A2–B1 第一人稱輕鬆小品，已暖色標示今日 6 個生字。單點查單字，<strong>按住橫向連掃</strong>可離線看片語與整句解釋！</p>
           </div>
           <button class="btn-sun" id="btn-read-here">▶ 朗讀全文</button>
+        </div>
+
+        <div id="rd-ai-gen-bar" style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:9px 12px;margin:8px 0;border-radius:12px;background:#FBF4DE;border:1px solid rgba(212,155,39,0.4);">
+          <span id="rd-ai-status-text" style="font-size:0.78rem;font-weight:700;color:#6B4D0C;">📚 目前顯示：內建離線精選短文（免 VPN 可直接閱讀與連掃查片語）</span>
+          <button type="button" class="btn-primary" id="btn-gen-reading-now" style="padding:6px 12px;font-size:0.78rem;">✨ 立即用 AI 生成今日兩篇生動短文（需開 VPN）</button>
         </div>
 
         <div class="story-tab-bar" role="tablist" aria-label="短文切換">
@@ -5130,6 +5150,25 @@ Constraints:
           $("offline-phrase-panel")?.classList.remove("show");
           clearSweepHighlights();
         });
+        $("btn-gen-reading-now")?.addEventListener("click", async () => {
+          if (!state.apiKey) {
+            showToast("請先點右上角 ⚙️ 設定 Gemini API Key 喔！");
+            return;
+          }
+          const btn = $("btn-gen-reading-now");
+          btn.disabled = true;
+          const prevTxt = btn.textContent;
+          btn.textContent = "🌿 AI 正在寫兩篇生動短文...";
+          try {
+            await generateDailyReadingStories();
+            showToast("✅ 今日兩篇生動短文與離線片語庫已生成完成！");
+          } catch (err) {
+            showToast(`⚠️ 生成失敗，請確認 VPN 是否已開啟（${err?.message || "連線逾時"}）`, 3800);
+          } finally {
+            btn.disabled = false;
+            renderReadingArticle();
+          }
+        });
         $("op-speak-btn")?.addEventListener("click", () => {
           const p = $("op-speak-btn").getAttribute("data-speak-phrase");
           if (p) speakText(p);
@@ -5576,9 +5615,49 @@ Return ONLY valid JSON:
         }
       ];
 
+
+      function normalizeReadingStory(raw, fallbackObj) {
+        if (!raw || typeof raw !== "object") return fallbackObj;
+        let sentences = [];
+        if (Array.isArray(raw.sentences) && raw.sentences.length > 0) {
+          sentences = raw.sentences
+            .map(s => (typeof s === "string" ? { en: s.trim(), zh: "" } : { en: String(s?.en || "").trim(), zh: String(s?.zh || s?.zh_tw || "").trim() }))
+            .filter(s => s.en);
+        }
+        if (!sentences.length) {
+          const textBody = Array.isArray(raw.paragraphs)
+            ? raw.paragraphs.join(" ")
+            : String(raw.text || raw.passage || raw.content || "");
+          if (textBody.trim()) {
+            const parts = textBody.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [textBody];
+            sentences = parts.map(p => ({ en: p.trim(), zh: "" })).filter(s => s.en);
+          }
+        }
+        if (!sentences.length) return fallbackObj;
+        const chunks = Array.isArray(raw.chunks)
+          ? raw.chunks.filter(c => c && c.phrase).map(c => ({
+              phrase: String(c.phrase).trim(),
+              meaning: String(c.meaning || c.zh || "").trim(),
+              note: String(c.note || "").trim()
+            }))
+          : [];
+        return {
+          id: raw.id || fallbackObj?.id || "story",
+          tag: raw.tag || fallbackObj?.tag || "📖 精選短文",
+          title_en: raw.title_en || raw.title || fallbackObj?.title_en || "Daily Story",
+          title_zh: raw.title_zh || raw.titleZh || fallbackObj?.title_zh || "每日短文",
+          sentences,
+          chunks
+        };
+      }
+      function renderReadingArticle() { return renderLivelyReading(); }
+
       function getActiveReadingStories() {
         if (Array.isArray(state.readingStories) && state.readingStories.length >= 2) {
-          return state.readingStories;
+          return [
+            normalizeReadingStory(state.readingStories[0], DEFAULT_READING_STORIES[0]),
+            normalizeReadingStory(state.readingStories[1], DEFAULT_READING_STORIES[1])
+          ];
         }
         return DEFAULT_READING_STORIES;
       }
@@ -5620,9 +5699,12 @@ Return ONLY valid JSON:
         const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
         const parsed = extractJsonSafe(raw);
         if (parsed && Array.isArray(parsed.stories) && parsed.stories.length >= 2) {
-          state.readingStories = parsed.stories.slice(0, 2);
+          state.readingStories = [
+            normalizeReadingStory(parsed.stories[0], DEFAULT_READING_STORIES[0]),
+            normalizeReadingStory(parsed.stories[1], DEFAULT_READING_STORIES[1])
+          ];
           storageSet(STORAGE_KEYS.READING_STORIES_PREFIX + state.today, JSON.stringify(state.readingStories));
-          renderLivelyReading();
+          renderReadingArticle();
           return state.readingStories;
         }
         throw new Error("短文回傳格式不完整");
@@ -5707,6 +5789,17 @@ Return ONLY valid JSON:
 
         if ($("rd-tab-0")) $("rd-tab-0").classList.toggle("active", idx === 0);
         if ($("rd-tab-1")) $("rd-tab-1").classList.toggle("active", idx === 1);
+        const isAIStory = Array.isArray(state.readingStories) && state.readingStories.length >= 2;
+        if ($("rd-ai-status-text")) {
+          $("rd-ai-status-text").textContent = isAIStory
+            ? "✅ 今日兩篇 AI 生動短文已快取於本機（可離線閱讀與連掃查片語）"
+            : "📚 目前顯示：內建離線精選短文（免 VPN 可直接閱讀與連掃查片語）";
+        }
+        if ($("btn-gen-reading-now")) {
+          $("btn-gen-reading-now").textContent = isAIStory
+            ? "🔄 重新生成今日兩篇短文"
+            : "✨ 立即用 AI 生成今日兩篇生動短文（需開 VPN）";
+        }
         if ($("rd-story-title-bar")) {
           $("rd-story-title-bar").textContent = `${story.tag || "📖"} ${story.title_en}｜${story.title_zh}`;
         }
@@ -5727,7 +5820,8 @@ Return ONLY valid JSON:
 
         // Update passage-zh so toggle button works seamlessly too
         if ($("passage-zh")) {
-          $("passage-zh").textContent = (story.sentences || []).map(s => s.zh).join("");
+          const zhCombined = (story.sentences || []).map(s => s.zh).filter(Boolean).join(" ");
+          $("passage-zh").textContent = zhCombined || state.lesson.passage_zh || "（此篇尚未包含中文翻譯）";
         }
 
         // Bind Tap + Touch-Drag (touchstart/touchmove/touchend) & Mouse Drag
@@ -6375,7 +6469,8 @@ Return ONLY valid JSON:
           return `<span class="passage-sentence" data-idx="${sIdx}">${tokens}</span> `;
         }).join("");
 
-        $("passage-zh").textContent = state.lesson.passage_zh || "";
+        // Keep lively reading panel & active story zh translation synchronized
+        if (typeof renderReadingArticle === "function") renderReadingArticle();
         $("passage-zh").classList.remove("show");
         $("lookup-panel").classList.remove("show");
 
@@ -6721,6 +6816,19 @@ Return ONLY valid JSON:
       }
 
 
+
+      function renderErrorPointsHtml(points) {
+        if (!Array.isArray(points) || !points.length) return "";
+        return `<ul class="error-points-list">${points.map(pt => {
+          if (typeof pt === "string") return `<li class="error-point-item">💡 ${escapeHtml(pt)}</li>`;
+          return `<li class="error-point-item">
+            ${pt.issue ? `<div class="ep-issue">❌ ${escapeHtml(pt.issue)}</div>` : ""}
+            ${pt.reason ? `<div class="ep-reason">💡 ${escapeHtml(pt.reason)}</div>` : ""}
+            ${pt.fix ? `<div class="ep-fix">✅ 正確寫法：${escapeHtml(pt.fix)}</div>` : ""}
+          </li>`;
+        }).join("")}</ul>`;
+      }
+
       function renderWritingHistoryModal() {
         const list = $("writing-history-list");
         if (!list) return;
@@ -6746,6 +6854,7 @@ Return ONLY valid JSON:
               <div style="margin-top:4px;"><strong>✅ Corrected：</strong>${escapeHtml(rep.step3?.corrected || "—")}</div>
               <div style="margin-top:4px;"><strong>🌟 Native Polish：</strong>${escapeHtml(rep.step3?.nativePolish || "—")}</div>
             </div>
+            ${renderErrorPointsHtml(rep.step3?.errorPoints)}
             <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;">
               💡 ${escapeHtml((rep.step3?.highlights || []).join(" · "))} ${rep.step3?.nextTip ? `｜小貼士：${escapeHtml(rep.step3.nextTip)}` : ""}
             </div>
@@ -6833,6 +6942,7 @@ Return ONLY valid JSON:
               <div class="w-feedback">
                 <div><strong>💬 老師回饋：</strong>${escapeHtml(q.feedback)}</div>
                 ${q.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(q.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button></div>` : ""}
+                ${renderErrorPointsHtml(q.errorPoints)}
               </div>
             ` : ""}
           </div>
@@ -6851,7 +6961,7 @@ Return ONLY valid JSON:
         const s2Fb = $("w-step2-feedback");
         if (w.step2.feedback) {
           s2Fb.style.display = "block";
-          s2Fb.innerHTML = `<div><strong>💬 老師回饋：</strong>${escapeHtml(w.step2.feedback)}</div>${w.step2.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(w.step2.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.corrected)}">🔊</button></div>` : ""}`;
+          s2Fb.innerHTML = `<div><strong>💬 老師回饋：</strong>${escapeHtml(w.step2.feedback)}</div>${w.step2.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(w.step2.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.corrected)}">🔊</button></div>` : ""}${renderErrorPointsHtml(w.step2.errorPoints)}`;
         } else {
           s2Fb.style.display = "none";
         }
@@ -6880,7 +6990,7 @@ Return ONLY valid JSON:
 
         // Render Step 4 Integrated Report
         const rBox = $("w-report-content");
-        const earnedWriting = (state.dailyRewards.wStep1 ? 10 : 0) + (state.dailyRewards.wStep2 ? 10 : 0) + (state.dailyRewards.wStep3Awarded || 0);
+        const earnedWriting = (state.dailyRewards.wR1_step1 ? 10 : 0) + (state.dailyRewards.wR1_step2 ? 10 : 0) + (state.dailyRewards.wR1_step3 || 0) + (state.dailyRewards.wR2_step1 ? 10 : 0) + (state.dailyRewards.wR2_step2 ? 10 : 0) + (state.dailyRewards.wR2_step3 || 0);
         rBox.innerHTML = `
           <div class="report-hero">
             <div><div class="report-stat-val">${isB ? "選項 B" : "選項 A"}</div><div class="report-stat-lbl">今日難度</div></div>
@@ -6895,6 +7005,7 @@ Return ONLY valid JSON:
                 <div style="font-size:0.82rem;line-height:1.5;">
                   <div><strong>Step 1-${i + 1} 原句：</strong>${escapeHtml(q.userText || "（未填寫）")}</div>
                   <div style="color:var(--forest-dark);"><strong>✅ 修正：</strong>${escapeHtml(q.corrected || q.userText || "—")}</div>
+                  ${renderErrorPointsHtml(q.errorPoints)}
                 </div>
                 ${q.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button>` : ""}
               </div>
@@ -6986,8 +7097,11 @@ Return ONLY valid JSON:
               contents: [{
                 role: "user",
                 parts: [{
-                  text: `Check these 2 beginner English sentences for a Hong Kong learner. Reply in warm Hong Kong Cantonese. Return ONLY JSON:
-{"items": [{"feedback": "簡短廣東話回饋", "corrected": "修正後英文句"}, {"feedback": "簡短廣東話回饋", "corrected": "修正後英文句"}]}
+                  text: `Check these 2 beginner English sentences for a Hong Kong learner. NEVER give vague feedback like "文法執一執". Reply in warm Hong Kong Cantonese / plain Chinese. For each sentence, provide 1-3 specific errorPoints explaining exact issue (e.g. verb pattern like "like go", agreement, preposition, capitalization), plain grammar rule WHY, and exact fix (if perfect, give 1 praise point with issue:"零錯誤超叻！"). Return ONLY JSON:
+{"items": [
+  {"feedback": "一句鼓勵", "corrected": "修正後英文句", "errorPoints": [{"issue": "原句問題點", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}]},
+  {"feedback": "一句鼓勵", "corrected": "修正後英文句", "errorPoints": [{"issue": "原句問題點", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}]}
+]}
 1. Target word "${w.step1[0].word}": "${w.step1[0].userText}"
 2. Target word "${w.step1[1].word}": "${w.step1[1].userText}"`
                 }]
@@ -6999,6 +7113,7 @@ Return ONLY valid JSON:
             (parsed.items || []).slice(0, 2).forEach((it, idx) => {
               w.step1[idx].feedback = it.feedback || "寫得唔錯！繼續加油！";
               w.step1[idx].corrected = it.corrected || w.step1[idx].userText;
+              w.step1[idx].errorPoints = Array.isArray(it.errorPoints) ? it.errorPoints.slice(0, 3) : [];
               w.step1[idx].done = true;
             });
           } else {
@@ -7049,8 +7164,8 @@ Return ONLY valid JSON:
               contents: [{
                 role: "user",
                 parts: [{
-                  text: `Gently check this beginner everyday English short sentence(s) for a Hong Kong learner (target words: ${wordStr}). Reply in warm Hong Kong Cantonese. Return ONLY JSON:
-{"feedback": "簡短鼓勵與修正重點（廣東話）", "corrected": "自然修正後英文句"}
+                  text: `Gently check this beginner everyday English short sentence(s) for a Hong Kong learner (target words: ${wordStr}). NEVER give vague remarks like "文法執一執". Reply in warm Hong Kong Cantonese / plain Chinese with 1-3 concrete errorPoints explaining exact issue, plain grammar rule WHY, and exact fix. Return ONLY JSON:
+{"feedback": "一句溫暖鼓勵（廣東話）", "corrected": "自然修正後英文句", "errorPoints": [{"issue": "原句問題點", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}]}
 Sentence: "${w.step2.userText}"`
                 }]
               }],
@@ -7060,6 +7175,7 @@ Sentence: "${w.step2.userText}"`
             const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
             w.step2.feedback = parsed.feedback || "好自然嘅生活短句！";
             w.step2.corrected = parsed.corrected || w.step2.userText;
+            w.step2.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 3) : [];
           } else {
             w.step2.feedback = "寫得好好！（設定 API Key 可享 AI 批改與升級建議）";
             w.step2.corrected = w.step2.userText;
@@ -7110,6 +7226,7 @@ Sentence: "${w.step2.userText}"`
 {
   "corrected": "只修文法與拼字、保留原意的英文段落",
   "nativePolish": "母語人士日常更自然的升級版英文段落",
+  "errorPoints": [{"issue": "原句問題點（切勿只寫文法執一執）", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}],
   "highlights": ["寫得好的亮點1（廣東話）", "寫得好的亮點2（廣東話）"],
   "nextTip": "1 個下次可以記住的小貼士（廣東話）"
 }
@@ -7122,6 +7239,7 @@ Student draft: "${text}"`
             const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
             w.step3.corrected = parsed.corrected || text;
             w.step3.nativePolish = parsed.nativePolish || parsed.corrected || text;
+            w.step3.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 3) : [];
             w.step3.highlights = Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 2) : ["勇敢嘗試串聯完整段落！", "用字貼近日常生活情境。"];
             w.step3.nextTip = parsed.nextTip || "下次試下多加一個 because 或者 so，句子會更流暢。";
           } else {
@@ -7178,12 +7296,13 @@ Student draft: "${text}"`
               topic: w.topic,
               mode: w.step3.mode,
               candies: totalRoundCandies,
-              step1: w.step1.map(q => ({ word: q.word, userText: q.userText, corrected: q.corrected })),
-              step2: { prompt: w.step2.prompt, userText: w.step2.userText, corrected: w.step2.corrected },
+              step1: w.step1.map(q => ({ word: q.word, userText: q.userText, corrected: q.corrected, errorPoints: q.errorPoints || [] })),
+              step2: { prompt: w.step2.prompt, userText: w.step2.userText, corrected: w.step2.corrected, errorPoints: w.step2.errorPoints || [] },
               step3: {
                 original: w.step3.original,
                 corrected: w.step3.corrected,
                 nativePolish: w.step3.nativePolish,
+                errorPoints: w.step3.errorPoints || [],
                 highlights: w.step3.highlights,
                 nextTip: w.step3.nextTip
               }
@@ -7801,6 +7920,7 @@ Student draft: "${text}"`
         if (rebuildQuiz) buildMixedQuiz();
         renderGrammar();
         renderReading();
+        renderReadingArticle();
         renderChatSetup();
       }
 
@@ -7830,7 +7950,7 @@ Student draft: "${text}"`
         }
         // Trigger check-in lamps automatically according to rules
         if (tab === "grammar-deep") markCheckin("grammar");
-        if (tab === "reading" || tab === "reading-adult") markCheckin("reading");
+        if (tab === "reading" || tab === "reading-adult") { markCheckin("reading"); renderReadingArticle(); }
         if (scrollTop) {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -7919,7 +8039,12 @@ Student draft: "${text}"`
 
         // Reading buttons (Main + Adult Social sub-page)
         $("btn-read-here").addEventListener("click", speakPassageKaraoke);
-        $("btn-toggle-zh").addEventListener("click", () => $("passage-zh").classList.toggle("show"));
+        $("btn-toggle-zh").addEventListener("click", () => {
+          renderReadingArticle();
+          const zhBox = $("passage-zh");
+          const showing = zhBox.classList.toggle("show");
+          $("btn-toggle-zh").textContent = showing ? "🙈 隱藏中文譯文" : "👁 顯示／隱藏中文譯文";
+        });
         $("lookup-speak-btn").addEventListener("click", () => {
           if (state.lookupWordText) speakText(state.lookupWordText);
         });
