@@ -2963,6 +2963,55 @@
     .story-read-en { font-size: 0.92rem; line-height: 1.65; color: #2D3A2E; font-weight: 600; margin-bottom: 8px; }
     .story-read-zh { font-size: 0.86rem; line-height: 1.65; color: #546155; }
 
+
+    /* === V5: 8-Slot Daily Vocab Quiz Reward Bar === */
+    .vocab-slot-card {
+      background: linear-gradient(135deg, #F6FAF6 0%, #FBF6E8 100%);
+      border: 1px solid rgba(74, 124, 89, 0.22);
+      border-radius: 16px; padding: 12px 14px; margin-bottom: 14px;
+    }
+    .vocab-slot-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      flex-wrap: wrap; margin-bottom: 8px;
+      font-size: 0.8rem; font-weight: 700; color: var(--forest-dark);
+    }
+    .vocab-slot-countdown {
+      font-size: 0.74rem; font-weight: 700; color: var(--sky);
+    }
+    .vocab-slot-strip {
+      display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px;
+    }
+    @media (max-width: 600px) {
+      .vocab-slot-strip { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+    .slot-pill {
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      padding: 6px 4px; border-radius: 12px;
+      border: 1px solid rgba(74, 124, 89, 0.16);
+      background: rgba(235, 237, 232, 0.72); color: #7B857C;
+      font-size: 0.72rem; font-weight: 700; text-align: center;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .slot-pill .slot-state { font-size: 0.65rem; font-weight: 700; line-height: 1.2; }
+    .slot-pill.claimed {
+      background: #E2F1E6; border-color: rgba(74, 124, 89, 0.42); color: var(--forest-dark);
+    }
+    .slot-pill.active-unclaimed {
+      background: linear-gradient(135deg, #FFF5CC, #FFE394);
+      border-color: #D49B27; color: #6B4D0C;
+      box-shadow: 0 0 0 3px rgba(232, 185, 96, 0.35), 0 4px 12px rgba(212, 155, 39, 0.25);
+      animation: slotPulse 2s ease-in-out infinite;
+    }
+    @keyframes slotPulse {
+      0%, 100% { box-shadow: 0 0 0 2px rgba(232, 185, 96, 0.3), 0 3px 10px rgba(212, 155, 39, 0.2); }
+      50% { box-shadow: 0 0 0 5px rgba(232, 185, 96, 0.45), 0 5px 14px rgba(212, 155, 39, 0.35); }
+    }
+    .slot-done-note {
+      margin-top: 8px; padding: 7px 10px; border-radius: 10px;
+      background: rgba(255, 253, 248, 0.9); border: 1px dashed rgba(74, 124, 89, 0.3);
+      font-size: 0.76rem; color: var(--ink-muted); line-height: 1.45;
+    }
+
   </style>
 </head>
 <body>
@@ -3099,6 +3148,14 @@
             <p class="section-desc" id="quiz-subtitle">系統自動從今日新字抽 4 題，並從過去已學字庫隨機抽 2 題（無舊字則全抽今日新字）。</p>
           </div>
           <button class="btn-ghost" id="btn-rebuild-quiz">✨ 重新出題</button>
+        </div>
+        <div class="vocab-slot-card" id="vocab-slot-card">
+          <div class="vocab-slot-head">
+            <span id="vocab-slot-title">⏰ 今日 8 時段領糖進度（已領 0 / 8 檔）</span>
+            <span class="vocab-slot-countdown" id="vocab-slot-countdown">計算下一個時段中...</span>
+          </div>
+          <div class="vocab-slot-strip" id="vocab-slot-strip"></div>
+          <div class="slot-done-note" id="vocab-slot-note" style="display:none;"></div>
         </div>
         <div class="quiz-progress">
           <div class="progress-track"><div class="progress-fill" id="quiz-progress-fill"></div></div>
@@ -3641,6 +3698,7 @@
         UNLOCKED_STORIES: "ghibli_unlocked_stories",
         MULTI_SENTENCES: "ghibli_multi_sentences_v1",
         WRITING_REPORTS: "writing_reports_history",
+        VOCAB_SLOT_CLAIMS: "ghibli_vocab_slot_claims",
         WRITING_PREFIX: "ghibli_writing_",
         LESSON_PREFIX: "ghibli_lesson_",
         CHAT_PREFIX: "ghibli_chat_v2_",
@@ -3981,6 +4039,7 @@
         unlockedStories: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.UNLOCKED_STORIES) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
         multiSentences: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.MULTI_SENTENCES) || "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } })(),
         writingReports: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.WRITING_REPORTS) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
+        vocabSlotClaims: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
         vocabExIndex: {},
         storiesCatalog: [],
         pendingStoryUnlocks: [],
@@ -4554,7 +4613,7 @@ Constraints:
         const r2Total = (r.wR2_step1 ? 10 : 0) + (r.wR2_step2 ? 10 : 0) + (r.wR2_step3 || 0);
         const rows = [
           { label: "🃏 翻閱今日 6 張生字卡（點亮「字」燈）", pts: "+5 顆", done: r.vocabCards, status: r.vocabCards ? "✅ 已領取" : "⬜ 未完成" },
-          { label: "🎯 完成每日小挑戰（對 1 題 +2，滿分再 +3）", pts: `${r.quizAwarded}/15`, done: r.quizAwarded >= 15, status: r.quizAwarded >= 15 ? "✅ 滿分領齊" : r.quizAwarded > 0 ? `已領 ${r.quizAwarded} 顆` : "⬜ 未完成" },
+          { label: "🎯 生字卡小挑戰每日 8 個時段（2 / 5 / 8 / 11 點，早晚各 4 檔），每時段首次完成皆可賺糖（最高 +15/檔）", pts: `${(state.vocabSlotClaims[getCurrentVocabSlot().slotDate] || []).length}/8 檔`, done: (state.vocabSlotClaims[getCurrentVocabSlot().slotDate] || []).length >= 8, status: (state.vocabSlotClaims[getCurrentVocabSlot().slotDate] || []).includes(getCurrentVocabSlot().slotHour) ? "✅ 本檔已領" : "🎁 可領糖" },
           { label: "📝 看過核心句子文法講解頁（點亮「句」燈）", pts: "+5 顆", done: r.grammar, status: r.grammar ? "✅ 已領取" : "⬜ 未完成" },
           { label: "📖 閱讀基礎或日常社交短文（點亮「文」燈）", pts: "+5 顆", done: r.reading, status: r.reading ? "✅ 已領取" : "⬜ 未完成" },
           { label: "✍️ 作文站第 1 次挑戰（Step 1+2+3，最高 40 顆）", pts: `${r1Total}/40`, done: r1Total >= 30, status: r1Total >= 30 ? "✅ 已完成" : r1Total > 0 ? `已領 ${r1Total} 顆` : "⬜ 未完成" },
@@ -4656,18 +4715,122 @@ Constraints:
         playIdx(0);
       }
 
+
+      const VOCAB_SLOTS = [2, 5, 8, 11, 14, 17, 20, 23];
+      const VOCAB_SLOT_LABELS = { 2: "2am", 5: "5am", 8: "8am", 11: "11am", 14: "2pm", 17: "5pm", 20: "8pm", 23: "11pm" };
+
+      function pad2(n) { return String(n).padStart(2, "0"); }
+
+      function formatLocalDate(d) {
+        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+      }
+
+      function getCurrentVocabSlot(now = new Date()) {
+        const h = now.getHours();
+        const m = now.getMinutes();
+        let slotDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        let slotHour = 23;
+        let nextSlotHour = 2;
+
+        if (h < 2) {
+          // 00:00–01:59 belongs to yesterday's 23:00 slot
+          slotDateObj.setDate(slotDateObj.getDate() - 1);
+          slotHour = 23;
+          nextSlotHour = 2;
+        } else {
+          for (let i = VOCAB_SLOTS.length - 1; i >= 0; i--) {
+            if (h >= VOCAB_SLOTS[i]) {
+              slotHour = VOCAB_SLOTS[i];
+              nextSlotHour = VOCAB_SLOTS[(i + 1) % VOCAB_SLOTS.length];
+              break;
+            }
+          }
+        }
+
+        const nextDateObj = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        if (nextSlotHour <= h) nextDateObj.setDate(nextDateObj.getDate() + 1);
+        nextDateObj.setHours(nextSlotHour, 0, 0, 0);
+        const minsLeft = Math.max(1, Math.ceil((nextDateObj.getTime() - now.getTime()) / 60000));
+
+        return {
+          slotDate: formatLocalDate(slotDateObj),
+          slotHour,
+          slotLabel: VOCAB_SLOT_LABELS[slotHour] || `${pad2(slotHour)}:00`,
+          nextSlotHour,
+          nextSlotLabel: VOCAB_SLOT_LABELS[nextSlotHour] || `${pad2(nextSlotHour)}:00`,
+          minsLeft
+        };
+      }
+
+      function renderVocabSlotBar() {
+        const strip = $("vocab-slot-strip");
+        if (!strip) return;
+        const info = getCurrentVocabSlot();
+        const claimedArr = Array.isArray(state.vocabSlotClaims[info.slotDate]) ? state.vocabSlotClaims[info.slotDate] : [];
+        const claimedSet = new Set(claimedArr.map(Number));
+        const curClaimed = claimedSet.has(info.slotHour);
+
+        const hrs = Math.floor(info.minsLeft / 60);
+        const mins = info.minsLeft % 60;
+        const cdText = hrs > 0 ? `${hrs} 小時 ${mins} 分鐘` : `${mins} 分鐘`;
+
+        if ($("vocab-slot-title")) {
+          $("vocab-slot-title").textContent = `⏰ ${info.slotDate} 8 時段領糖進度（已領 ${claimedSet.size} / 8 檔）`;
+        }
+        if ($("vocab-slot-countdown")) {
+          $("vocab-slot-countdown").textContent = `下個領糖整點 ${pad2(info.nextSlotHour)}:00（還有 ${cdText}）`;
+        }
+
+        strip.innerHTML = VOCAB_SLOTS.map(sh => {
+          const isClaimed = claimedSet.has(sh);
+          const isCurrent = sh === info.slotHour;
+          const lbl = VOCAB_SLOT_LABELS[sh];
+          if (isClaimed) {
+            return `<div class="slot-pill claimed"><span>${lbl}</span><span class="slot-state">✅ 已領</span></div>`;
+          }
+          if (isCurrent) {
+            return `<div class="slot-pill active-unclaimed"><span>${lbl}</span><span class="slot-state">🎁 可領糖</span></div>`;
+          }
+          return `<div class="slot-pill"><span>${lbl}</span><span class="slot-state">待機</span></div>`;
+        }).join("");
+
+        const noteEl = $("vocab-slot-note");
+        if (noteEl) {
+          if (curClaimed) {
+            noteEl.style.display = "block";
+            noteEl.textContent = `💡 本時段（${pad2(info.slotHour)}:00 檔）糖果已領取，你仍可無限次自由練習（每次隨機換例句）；下一個領糖時段為 ${pad2(info.nextSlotHour)}:00 開始！`;
+          } else {
+            noteEl.style.display = "none";
+          }
+        }
+      }
+
       function recordDailyQuizCompletion(correctCount) {
         markDailyStreakDay();
+        const info = getCurrentVocabSlot();
+        if (!Array.isArray(state.vocabSlotClaims[info.slotDate])) {
+          state.vocabSlotClaims[info.slotDate] = [];
+        }
+        const claimedArr = state.vocabSlotClaims[info.slotDate];
         const earned = (correctCount * 2) + (correctCount >= 6 ? 3 : 0);
-        const prev = state.dailyRewards.quizAwarded || 0;
-        const diff = earned - prev;
-        if (diff > 0) {
-          state.dailyRewards.quizAwarded = earned;
+
+        if (!claimedArr.includes(info.slotHour)) {
+          claimedArr.push(info.slotHour);
+          storageSet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS, JSON.stringify(state.vocabSlotClaims));
+          // Keep dailyRewards.quizAwarded synced for overview stats
+          state.dailyRewards.quizAwarded = Math.max(state.dailyRewards.quizAwarded || 0, earned);
           saveDailyRewards();
-          awardCandies(diff, correctCount >= 6 ? "每日小挑戰 6/6 滿分！" : `每日小挑戰答對 ${correctCount}/6 題`);
+          awardCandies(
+            earned,
+            correctCount >= 6
+              ? `${info.slotLabel} 時段小挑戰 6/6 滿分！`
+              : `${info.slotLabel} 時段小挑戰答對 ${correctCount}/6 題`
+          );
         } else {
+          showToast(`本時段（${pad2(info.slotHour)}:00 檔）糖果已領取，下一個領糖時段為 ${pad2(info.nextSlotHour)}:00 開始！`, 3800);
           renderCandyGuide();
         }
+        renderVocabSlotBar();
       }
 
       function toggleWeakVocab(word) {
@@ -5048,6 +5211,7 @@ Words: ${listStr}`
       }
 
       function renderQuiz() {
+        renderVocabSlotBar();
         const list = $("quiz-list");
         list.innerHTML = "";
         let answered = 0;
@@ -6986,6 +7150,7 @@ Student draft: "${text}"`
             unlocked_stories: state.unlockedStories,
             multi_sentences: state.multiSentences,
             writing_reports_history: state.writingReports,
+            vocab_slot_claims: state.vocabSlotClaims,
             today_writing: state.writing,
             ghibli_accent: state.accent,
             ghibli_rate: state.rate,
@@ -7057,6 +7222,10 @@ Student draft: "${text}"`
             if (Array.isArray(d.writing_reports_history)) {
               state.writingReports = d.writing_reports_history;
               storageSet(STORAGE_KEYS.WRITING_REPORTS, JSON.stringify(state.writingReports));
+            }
+            if (d.vocab_slot_claims && typeof d.vocab_slot_claims === "object" && !Array.isArray(d.vocab_slot_claims)) {
+              state.vocabSlotClaims = d.vocab_slot_claims;
+              storageSet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS, JSON.stringify(state.vocabSlotClaims));
             }
             if (d.today_writing && d.today_date) {
               storageSet(STORAGE_KEYS.WRITING_PREFIX + d.today_date, JSON.stringify(d.today_writing));
@@ -7194,6 +7363,8 @@ Student draft: "${text}"`
           checkAndUnlockStories();
           renderStoryGallery();
         });
+        renderVocabSlotBar();
+        setInterval(renderVocabSlotBar, 60000);
         setTimeout(() => { ensureMultiSentencesForLesson(); }, 1200);
 
 
