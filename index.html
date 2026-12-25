@@ -3884,16 +3884,16 @@
       };
 
       const LESSON_THEMES = [
-        "日本鄉間鐵道與無人小站咖啡廳",
-        "BBC 趣味自然：會發光的森林蘑菇與苔蘚花園",
-        "倫敦週末舊書市集與古董明信片的故事",
-        "海邊燈塔守衛的安靜日常與天氣觀測",
-        "北歐人的「Fika」下午茶文化與肉桂捲",
-        "山間麵包店的清晨烘焙與野生酵母秘密",
-        "會隨季節變換顏色的世界奇妙湖泊",
-        "京都百年手作茶具工坊與慢活美學",
-        "英國鄉村花園裡的小刺蝟保護計畫",
-        "老戲院放映師與膠片電影的溫柔聲音"
+        "美食與餐廳：週末市集小吃與巷弄小店",
+        "假日旅遊與交通：搭地鐵或渡輪探索新角落",
+        "情緒與人際互動：和老朋友喝茶聊近況",
+        "天氣與自然：雨天散步與放晴後的海邊公園",
+        "健康與運動：清晨慢跑、伸展與好睡眠習慣",
+        "購物與生活習慣：逛超市買菜與整理房間小確幸",
+        "週末烹飪：在家煮一鍋熱湯或烤簡單餅乾",
+        "咖啡店日常：點餐聊天與找個舒服的角落閱讀",
+        "鄰里與寵物：遇見友善鄰居與可愛街貓小狗",
+        "季節變化：秋冬換季穿搭與溫暖的居家儀式"
       ];
 
       const ADULT_SCENARIOS = [
@@ -3910,79 +3910,65 @@
       ];
 
       const DEFAULT_LESSON = {
-        theme: "生活與自然 · 山丘茶屋",
-        title_en: "A Quiet Tea House on the Misty Hill",
-        title_zh: "霧中山丘上的安靜茶屋",
-        image_prompt: "Studio Ghibli watercolor landscape of a cozy wooden hilltop tea house surrounded by pine trees, wildflowers, soft drifting clouds, warm golden sunlight, peaceful healing art style",
+        theme: "週末生活與美食出遊",
+        title_en: "A Delicious Weekend Food Walk",
+        title_zh: "週末生活與美食小旅行",
+        image_prompt: "Studio Ghibli watercolor illustration of a warm sunlit weekend food street near the harbor, cozy bakery stalls, friendly people exploring, soft golden light, healing art style",
         vocab: [
           {
-            word: "misty",
-            ipa: "/ˈmɪs.ti/",
+            word: "delicious",
+            ipa: "/dɪˈlɪʃ.əs/",
             pos: "adj.",
-            meaning_zh: "多霧的、霧氣濛濛的",
-            forms: "比較級：mistier / 最高級：mistiest",
-            example: "Early in the morning, the green valley looks calm and misty.",
-            example_zh: "清晨時分，這片綠色山谷看起來平靜又霧氣濛濛。",
+            meaning_zh: "美味的、很好吃的",
+            forms: "比較級：more delicious / 最高級：most delicious",
+            example: "The warm noodles at this small shop taste really delicious.",
+            example_zh: "這間小店的熱湯麵吃起來真的非常美味。",
             sentences: [
-              { en: "Early in the morning, the green valley looks calm and misty.", zh: "清晨時分，這片綠色山谷看起來平靜又霧氣濛濛。" },
-              { en: "We put on warm jackets because the harbor was cool and misty today.", zh: "今天港口又涼又起霧，所以我們穿上了保暖外套。" },
-              { en: "The distant mountains slowly disappeared behind a misty veil.", zh: "遠方的山巒慢慢消失在薄霧的面紗背後。" }
+              { en: "The warm noodles at this small shop taste really delicious.", zh: "這間小店的熱湯麵吃起來真的非常美味。" },
+              { en: "My friend baked a delicious lemon cake for our weekend picnic.", zh: "我的朋友為我們的週末野餐烤了一個超好吃的檸檬蛋糕。" },
+              { en: "This iced milk tea is sweet, fresh, and delicious on a hot day.", zh: "這杯冰奶茶在熱天喝起來又甜又清爽，非常美味。" }
             ]
           },
           {
-            word: "cozy",
-            ipa: "/ˈkəʊ.zi/",
+            word: "crowded",
+            ipa: "/ˈkraʊ.dɪd/",
             pos: "adj.",
-            meaning_zh: "溫暖舒適的、愜意的",
-            forms: "比較級：cozier / 最高級：coziest",
-            example: "We sat inside the cozy wooden room while rain tapped on the window.",
-            example_zh: "當雨點輕敲窗戶時，我們坐在溫暖舒適的木屋裡。",
+            meaning_zh: "擁擠的、人很多的",
+            forms: "比較級：more crowded / 動詞：crowd",
+            example: "The night market is always crowded on Friday evenings.",
+            example_zh: "星期五晚上的夜市總是擠滿了人。",
             sentences: [
-              { en: "We sat inside the cozy wooden room while rain tapped on the window.", zh: "當雨點輕敲窗戶時，我們坐在溫暖舒適的木屋裡。" },
-              { en: "This corner cafe is small, warm, and cozy for reading.", zh: "這間轉角咖啡店不大，卻溫暖愜意，非常適合閱讀。" },
-              { en: "She curled up on the sofa under a cozy wool blanket.", zh: "她蜷縮在沙發上，蓋著一條溫暖舒適的羊毛毯。" }
+              { en: "The night market is always crowded on Friday evenings.", zh: "星期五晚上的夜市總是擠滿了人。" },
+              { en: "Let's take an earlier train so the seats are not too crowded.", zh: "我們搭早一班車，這樣座位就不會太擁擠。" },
+              { en: "The cafe gets crowded at lunchtime, so we usually sit outside.", zh: "這間咖啡店午飯時間會很擠，所以我們通常坐外面。" }
             ]
           },
           {
-            word: "brew",
-            ipa: "/bruː/",
+            word: "convenient",
+            ipa: "/kənˈviː.ni.ənt/",
+            pos: "adj.",
+            meaning_zh: "方便的、便利的",
+            forms: "副詞：conveniently / 名詞：convenience",
+            example: "Living near the subway station is very convenient for work.",
+            example_zh: "住在捷運站附近上班非常方便。",
+            sentences: [
+              { en: "Living near the subway station is very convenient for work.", zh: "住在捷運站附近上班非常方便。" },
+              { en: "There is a convenient little grocery store right across the street.", zh: "馬路正對面就有一間方便的小雜貨店。" },
+              { en: "Sending a quick message before we meet is really convenient.", zh: "見面之前先傳個簡短訊息真的很方便。" }
+            ]
+          },
+          {
+            word: "explore",
+            ipa: "/ɪkˈsplɔːr/",
             pos: "v.",
-            meaning_zh: "沖泡、沏（茶或咖啡）",
-            forms: "三態：brew / brewed / brewed",
-            example: "My grandmother likes to brew a fresh pot of green tea every afternoon.",
-            example_zh: "我外婆喜歡每天下午沖泡一壺新鮮的綠茶。",
+            meaning_zh: "探索、到處逛逛",
+            forms: "三態：explore / explored / explored",
+            example: "We love to explore new lanes and small cafes every weekend.",
+            example_zh: "我們喜歡每個週末去探索新的小巷和小咖啡店。",
             sentences: [
-              { en: "My grandmother likes to brew a fresh pot of green tea every afternoon.", zh: "我外婆喜歡每天下午沖泡一壺新鮮的綠茶。" },
-              { en: "Wait three minutes so the black tea can brew properly.", zh: "等三分鐘，讓紅茶充分沖泡出香氣。" },
-              { en: "I always brew a warm cup of coffee before opening my laptop.", zh: "打開電腦前，我總是會先泡一杯暖呼呼的咖啡。" }
-            ]
-          },
-          {
-            word: "wander",
-            ipa: "/ˈwɒn.də/",
-            pos: "v.",
-            meaning_zh: "漫步、閒逛",
-            forms: "三態：wander / wandered / wandered",
-            example: "After lunch, we decided to wander along the quiet forest path.",
-            example_zh: "午飯後，我們決定沿著安靜的森林小徑漫步。",
-            sentences: [
-              { en: "After lunch, we decided to wander along the quiet forest path.", zh: "午飯後，我們決定沿著安靜的森林小徑漫步。" },
-              { en: "On Sundays, I love to wander through the old book market with no plan.", zh: "星期天我最喜歡毫無計畫地逛舊書市集。" },
-              { en: "They stopped to take photos while they wandered beside the river.", zh: "他們在河邊漫步時停下來拍了幾張照片。" }
-            ]
-          },
-          {
-            word: "fragrance",
-            ipa: "/ˈfreɪ.ɡrəns/",
-            pos: "n.",
-            meaning_zh: "芬芳、清香",
-            forms: "複數：fragrances",
-            example: "The gentle fragrance of roasted leaves filled the small kitchen.",
-            example_zh: "烘烤茶葉的淡淡清香瀰漫了整間小廚房。",
-            sentences: [
-              { en: "The gentle fragrance of roasted leaves filled the small kitchen.", zh: "烘烤茶葉的淡淡清香瀰漫了整間小廚房。" },
-              { en: "Fresh jasmine flowers carry a sweet fragrance after sunset.", zh: "日落後，新鮮的茉莉花會散發出甜美的芬芳。" },
-              { en: "I opened the jar and smiled at the soft fragrance of cinnamon.", zh: "我打開罐子，聞到肉桂淡淡的清香不禁微笑。" }
+              { en: "We love to explore new lanes and small cafes every weekend.", zh: "我們喜歡每個週末去探索新的小巷和小咖啡店。" },
+              { en: "After lunch, let's explore the old park beside the harbor.", zh: "吃完午飯後，我們去逛逛港口旁那座老公園吧。" },
+              { en: "She took her camera to explore the quiet morning market.", zh: "她帶著相機去探索安靜的清晨市集。" }
             ]
           },
           {
@@ -3990,13 +3976,27 @@
             ipa: "/ˈpiːs.fəl/",
             pos: "adj.",
             meaning_zh: "寧靜的、祥和的",
-            forms: "副詞：peacefully",
-            example: "Listening to soft wind in the pines makes me feel peaceful.",
-            example_zh: "聽著松樹間輕柔的風聲，讓我感到非常寧靜。",
+            forms: "副詞：peacefully / 名詞：peace",
+            example: "Walking by the river every evening feels calm and peaceful.",
+            example_zh: "每天傍晚沿著河邊散步感覺平靜又寧靜。",
             sentences: [
-              { en: "Listening to soft wind in the pines makes me feel peaceful.", zh: "聽著松樹間輕柔的風聲，讓我感到非常寧靜。" },
+              { en: "Walking by the river every evening feels calm and peaceful.", zh: "每天傍晚沿著河邊散步感覺平靜又寧靜。" },
               { en: "The lakeside park is especially peaceful early on Sunday mornings.", zh: "星期天清晨的湖畔公園特別寧靜祥和。" },
-              { en: "Taking a short walk without my phone gives me a peaceful mind.", zh: "不帶手機出去短暫散步，能讓我的心情平靜下來。" }
+              { en: "Drinking hot tea without my phone gives me a peaceful break.", zh: "不看手機喝杯熱茶，給了我一段安靜的休息時光。" }
+            ]
+          },
+          {
+            word: "memory",
+            ipa: "/ˈmem.ər.i/",
+            pos: "n.",
+            meaning_zh: "回憶、記憶",
+            forms: "複數：memories",
+            example: "That sunny island trip is still a very happy memory for me.",
+            example_zh: "那次陽光燦爛的離島小旅行，至今仍是我非常快樂的回憶。",
+            sentences: [
+              { en: "That sunny island trip is still a very happy memory for me.", zh: "那次陽光燦爛的離島小旅行，至今仍是我非常快樂的回憶。" },
+              { en: "Taking simple photos helps us keep every warm family memory.", zh: "拍些簡單的照片能幫我們留住每一個溫暖的家庭回憶。" },
+              { en: "The smell of toasted bread brings back a sweet childhood memory.", zh: "烤麵包的香氣勾起了一段甜蜜的童年回憶。" }
             ]
           }
         ],
@@ -4474,19 +4474,27 @@
       }
 
       // Gemini API helper supporting both legacy AIza (?key=) and new AQ. (x-goog-api-key header) with 15s timeout
-      function extractJsonSafe(rawText) {
-        const s = String(rawText || "").replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim();
-        try { return JSON.parse(s); } catch (_) {}
-        const objMatch = s.match(/\{[\s\S]*\}/);
+      function safeParseJSON(rawText) {
+        const cleaned = String(rawText || "")
+          .replace(/```json\s*/gi, "")
+          .replace(/```/g, "")
+          .trim();
+        const tryParse = (str) => {
+          const noTrailing = str.replace(/,\s*([}\]])/g, "$1");
+          return JSON.parse(noTrailing);
+        };
+        try { return tryParse(cleaned); } catch (_) {}
+        const objMatch = cleaned.match(/\{[\s\S]*\}/);
         if (objMatch) {
-          try { return JSON.parse(objMatch[0]); } catch (_) {}
+          try { return tryParse(objMatch[0]); } catch (_) {}
         }
-        const arrMatch = s.match(/\[[\s\S]*\]/);
+        const arrMatch = cleaned.match(/\[[\s\S]*\]/);
         if (arrMatch) {
-          try { return JSON.parse(arrMatch[0]); } catch (_) {}
+          try { return tryParse(arrMatch[0]); } catch (_) {}
         }
         throw new Error("JSON_PARSE_FAILED");
       }
+      function extractJsonSafe(rawText) { return safeParseJSON(rawText); }
 
       function normalizeGeminiPayload(body, stripConfig = false) {
         const rawContents = Array.isArray(body?.contents) ? body.contents : [];
@@ -4495,8 +4503,11 @@
           parts: (Array.isArray(c?.parts) ? c.parts : []).map(p => ({ text: String(p?.text || "") }))
         }));
         const out = { contents: cleanContents };
-        if (!stripConfig && body?.generationConfig && typeof body.generationConfig === "object") {
-          const gc = { ...body.generationConfig };
+        if (!stripConfig) {
+          const gc = (body?.generationConfig && typeof body.generationConfig === "object")
+            ? { ...body.generationConfig }
+            : {};
+          gc.maxOutputTokens = 8192;
           out.generationConfig = gc;
         }
         return out;
@@ -4740,11 +4751,7 @@ Constraints:
           state.viewingDate = state.today;
           state.lessonIsAI = true;
           storageSet(STORAGE_KEYS.LESSON_PREFIX + state.today, JSON.stringify(safeLesson));
-          state.chatHistory = [buildInitialChatPayload()];
-          state.chatTurnCount = 0;
-          state.chatSummaries = [];
-          state.chatHasNewSummary = false;
-          saveChatV2();
+          // Legacy chat initializer removed (replaced by 4-page Writing Challenge Station)
           saveLessonVocabToBank(safeLesson);
           renderHistoryDropdown();
           renderAll(true);
@@ -5356,7 +5363,7 @@ Words: ${listStr}`
             generationConfig: { temperature: 0.65, responseMimeType: "application/json" }
           });
           const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+          const parsed = safeParseJSON(raw);
           let updated = false;
           need.forEach(item => {
             const low = String(item.word || "").toLowerCase();
@@ -5428,7 +5435,7 @@ Words: ${listStr}`
             generationConfig: { temperature: 0.65, responseMimeType: "application/json" }
           });
           const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+          const parsed = safeParseJSON(raw);
           chunk.forEach(item => {
             const low = item.word.toLowerCase();
             const arr = parsed[low] || parsed[item.word];
@@ -5490,7 +5497,7 @@ Return ONLY valid JSON:
           generationConfig: { temperature: 0.7, responseMimeType: "application/json" }
         });
         const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-        const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+        const parsed = safeParseJSON(raw);
         if (parsed.round1 && parsed.round2) {
           state.writingPresets = parsed;
           storageSet(STORAGE_KEYS.WRITING_PRESETS_PREFIX + state.today, JSON.stringify(parsed));
@@ -5586,70 +5593,67 @@ Return ONLY valid JSON:
         {
           id: "story1",
           tag: "☕ 生活趣事",
-          title_en: "A Rainy Bakery Surprise",
-          title_zh: "雨天轉角麵包店的小驚喜",
+          title_en: "A Tasty Weekend Food Walk",
+          title_zh: "週末美食街散步記",
           sentences: [
-            { en: "On Saturday morning, the street looked cool and misty after a quick shower.", zh: "星期六早上，一場陣雨過後，整條街看起來涼爽又霧氣濛濛。" },
-            { en: "I ran into a cozy bakery at the corner to hide from the rain.", zh: "我跑進街角一間溫暖舒適的麵包店避雨。" },
-            { en: "Right away, the sweet fragrance of fresh bread made me smile.", zh: "新鮮麵包的甜美清香立刻讓我露出笑容。" },
-            { en: "While the barista began to brew my warm tea, a tiny puppy sat near my shoe and begged for crumbs.", zh: "就在店員開始幫我泡熱茶時，一隻小小狗坐在我的鞋邊討麵包屑。" },
-            { en: "I planned to leave early, but I ended up staying for an hour in that peaceful shop.", zh: "我原本打算早點離開，結果卻在這個寧靜的小店待了一個小時。" },
-            { en: "After the sky cleared, I decided to wander home slowly with two butter rolls.", zh: "天空放晴後，我決定提著兩個奶油捲慢慢漫步回家。" }
+            { en: "On Saturday morning, my friend and I took the subway because it is so convenient.", zh: "星期六早上，我和朋友搭地鐵出門，因為這樣非常方便。" },
+            { en: "We wanted to explore a small food market near the harbor before lunchtime.", zh: "我們想趁午飯前去探索港口附近一個小小美食市集。" },
+            { en: "By noon, the narrow street became really crowded, and the smell of soup filled the air.", zh: "到了中午，窄窄的街道變得很擁擠，空氣中瀰漫著熱湯的香氣。" },
+            { en: "We waited ten minutes and shared two bowls of delicious beef noodles on tiny stools.", zh: "我們排了十分鐘隊，坐在小板凳上分享兩碗超美味的牛肉麵。" },
+            { en: "After eating, we walked to a peaceful bench by the sea with warm milk tea.", zh: "吃完後，我們拿著熱奶茶走到海邊一張寧靜的長椅休息。" },
+            { en: "Sitting together and laughing like that turned a simple afternoon into a sweet memory.", zh: "就這樣並肩坐著聊天大笑，讓一個平凡的午後變成甜蜜的回憶。" }
           ],
           chunks: [
             { phrase: "On Saturday morning", meaning: "在星期六早上", note: "特定某天的早午晚要用介系詞 on。" },
-            { phrase: "cool and misty", meaning: "涼爽又霧氣濛濛", note: "兩個形容詞並列，描繪天氣最有畫面感。" },
-            { phrase: "a quick shower", meaning: "一場短暫陣雨", note: "shower 除了解作淋浴，也指陣雨。" },
-            { phrase: "ran into", meaning: "跑進／意外遇見", note: "此處指避雨快步跑進店裡。" },
-            { phrase: "cozy bakery", meaning: "溫暖舒適的麵包店", note: "cozy 形容讓人放鬆溫暖的小空間。" },
-            { phrase: "at the corner", meaning: "在轉角／街角", note: "指兩條街交會處的位置。" },
-            { phrase: "hide from the rain", meaning: "避雨", note: "日常超實用的生活動作表達。" },
-            { phrase: "Right away", meaning: "立刻、馬上", note: "放在句首讓故事節奏更輕快。" },
-            { phrase: "sweet fragrance", meaning: "甜美的清香", note: "常用來形容花香、茶香或烘焙香氣。" },
-            { phrase: "fresh bread", meaning: "剛出爐的新鮮麵包", note: "常用於早餐與烘焙情境。" },
-            { phrase: "made me smile", meaning: "讓我露出笑容", note: "make + 人 + 原形動詞（使某人…）。" },
-            { phrase: "brew my warm tea", meaning: "沖泡我的熱茶", note: "brew 專指沖泡茶或咖啡。" },
-            { phrase: "tiny puppy", meaning: "小小狗", note: "tiny 比 small 更小、更可愛。" },
-            { phrase: "begged for crumbs", meaning: "討麵包屑吃", note: "beg for sth. 表示懇求／討要某物。" },
-            { phrase: "ended up staying", meaning: "結果最後留下來了", note: "end up + V-ing 表示意料之外的結果。" },
-            { phrase: "sky cleared", meaning: "天空放晴了", note: "clear 當動詞可指雨停轉晴。" },
-            { phrase: "wander home slowly", meaning: "慢慢晃回家", note: "比 walk home 多了悠閒散步的感覺。" },
-            { phrase: "butter rolls", meaning: "奶油餐包捲", note: "麵包店常見的柔軟奶油捲。" }
+            { phrase: "took the subway", meaning: "搭地鐵", note: "take + 交通工具（如 take the bus / train）。" },
+            { phrase: "so convenient", meaning: "這麼方便", note: "口語用來稱讚地點或方法便利。" },
+            { phrase: "wanted to explore", meaning: "想去探索逛逛", note: "want to + 原形動詞。" },
+            { phrase: "small food market", meaning: "小小美食市集", note: "旅遊與週末閒聊高頻詞組。" },
+            { phrase: "near the harbor", meaning: "在港口附近", note: "near 後直接加地點。" },
+            { phrase: "before lunchtime", meaning: "在午飯時間之前", note: "描述行程時間很自然。" },
+            { phrase: "narrow street", meaning: "窄窄的街道", note: "narrow 與 wide（寬闊）相對。" },
+            { phrase: "really crowded", meaning: "非常擁擠", note: "really 讓口語語氣更生動。" },
+            { phrase: "filled the air", meaning: "瀰漫在空氣中", note: "常用來描寫食物香氣或音樂。" },
+            { phrase: "waited ten minutes", meaning: "等了十分鐘", note: "wait + 時間段（不需加 for 也可）。" },
+            { phrase: "delicious beef noodles", meaning: "美味的牛肉麵", note: "美食推薦必學搭配。" },
+            { phrase: "tiny stools", meaning: "小小板凳", note: "街邊小店常見的矮凳子。" },
+            { phrase: "peaceful bench", meaning: "寧靜的長椅", note: "形容適合發呆休息的角落。" },
+            { phrase: "by the sea", meaning: "在海邊", note: "by + 地貌，表達「緊鄰著」。" },
+            { phrase: "sweet memory", meaning: "甜蜜的回憶", note: "收尾總結旅行感想很好用。" }
           ]
         },
         {
           id: "story2",
           tag: "🌿 趣味見聞／微故事",
-          title_en: "The Little Cat Stationmaster",
-          title_zh: "小貓咪站長與舊車票",
+          title_en: "The Hidden Island Bakery",
+          title_zh: "離島轉角的秘密麵包店",
           sentences: [
-            { en: "In a quiet town in Japan, there is a small wooden train station surrounded by misty hills.", zh: "在日本一個安靜的小鎮裡，有一座被薄霧山丘環繞的小木造火車站。" },
-            { en: "Many travelers wander off the main road just to meet its famous furry boss.", zh: "許多旅人特地離開大馬路，只為了遇見站裡那位毛茸茸的明星站長。" },
-            { en: "She is a plump orange cat who loves napping inside a cozy basket beside the ticket gate.", zh: "牠是一隻圓滾滾的橘貓，最喜歡睡在驗票口旁溫暖舒適的籃子裡。" },
-            { en: "Every morning, station workers brew warm roasted tea as the gentle fragrance drifts onto the platform.", zh: "每天早上，站務人員都會沖泡溫熱的焙茶，淡淡清香輕輕飄到月台上。" },
-            { en: "When the evening train arrives, everyone slows down and takes a peaceful photo together.", zh: "當傍晚列車進站時，每個人都會放慢腳步，一起拍下寧靜又溫暖的照片。" }
+            { en: "Last Sunday, I took a quick morning ferry to explore a quiet little island.", zh: "上星期天，我搭了一班早上的渡輪去探索一座安靜的小島。" },
+            { en: "The boat pier was a little crowded at first, yet getting there felt very convenient.", zh: "碼頭一開始有點擁擠，但整體交通還是覺得非常方便。" },
+            { en: "Soon I left the main road and found a peaceful lane lined with green plants.", zh: "很快我離開大馬路，發現一條兩旁種滿綠植的寧靜小巷。" },
+            { en: "At the end stood a blue bakery selling delicious honey toast straight from the oven.", zh: "小巷盡頭有一間藍色麵包店，賣著剛出爐超美味的蜂蜜吐司。" },
+            { en: "The baker smiled and told me a postcard inside her window was a special memory from twenty years ago.", zh: "麵包師傅微笑著告訴我，窗邊那張明信片是她二十年前一段特別的回憶。" },
+            { en: "I carried my warm toast back to the ferry, feeling lucky to find such a gentle place.", zh: "我提著溫熱的吐司走回渡輪，覺得能發現這麼溫柔的地方真的很幸運。" }
           ],
           chunks: [
-            { phrase: "a quiet town", meaning: "一座安靜的小鎮", note: "常用於開場描寫鄉村環境。" },
-            { phrase: "wooden train station", meaning: "木造火車站", note: "wooden 表示木頭製的。" },
-            { phrase: "surrounded by misty hills", meaning: "被薄霧山丘環繞", note: "be surrounded by + 地貌，很適合旅遊描寫。" },
-            { phrase: "wander off the main road", meaning: "繞離大馬路去逛逛", note: "常用來形容旅行時的意外驚喜。" },
-            { phrase: "famous furry boss", meaning: "著名的毛茸茸老闆（貓站長）", note: "furry 指毛茸茸的，幽默稱呼動物。" },
-            { phrase: "plump orange cat", meaning: "圓滾滾的橘貓", note: "plump 形容可愛的微胖。" },
-            { phrase: "loves napping", meaning: "最喜歡打盹", note: "love + V-ing 表示平常喜歡做的事。" },
-            { phrase: "cozy basket", meaning: "溫暖舒適的籃子", note: "適合描寫寵物小窩。" },
-            { phrase: "beside the ticket gate", meaning: "在驗票口旁邊", note: "beside 比 next to 更有畫面感。" },
-            { phrase: "station workers", meaning: "站務人員", note: "指車站裡的員工。" },
-            { phrase: "warm roasted tea", meaning: "溫熱的焙茶", note: "日本常見的溫暖茶飲。" },
-            { phrase: "gentle fragrance", meaning: "溫柔的淡淡清香", note: "形容不刺鼻、讓人安心的香氣。" },
-            { phrase: "drifts onto the platform", meaning: "輕輕飄到月台上", note: "drift 形容香氣、霧氣或雲朵緩緩飄動。" },
-            { phrase: "evening train arrives", meaning: "傍晚列車進站", note: "交通工具抵達可用 arrive。" },
-            { phrase: "slows down", meaning: "放慢腳步", note: "既能指速度慢下來，也能指生活步調放緩。" },
-            { phrase: "peaceful photo", meaning: "寧靜又溫暖的照片", note: "形容畫面安詳療癒。" }
+            { phrase: "Last Sunday", meaning: "上星期天", note: "過去時間詞，句中動詞用過去式。" },
+            { phrase: "quick morning ferry", meaning: "早班快船渡輪", note: "香港離島小旅行必用詞組。" },
+            { phrase: "quiet little island", meaning: "安靜的小島", note: "描述遠離市區的小島。" },
+            { phrase: "a little crowded", meaning: "有一點點擁擠", note: "a little 讓語氣更溫和客氣。" },
+            { phrase: "very convenient", meaning: "非常方便", note: "稱讚交通或設施便利。" },
+            { phrase: "left the main road", meaning: "離開大馬路", note: "left 是 leave 的過去式。" },
+            { phrase: "peaceful lane", meaning: "寧靜的小巷", note: "lane 指比 road 更窄的小巷。" },
+            { phrase: "lined with green plants", meaning: "兩旁排滿綠色植物", note: "be lined with 用來描繪道路兩側風景。" },
+            { phrase: "delicious honey toast", meaning: "美味的蜂蜜吐司", note: "烘焙與咖啡店常見品項。" },
+            { phrase: "straight from the oven", meaning: "剛從烤爐出爐", note: "母語者超愛的生動形容片語。" },
+            { phrase: "special memory", meaning: "特別的回憶", note: "形容令人難忘的經歷。" },
+            { phrase: "twenty years ago", meaning: "二十年前", note: "時間段 + ago 用於過去式。" },
+            { phrase: "carried my warm toast", meaning: "提著溫熱的吐司", note: "carried 是 carry 的過去式。" },
+            { phrase: "feeling lucky", meaning: "覺得很幸運", note: "分詞構句放在句尾補充心情。" },
+            { phrase: "such a gentle place", meaning: "這麼溫柔的地方", note: "such a + 形容詞 + 單數名詞。" }
           ]
         }
       ];
-
 
       function normalizeReadingStory(raw, fallbackObj) {
         if (!raw || typeof raw !== "object") return fallbackObj;
@@ -5776,7 +5780,14 @@ Return ONLY valid JSON:
         "beside": "在…旁邊", "ticket": "車票", "gate": "驗票口／大門", "worker": "工作人員",
         "roast": "烘焙", "gentle": "溫柔淡淡的", "drift": "飄動", "platform": "月台",
         "arrive": "抵達", "slow": "放慢", "down": "下來", "take": "拍／拿", "photo": "照片",
-        "together": "一起", "look": "看起來／看", "barista": "咖啡師", "everyone": "每個人"
+        "together": "一起", "look": "看起來／看", "barista": "咖啡師", "everyone": "每個人",
+        "delicious": "美味的", "crowded": "擁擠的", "convenient": "方便的",
+        "explore": "探索", "memory": "回憶", "memories": "回憶",
+        "subway": "地鐵", "market": "市集", "harbor": "港口", "noodles": "麵",
+        "beef": "牛肉", "ferry": "渡輪", "island": "島嶼", "pier": "碼頭",
+        "honey": "蜂蜜", "toast": "吐司", "oven": "烤爐", "postcard": "明信片",
+        "bench": "長椅", "lucky": "幸運的", "stool": "板凳", "narrow": "窄的",
+        "special": "特別的", "bowl": "碗", "wait": "等待", "share": "分享"
       };
 
       function stripEdgePunct(s) {
@@ -6888,7 +6899,7 @@ Return ONLY valid JSON:
             generationConfig: { temperature: 0.85, responseMimeType: "application/json" }
           });
           const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-          const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+          const parsed = safeParseJSON(raw);
           const fresh = createDefaultWritingData();
           if (parsed.topic) fresh.topic = parsed.topic;
           if (Array.isArray(parsed.step1) && parsed.step1.length >= 2) {
@@ -7222,7 +7233,7 @@ Return ONLY valid JSON:
               generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
             });
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+            const parsed = safeParseJSON(raw);
             (parsed.items || []).slice(0, 2).forEach((it, idx) => {
               w.step1[idx].feedback = it.feedback || "寫得唔錯！繼續加油！";
               w.step1[idx].corrected = it.corrected || w.step1[idx].userText;
@@ -7285,7 +7296,7 @@ Sentence: "${w.step2.userText}"`
               generationConfig: { temperature: 0.45, responseMimeType: "application/json" }
             });
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+            const parsed = safeParseJSON(raw);
             w.step2.feedback = parsed.feedback || "好自然嘅生活短句！";
             w.step2.corrected = parsed.corrected || w.step2.userText;
             w.step2.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 3) : [];
@@ -7349,7 +7360,7 @@ Student draft: "${text}"`
               generationConfig: { temperature: 0.5, responseMimeType: "application/json" }
             });
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-            const parsed = JSON.parse(raw.replace(/^```json\s*/i, "").replace(/```\s*$/i, "").trim());
+            const parsed = safeParseJSON(raw);
             w.step3.corrected = parsed.corrected || text;
             w.step3.nativePolish = parsed.nativePolish || parsed.corrected || text;
             w.step3.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 3) : [];
