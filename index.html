@@ -3715,6 +3715,47 @@
       font-size: 12px !important;
       line-height: 1.45 !important;
     }
+
+    /* V29: Connector quote box + crisp vocab highlight override */
+    .rd-word.vocab-hl {
+      background: transparent !important;
+      padding: 0 !important;
+      border-bottom: none !important;
+    }
+    .connector-quote-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: #F6F1E6;
+      border-left: 3px solid #C8A96A;
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin: 7px 0 8px;
+      font-size: 0.86rem;
+      line-height: 1.5;
+      color: var(--forest-dark);
+    }
+    .connector-quote-box strong {
+      font-weight: 800;
+      color: #854d0e;
+      background: #fef08a;
+      padding: 0 4px;
+      border-radius: 4px;
+    }
+    .connector-speak-btn {
+      flex-shrink: 0;
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      background: #FFFDF8;
+      color: var(--forest-dark);
+      border-radius: 8px;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
   </style>
 </head>
 <body>
@@ -3874,10 +3915,10 @@
       <div class="section-card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">🎯 每日混合小挑戰（選字填空）</h2>
+            <h2 class="section-title" id="quiz-main-title">🎯 每日混合小挑戰（選字填空）</h2>
             <p class="section-desc" id="quiz-subtitle">系統自動從今日新字抽 4 題，並從過去已學字庫隨機抽 2 題（無舊字則全抽今日新字）。</p>
           </div>
-          <button class="btn-ghost" id="btn-rebuild-quiz">✨ 重新出題</button>
+          <button class="btn-primary" id="btn-toggle-archive-quiz" style="padding:8px 12px;font-size:0.8rem;">📚 累積已學生字隨機挑戰（6 題）</button>
         </div>
         <div class="vocab-slot-card" id="vocab-slot-card">
           <div class="vocab-slot-head">
@@ -3975,8 +4016,8 @@
         </div>
 
         <div class="story-tab-bar" role="tablist" aria-label="短文切換">
-          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0" onclick="window.switchArticle(0)">☕ 短文 1：生活趣事</button>
-          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1" onclick="window.switchArticle(1)">🌿 短文 2：趣味見聞／微故事</button>
+          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0" onclick="window.switchArticle(0)">☕ 短文 1：日常生活 · A2–B1</button>
+          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1" onclick="window.switchArticle(1)">🌿 短文 2：深度視野 · B1+–B2</button>
         </div>
         <div id="rd-story-title-bar" style="font-size:0.96rem;font-weight:700;color:var(--forest-dark);margin-bottom:6px;"></div>
         <div class="phrase-sweep-hint">👆 手機小技巧：按住單字橫向滑動 2 個字以上，放開立刻顯示離線片語與整句翻譯！</div>
@@ -4471,6 +4512,7 @@
         MULTI_SENTENCES: "ghibli_multi_sentences_v1",
         WRITING_REPORTS: "writing_reports_history",
         VOCAB_SLOT_CLAIMS: "ghibli_vocab_slot_claims",
+        ARCHIVE_SLOT_CLAIMS: "archiveVocabSlotClaims",
         LAST_DAILY_SYNC: "lastDailySyncDate",
         WRITING_PRESETS_PREFIX: "ghibli_writing_presets_",
         USED_QUIZ_SENTENCES: "ghibli_used_quiz_sentences",
@@ -4844,7 +4886,9 @@
         unlockedStories: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.UNLOCKED_STORIES) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
         multiSentences: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.MULTI_SENTENCES) || "{}"); return o && typeof o === "object" ? o : {}; } catch { return {}; } })(),
         writingReports: (() => { try { const a = JSON.parse(storageGet(STORAGE_KEYS.WRITING_REPORTS) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
+        quizMode: "daily",
         vocabSlotClaims: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
+        archiveVocabSlotClaims: (() => { try { const o = JSON.parse(storageGet("archiveVocabSlotClaims") || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
         lastDailySyncDate: storageGet(STORAGE_KEYS.LAST_DAILY_SYNC) || "",
         usedQuizSentencesByWord: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.USED_QUIZ_SENTENCES) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
         writingPresets: null,
@@ -5638,7 +5682,9 @@ Constraints:
         const strip = $("vocab-slot-strip");
         if (!strip) return;
         const info = getCurrentVocabSlot();
-        const claimedArr = Array.isArray(state.vocabSlotClaims[info.slotDate]) ? state.vocabSlotClaims[info.slotDate] : [];
+        const isArchive = state.quizMode === "archive";
+        const claimMap = isArchive ? (state.archiveVocabSlotClaims || {}) : (state.vocabSlotClaims || {});
+        const claimedArr = Array.isArray(claimMap[info.slotDate]) ? claimMap[info.slotDate] : [];
         const claimedSet = new Set(claimedArr.map(Number));
         const curClaimed = claimedSet.has(info.slotHour);
 
@@ -5647,7 +5693,9 @@ Constraints:
         const cdText = hrs > 0 ? `${hrs} 小時 ${mins} 分鐘` : `${mins} 分鐘`;
 
         if ($("vocab-slot-title")) {
-          $("vocab-slot-title").textContent = `⏰ ${info.slotDate} 8 時段領糖進度（已領 ${claimedSet.size} / 8 檔）`;
+          $("vocab-slot-title").textContent = isArchive
+            ? `📚 累積挑戰 8 時段進度（已領 ${claimedSet.size} / 8 檔 · 每題+5🍬，6/6送1抽）`
+            : `⏰ ${info.slotDate} 8 時段領糖進度（已領 ${claimedSet.size} / 8 檔）`;
         }
         if ($("vocab-slot-countdown")) {
           $("vocab-slot-countdown").textContent = `下個領糖整點 ${pad2(info.nextSlotHour)}:00（還有 ${cdText}）`;
@@ -5680,6 +5728,44 @@ Constraints:
       function recordDailyQuizCompletion(correctCount) {
         markDailyStreakDay();
         const info = getCurrentVocabSlot();
+        const isArchive = state.quizMode === "archive";
+
+        if (isArchive) {
+          if (!state.archiveVocabSlotClaims || typeof state.archiveVocabSlotClaims !== "object") {
+            state.archiveVocabSlotClaims = {};
+          }
+          if (!Array.isArray(state.archiveVocabSlotClaims[info.slotDate])) {
+            state.archiveVocabSlotClaims[info.slotDate] = [];
+          }
+          const archArr = state.archiveVocabSlotClaims[info.slotDate];
+          const archEarned = correctCount * 5;
+          if (!archArr.includes(info.slotHour)) {
+            archArr.push(info.slotHour);
+            storageSet(STORAGE_KEYS.ARCHIVE_SLOT_CLAIMS, JSON.stringify(state.archiveVocabSlotClaims));
+            if (archEarned > 0) {
+              awardCandies(
+                archEarned,
+                correctCount >= 6
+                  ? `🎉 滿分通關獎勵！累積挑戰 6/6 滿分（+${archEarned} 顆）＋免費贈送 1 次魔法抽卡！`
+                  : `📚 ${info.slotLabel} 累積已學生字挑戰答對 ${correctCount}/6 題`
+              );
+            }
+            if (correctCount >= 6) {
+              setTimeout(() => {
+                try {
+                  if (typeof performGachaDraw === "function") performGachaDraw(0, 1);
+                } catch (e) {
+                  console.error("Archive quiz perfect gacha error:", e);
+                }
+              }, 850);
+            }
+          } else {
+            showToast(`本時段累積挑戰（${pad2(info.slotHour)}:00 檔）已領取過糖果，下一個領糖時段為 ${pad2(info.nextSlotHour)}:00！`, 3800);
+          }
+          renderVocabSlotBar();
+          return;
+        }
+
         if (!Array.isArray(state.vocabSlotClaims[info.slotDate])) {
           state.vocabSlotClaims[info.slotDate] = [];
         }
@@ -5902,6 +5988,25 @@ Constraints:
 
       // Canned templates completely removed — use real AI sentences or authentic lesson sentences only.
 
+      function isCannedSentence(sentence) {
+        const s = String(sentence || "").trim().toLowerCase();
+        if (!s) return true;
+        const banned = [
+          "i learned the word",
+          "use the word",
+          "new word today",
+          "in a sentence",
+          "this word means",
+          "today's word is",
+          "remember the word",
+          "practice the word",
+          "can you say the word",
+          "taught me the word",
+          "the word \""
+        ];
+        return banned.some(p => s.includes(p));
+      }
+
       function getVocabSentences(item) {
         if (!item) return [];
         const low = String(item.word || "").toLowerCase();
@@ -5909,7 +6014,7 @@ Constraints:
         const seen = new Set();
         const pushUnique = (en, zh) => {
           const e = String(en || "").trim();
-          if (!e) return;
+          if (!e || isCannedSentence(e)) return;
           const k = e.toLowerCase();
           if (seen.has(k)) return;
           seen.add(k);
@@ -6240,7 +6345,7 @@ Provide exactly 4 items.`
         setSyncStageUI(4, st.todayWritingReady ? "done" : (syncLastFailedStep === 4 ? "fail" : ""), st.todayWritingReady ? "✅ 已完成" : (syncLastFailedStep === 4 ? "⚠️ 待重試" : "待機"));
       }
 
-      async function batchExpandSentencesForWords(wordsArr) {
+      async function batchExpandSentencesForWords(wordsArr, onProgress = null) {
         const need = wordsArr.filter(item => {
           if (!item || !item.word) return false;
           const low = String(item.word).toLowerCase();
@@ -6250,17 +6355,21 @@ Provide exactly 4 items.`
         });
         if (!need.length) return 0;
 
-        // Deduplicate & chunk into batches of 8 words
+        // Deduplicate ALL missing words (no cap) & split into small batches of max 10 words
         const seen = new Set();
         const uniqueNeed = need.filter(w => {
           const l = w.word.toLowerCase();
           if (seen.has(l)) return false;
           seen.add(l); return true;
-        }).slice(0, 18);
+        });
 
         let updatedCount = 0;
-        for (let i = 0; i < uniqueNeed.length; i += 6) {
-          const chunk = uniqueNeed.slice(i, i + 6);
+        const BATCH_SIZE = 10;
+        const totalBatches = Math.ceil(uniqueNeed.length / BATCH_SIZE);
+        for (let i = 0; i < uniqueNeed.length; i += BATCH_SIZE) {
+          const batchNum = Math.floor(i / BATCH_SIZE) + 1;
+          if (typeof onProgress === "function") onProgress(batchNum, totalBatches);
+          const chunk = uniqueNeed.slice(i, i + BATCH_SIZE);
           const listStr = chunk.map(v => `${v.word} (${v.meaning_zh || ""})`).join("; ");
           const data = await callGemini({
             contents: [{
@@ -6422,7 +6531,19 @@ Return ONLY valid JSON:
               state.lessonIsAI = true;
               state.viewingDate = liveToday;
             }
-            await batchExpandSentencesForWords([...(state.lesson.vocab || [])]);
+            const scanPool = [];
+            const seenScan = new Set();
+            [...(state.lesson.vocab || []), ...(state.learnedVocab || [])].forEach(w => {
+              const lw = String(w?.word || "").trim().toLowerCase();
+              if (!lw || seenScan.has(lw)) return;
+              seenScan.add(lw);
+              if (getVocabSentences(w).length < 3) scanPool.push(w);
+            });
+            if (scanPool.length) {
+              await batchExpandSentencesForWords(scanPool, (bIdx, bTotal) => {
+                setSyncStageUI(1, "active", `⏳ 正在補齊歷史字庫例句（第 ${bIdx}/${bTotal} 批）...`);
+              });
+            }
             renderVocabCards();
             stepStates[1] = true;
           }
@@ -7062,7 +7183,7 @@ Return ONLY valid JSON:
       const DEFAULT_READING_STORIES = [
         {
           id: "story1",
-          tag: "☕ 生活趣事",
+          tag: "☕ 短文 1：日常生活 · CEFR A2–B1",
           title_en: "A Tasty Weekend Food Walk",
           title_zh: "週末美食街散步記",
           sentences: [
@@ -7092,10 +7213,10 @@ Return ONLY valid JSON:
             { phrase: "sweet memory", meaning: "甜蜜的回憶", note: "收尾總結旅行感想很好用。" }
           ],
           connectors: [
-            { word: "because", type: "因果", logic: "用來說明「搭地鐵」的原因——因為這樣非常方便（前面是結果，後面是原因）。" },
-            { word: "before", type: "時間", logic: "說明動作發生的先後順序：在午飯時間「之前」先去逛美食市集。" },
-            { word: "and", type: "並列", logic: "把兩個同時發生的畫面（街道變擁擠＋熱湯香氣瀰漫）自然串連在一起。" },
-            { word: "After", type: "時間", logic: "承接上一段「吃完牛肉麵」，帶出下一個動作「走到海邊長椅休息」。" }
+            { word: "because", type: "因果", quoteEn: "On Saturday morning, my friend and I took the subway because it is so convenient.", explanationZh: "前面講「搭地鐵出門」（結果），後面用 because 引出「這樣非常方便」（原因），因果關係一眼就懂。" },
+            { word: "before", type: "時間", quoteEn: "We wanted to explore a small food market near the harbor before lunchtime.", explanationZh: "交代行程先後順序：趁午飯時間「之前」先去逛港口附近的美食市集。" },
+            { word: "and", type: "並列", quoteEn: "By noon, the narrow street became really crowded, and the smell of soup filled the air.", explanationZh: "把兩個同時出現的畫面（街道變擁擠＋熱湯香氣瀰漫）自然串連在一起，令場景更有畫面感。" },
+            { word: "After", type: "時間", quoteEn: "After eating, we walked to a peaceful bench by the sea with warm milk tea.", explanationZh: "承接上一段「吃完牛肉麵」，順暢帶出下一個動作「去海邊長椅飲熱奶茶休息」。" }
           ],
           useful_sentences: [
             { en: "We took the subway because it is so convenient.", formula: "主詞 + take the [交通工具] + because + 原因", zh: "我們搭地鐵出門，因為這樣非常方便。", tip: "日常約見面、聊出遊行程最萬用的原因句型。" },
@@ -7105,43 +7226,43 @@ Return ONLY valid JSON:
         },
         {
           id: "story2",
-          tag: "🌿 趣味見聞／微故事",
-          title_en: "The Hidden Island Bakery",
-          title_zh: "離島轉角的秘密麵包店",
+          tag: "🌿 短文 2：深度視野 · CEFR B1+–B2",
+          title_en: "How Smart Cities Design Quieter Streets",
+          title_zh: "智慧城市如何打造更安靜的街道",
           sentences: [
-            { en: "Last Sunday, I took a quick morning ferry to explore a quiet little island.", zh: "上星期天，我搭了一班早上的渡輪去探索一座安靜的小島。" },
-            { en: "The boat pier was a little crowded at first, yet getting there felt very convenient.", zh: "碼頭一開始有點擁擠，但整體交通還是覺得非常方便。" },
-            { en: "Soon I left the main road and found a peaceful lane lined with green plants.", zh: "很快我離開大馬路，發現一條兩旁種滿綠植的寧靜小巷。" },
-            { en: "At the end stood a blue bakery selling delicious honey toast straight from the oven.", zh: "小巷盡頭有一間藍色麵包店，賣著剛出爐超美味的蜂蜜吐司。" },
-            { en: "The baker smiled and told me a postcard inside her window was a special memory from twenty years ago.", zh: "麵包師傅微笑著告訴我，窗邊那張明信片是她二十年前一段特別的回憶。" },
-            { en: "I carried my warm toast back to the ferry, feeling lucky to find such a gentle place.", zh: "我提著溫熱的吐司走回渡輪，覺得能發現這麼溫柔的地方真的很幸運。" }
+            { en: "In recent years, travelers who explore historic European neighborhoods have noticed a surprising shift in everyday design.", zh: "近年來，走訪歐洲歷史街區的旅客都注意到日常城市設計出現了令人驚喜的轉變。" },
+            { en: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", zh: "雖然熱門廣場在尖峰時段依然有些擁擠，但許多城市如今限制私家車進入，讓步行變得更加方便。" },
+            { en: "Instead of hearing constant traffic, visitors hear bicycles rolling past open-air cafés that serve delicious local pastries.", zh: "遊客不再聽到連綿不斷的車聲，而是聽見單車輕快掠過供應美味地道糕點的露天咖啡座。" },
+            { en: "Smart streetlamps even dim automatically late at night, creating a remarkably peaceful atmosphere while cutting electricity waste.", zh: "智慧街燈甚至會在深夜自動調暗，既減少電力浪費，又營造出格外寧靜的氛圍。" },
+            { en: "When I spent an evening chatting with a local bookshop owner in Copenhagen, I realized good technology rarely draws attention to itself.", zh: "當我在哥本哈根與一間獨立書店店主聊了一整個傍晚後，我領悟到真正好的科技往往不會喧賓奪主。" },
+            { en: "Because these subtle upgrades improve daily life quietly, the trip stayed in my mind as a truly lasting memory.", zh: "正因為這些細微的升級默默改善了日常生活，這趟旅程成了我心中一段特別深刻的回憶。" }
           ],
           chunks: [
-            { phrase: "Last Sunday", meaning: "上星期天", note: "過去時間詞，句中動詞用過去式。" },
-            { phrase: "quick morning ferry", meaning: "早班快船渡輪", note: "香港離島小旅行必用詞組。" },
-            { phrase: "quiet little island", meaning: "安靜的小島", note: "描述遠離市區的小島。" },
-            { phrase: "a little crowded", meaning: "有一點點擁擠", note: "a little 讓語氣更溫和客氣。" },
-            { phrase: "very convenient", meaning: "非常方便", note: "稱讚交通或設施便利。" },
-            { phrase: "left the main road", meaning: "離開大馬路", note: "left 是 leave 的過去式。" },
-            { phrase: "peaceful lane", meaning: "寧靜的小巷", note: "lane 指比 road 更窄的小巷。" },
-            { phrase: "lined with green plants", meaning: "兩旁排滿綠色植物", note: "be lined with 用來描繪道路兩側風景。" },
-            { phrase: "delicious honey toast", meaning: "美味的蜂蜜吐司", note: "烘焙與咖啡店常見品項。" },
-            { phrase: "straight from the oven", meaning: "剛從烤爐出爐", note: "母語者超愛的生動形容片語。" },
-            { phrase: "special memory", meaning: "特別的回憶", note: "形容令人難忘的經歷。" },
-            { phrase: "twenty years ago", meaning: "二十年前", note: "時間段 + ago 用於過去式。" },
-            { phrase: "carried my warm toast", meaning: "提著溫熱的吐司", note: "carried 是 carry 的過去式。" },
-            { phrase: "feeling lucky", meaning: "覺得很幸運", note: "分詞構句放在句尾補充心情。" },
-            { phrase: "such a gentle place", meaning: "這麼溫柔的地方", note: "such a + 形容詞 + 單數名詞。" }
+            { phrase: "historic European neighborhoods", meaning: "歐洲歷史街區", note: "旅遊與城市文化常見高階詞組。" },
+            { phrase: "a surprising shift", meaning: "令人驚喜的轉變", note: "shift 比 change 更有趨勢感。" },
+            { phrase: "during peak hours", meaning: "在尖峰時段", note: "談交通、餐廳或旅遊人潮超實用。" },
+            { phrase: "keep private cars out", meaning: "禁止私家車進入", note: "keep A out = 讓 A 留在外面。" },
+            { phrase: "far more convenient", meaning: "方便得多", note: "far 用來加強比較級。" },
+            { phrase: "instead of", meaning: "而不是／取代", note: "後接名詞或動名詞 V-ing。" },
+            { phrase: "open-air cafés", meaning: "露天咖啡座", note: "形容戶外座位空間。" },
+            { phrase: "serve delicious local pastries", meaning: "供應美味地道糕點", note: "旅遊美食評論地道表達。" },
+            { phrase: "dim automatically", meaning: "自動調暗", note: "描述智慧照明科技非常自然。" },
+            { phrase: "cutting electricity waste", meaning: "減少電力浪費", note: "環保與永續趨勢高頻搭配。" },
+            { phrase: "draws attention to itself", meaning: "吸引注意力／喧賓奪主", note: "成人討論設計與科技的絕佳片語。" },
+            { phrase: "subtle upgrades", meaning: "細微的升級", note: "subtle 形容低調卻有感的改變。" },
+            { phrase: "improve daily life quietly", meaning: "默默改善日常生活", note: "形容貼心公共設施。" },
+            { phrase: "a truly lasting memory", meaning: "真正難忘的回憶", note: "比 good memory 更有層次。" }
           ],
           connectors: [
-            { word: "yet", type: "轉折", logic: "意思接近 but，連接「碼頭一開始有點擁擠」與「整體交通還是很方便」的反差。" },
-            { word: "Soon", type: "時間", logic: "用來推進故事節奏，表示「很快地」就離開大馬路、發現寧靜小巷。" },
-            { word: "and", type: "並列", logic: "把「離開大馬路」與「發現小巷」兩個連續動作流暢接起來。" }
+            { word: "Although", type: "轉折", quoteEn: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", explanationZh: "先讓步承認「尖峰時段依然擠擁」，再用後句帶出「但城市已限制私家車令步行更方便」，令論述更客觀平衡。" },
+            { word: "so that", type: "因果", quoteEn: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", explanationZh: "說明措施的明確目的：限制私家車進入，是「為了讓」步行體驗大幅提升。" },
+            { word: "while", type: "並列", quoteEn: "Smart streetlamps even dim automatically late at night, creating a remarkably peaceful atmosphere while cutting electricity waste.", explanationZh: "展示智慧街燈「一舉兩得」的同時效果：一邊營造寧靜氣氛，一邊減少電力浪費。" },
+            { word: "Because", type: "因果", quoteEn: "Because these subtle upgrades improve daily life quietly, the trip stayed in my mind as a truly lasting memory.", explanationZh: "收尾總結原因：正因為這些低調的升級改善了日常體驗，這趟旅行才成為深刻回憶。" }
           ],
           useful_sentences: [
-            { en: "The boat pier was a little crowded at first, yet getting there felt very convenient.", formula: "A was a little [形容詞] at first, yet B felt [形容詞].", zh: "碼頭一開始有點擁擠，但整體交通還是覺得非常方便。", tip: "學會用 at first... yet... 可以很自然地講出「先苦後甘」的小感想。" },
-            { en: "She told me a postcard was a special memory from twenty years ago.", formula: "主詞 + told me + [一件小事] + from [時間] ago.", zh: "她告訴我，那張明信片是二十年前一段特別的回憶。", tip: "閒聊旅行遇見的店主故事或老物件時超級地道。" },
-            { en: "I felt lucky to find such a gentle place.", formula: "I felt lucky to + [原形動詞] + such a [形容詞] + [名詞].", zh: "我覺得能發現這麼溫柔的地方真的很幸運。", tip: "such a 放在形容詞＋單數名詞前，用來加強驚喜感。" }
+            { en: "Although popular squares can still feel crowded, walking has become far more convenient.", formula: "Although + 讓步事實, 主詞 + has become far more + [形容詞].", zh: "雖然熱門廣場依然擁擠，但步行已經方便得多。", tip: "成人討論優缺點時，用 Although 先承認小缺點再講好處，非常有說服力。" },
+            { en: "Good technology rarely draws attention to itself.", formula: "Good [事物] + rarely draws attention to itself.", zh: "真正好的科技往往不會喧賓奪主。", tip: "評論好設計、好服務或生活習慣都可以直接套用這句金句。" },
+            { en: "These subtle upgrades improve daily life quietly.", formula: "These subtle upgrades + improve + [對象] + quietly.", zh: "這些細微的升級默默改善了日常生活。", tip: "用 subtle（細微）取代 small，英文表達質感立即升一級。" }
           ]
         }
       ];
@@ -7211,20 +7332,23 @@ Return ONLY valid JSON:
 
       async function generateSingleReadingStory(storyIndex, vocabStr) {
         const isFirst = storyIndex === 0;
-        const tag = isFirst ? "☕ 生活趣事" : "🌿 趣味見聞／微故事";
-        const themeDesc = isFirst
-          ? "Fun everyday slice-of-life (food, pets, market, weekend outing, baking mishap)."
-          : "BBC fun travel/nature tidbit OR gentle Ghibli-like micro-story.";
+        const tag = isFirst ? "☕ 短文 1：日常生活 · CEFR A2–B1" : "🌿 短文 2：深度視野 · CEFR B1+–B2";
+        const levelPrompt = isFirst
+          ? `Write ONE warm, relaxed CEFR A2-B1 everyday slice-of-life story (110-140 English words, 6-7 sentences) using common conversational phrasing. Theme: weekend market, corner café, home cooking, or catching up with friends.`
+          : `Write ONE fluent, thoughtful CEFR B1+-B2 adult-interest short article (130-160 English words, 6-8 sentences). Choose ONE random theme from: cultural travel tidbit, fascinating mini-history, recent world/eco trend, or everyday tech insight. Use natural, idiomatic phrasing with depth, but STRICTLY NO obscure/rare academic jargon.`;
         const data = await callGemini({
           contents: [{
             role: "user",
             parts: [{
-              text: `Write ONE lively, warm, easy CEFR A2-B1 short story (100-130 English words, 6-7 sentences) naturally using these 6 words: ${vocabStr}.
-Theme: ${themeDesc}
-Strictly NO pretentious/rare words. Friendly first-person or charming voice.
+              text: `${levelPrompt}
+MANDATORY: You MUST naturally include ALL 6 of today's vocabulary words inside this story (natural tense, plural, or word-form inflections are allowed, e.g. explore -> explored): ${vocabStr}.
 Also include:
-- "chunks": 12-15 short 2-5 word phrases from the story with Traditional Chinese meaning & short tip.
-- "connectors": 3-4 connecting words that ACTUALLY appear in the story (e.g. because, so, when, while, although, before, after, yet, and) with type (因果/時間/轉折/並列) and plain Traditional Chinese explanation of how it links the ideas in this story.
+- "chunks": 12-15 useful 2-5 word phrases from the story with Traditional Chinese meaning & short tip.
+- "connectors": 3-4 connecting words that ACTUALLY appear in the story (e.g. because, so that, although, while, yet, before, after, instead of, and) with:
+  - "word": exact connector word/phrase
+  - "type": 因果 / 時間 / 轉折 / 並列
+  - "quoteEn": the EXACT full English sentence copied verbatim from the story where this connector appears
+  - "explanationZh": plain Traditional Chinese explanation grounded in the context of quoteEn explaining how the connector links the two parts
 - "useful_sentences": 2-3 most natural everyday sentences copied from the story, with reusable "formula", Traditional Chinese "zh", and short usage "tip".
 Return ONLY valid JSON:
 {
@@ -7233,14 +7357,13 @@ Return ONLY valid JSON:
   "title_zh": "繁體中文標題",
   "sentences": [{"en": "sentence 1.", "zh": "流暢繁中翻譯"}],
   "chunks": [{"phrase": "...", "meaning": "...", "note": "..."}],
-  "connectors": [{"word": "because", "type": "因果", "logic": "白話說明"}],
+  "connectors": [{"word": "because", "type": "因果", "quoteEn": "Exact sentence from story.", "explanationZh": "結合這句引文的白話中文說明"}],
   "useful_sentences": [{"en": "...", "formula": "可套用的黃金句型公式", "zh": "繁中意思", "tip": "極簡用法提示"}]
 }`
             }]
           }],
-          generationConfig: { temperature: 0.7, responseMimeType: "application/json", maxOutputTokens: 4096 }
-        }, 20000);
-        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          generationConfig: { temperature: 0.72, responseMimeType: "application/json", maxOutputTokens: 4096 }
+        }, 22000);
         const parsed = safeParseJSON(raw);
         if (!parsed || !Array.isArray(parsed.sentences) || parsed.sentences.length < 3) {
           throw new Error(`短文 ${storyIndex + 1} 格式不完整`);
@@ -7311,15 +7434,31 @@ Return ONLY valid JSON:
 
         const connectors = Array.isArray(story.connectors) ? story.connectors : [];
         cBox.innerHTML = connectors.length
-          ? connectors.map(c => `
-            <div class="analysis-card">
-              <div style="margin-bottom:5px;">
-                <span class="connector-badge">${escapeHtml(c.word)}</span>
-                <span class="connector-type">${escapeHtml(c.type || "邏輯連接")}</span>
-              </div>
-              <div style="font-size:0.86rem;line-height:1.58;color:var(--ink);">${escapeHtml(c.logic || "")}</div>
-            </div>
-          `).join("")
+          ? connectors.map(c => {
+              const cw = String(c.word || "").trim();
+              const rawQuote = c.quoteEn || ((story.sentences || []).find(s => cw && String(s.en || "").toLowerCase().includes(cw.toLowerCase()))?.en) || "";
+              const encQuote = encodeURIComponent(rawQuote);
+              const safeCw = cw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+              const quoteHtml = rawQuote
+                ? (cw ? escapeHtml(rawQuote).replace(new RegExp(`\\b(${safeCw})\\b`, "ig"), "<strong>$1</strong>") : escapeHtml(rawQuote))
+                : "";
+              const explText = c.explanationZh || c.logic || "";
+              return `
+                <div class="analysis-card">
+                  <div style="margin-bottom:4px;">
+                    <span class="connector-badge">${escapeHtml(cw)}</span>
+                    <span class="connector-type">${escapeHtml(c.type || "邏輯連接")}</span>
+                  </div>
+                  ${rawQuote ? `
+                    <div class="connector-quote-box">
+                      <span style="flex:1;min-width:0;">${quoteHtml}</span>
+                      <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀引用原句">🔊</button>
+                    </div>
+                  ` : ""}
+                  <div style="font-size:0.85rem;line-height:1.55;color:var(--ink);">${escapeHtml(explText)}</div>
+                </div>
+              `;
+            }).join("")
           : `<div class="analysis-card" style="color:var(--ink-muted);">此篇短文尚未快取連接詞拆解，請透過右上角「⚙️ 設定 → 同步 AI 素材」更新。</div>`;
 
         const useful = Array.isArray(story.useful_sentences) ? story.useful_sentences : [];
@@ -7511,15 +7650,28 @@ Return ONLY valid JSON:
           $("rd-story-title-bar").textContent = `${story.tag || "📖"} ${story.title_en}｜${story.title_zh}`;
         }
 
-        const todayVocabSet = new Set((state.lesson.vocab || []).map(v => String(v.word || "").toLowerCase()));
+        const todayVocabList = (state.lesson.vocab || []).map(v => String(v.word || "").trim().toLowerCase()).filter(Boolean);
+        const isTodayVocabMatch = (clean) => {
+          if (!clean || clean.length < 2) return false;
+          return todayVocabList.some(tv => {
+            if (clean === tv) return true;
+            const stem = tv.length >= 4 && tv.endsWith("e") ? tv.slice(0, -1) : tv;
+            if (stem.length >= 3 && clean.startsWith(stem) && clean.length <= tv.length + 4) return true;
+            if (tv.length >= 4 && tv.endsWith("y") && clean.startsWith(tv.slice(0, -1) + "i") && clean.length <= tv.length + 3) return true;
+            return false;
+          });
+        };
         let globalIdx = 0;
         const spanTokens = [];
         (story.sentences || []).forEach((s, sidx) => {
           const words = String(s.en || "").split(/\s+/).filter(Boolean);
           words.forEach(w => {
             const clean = w.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
-            const isVocab = todayVocabSet.has(clean) || (clean.length > 3 && Array.from(todayVocabSet).some(tv => clean.startsWith(tv)));
-            spanTokens.push(`<span class="rd-word ${isVocab ? "vocab-hl" : ""}" data-gidx="${globalIdx}" data-sidx="${sidx}" data-clean="${escapeHtml(clean)}">${escapeHtml(w)}</span>`);
+            const isVocab = isTodayVocabMatch(clean);
+            const innerHtml = isVocab
+              ? `<strong style="font-weight: 800; background: #fef08a; color: #854d0e; padding: 1px 5px; border-radius: 5px;">${escapeHtml(w)}</strong>`
+              : escapeHtml(w);
+            spanTokens.push(`<span class="rd-word ${isVocab ? "vocab-hl" : ""}" data-gidx="${globalIdx}" data-sidx="${sidx}" data-clean="${escapeHtml(clean)}">${innerHtml}</span>`);
             globalIdx++;
           });
         });
@@ -7737,12 +7889,29 @@ Return ONLY valid JSON:
           .filter(v => v && v.word && v.example && !todaySet.has(v.word.toLowerCase()) && !weakSet.has(v.word.toLowerCase()))
           .map(v => ({ ...v, sourceType: "review" }));
 
-        const pickedWeak = shuffle(weakOldCandidates).slice(0, 2);
-        const pickedGeneralOld = shuffle(generalOldCandidates).slice(0, 2 - pickedWeak.length);
-        const pickedReview = [...pickedWeak, ...pickedGeneralOld];
-        const needNewCount = 6 - pickedReview.length;
-        const pickedNew = shuffle(todayWords).slice(0, Math.min(needNewCount, todayWords.length));
-        const selected = shuffle([...pickedNew, ...pickedReview]);
+        const isArchiveMode = state.quizMode === "archive";
+        let pickedWeak = [];
+        let pickedGeneralOld = [];
+        let pickedNew = [];
+        let selected = [];
+        if (isArchiveMode) {
+          const archPool = [];
+          const seenArch = new Set();
+          [...(state.learnedVocab || []), ...todayWords, ...(DEFAULT_LESSON.vocab || [])].forEach(v => {
+            const lw = String(v?.word || "").trim().toLowerCase();
+            if (!lw || seenArch.has(lw)) return;
+            seenArch.add(lw);
+            archPool.push({ ...v, sourceType: weakSet.has(lw) ? "weak" : "review" });
+          });
+          selected = shuffle(archPool.slice(0, Math.max(6, state.learnedVocab.length))).slice(0, 6);
+        } else {
+          pickedWeak = shuffle(weakOldCandidates).slice(0, 2);
+          pickedGeneralOld = shuffle(generalOldCandidates).slice(0, 2 - pickedWeak.length);
+          const pickedReview = [...pickedWeak, ...pickedGeneralOld];
+          const needNewCount = 6 - pickedReview.length;
+          pickedNew = shuffle(todayWords).slice(0, Math.min(needNewCount, todayWords.length));
+          selected = shuffle([...pickedNew, ...pickedReview]);
+        }
 
         const allOptionPool = [
           ...todayWords.map(v => v.word),
@@ -7809,11 +7978,20 @@ Return ONLY valid JSON:
         storageSet(STORAGE_KEYS.USED_QUIZ_SENTENCES, JSON.stringify(state.usedQuizSentencesByWord));
 
         state.quizAnswers = {};
-        $("quiz-subtitle").textContent = pickedWeak.length > 0
-          ? `本回智能配題：${pickedNew.length} 題今日新字 + ${pickedWeak.length} 題 ⭐不熟弱點複習` + (pickedGeneralOld.length ? ` + ${pickedGeneralOld.length} 題舊字。` : "。")
-          : pickedGeneralOld.length > 0
-            ? `本回已自動混合：${pickedNew.length} 題今日新字 + ${pickedGeneralOld.length} 題過去已學舊字複習。`
-            : `目前尚無過去舊字，本回 6 題全數來自今日新字。`;
+        if ($("quiz-main-title")) {
+          $("quiz-main-title").textContent = isArchiveMode ? "📚 累積已學生字隨機挑戰（選字填空）" : "🎯 每日混合小挑戰（選字填空）";
+        }
+        if ($("btn-toggle-archive-quiz")) {
+          $("btn-toggle-archive-quiz").textContent = isArchiveMode ? "🎯 返回今日混合小挑戰" : "📚 累積已學生字隨機挑戰（6 題）";
+        }
+        $("quiz-subtitle").textContent = isArchiveMode
+          ? `從歷史已學生字庫隨機抽選 6 個不重複單字，例句自動輪換；每答對 1 題得 +5 顆糖，6/6 滿分加送免費 1 抽！`
+          : pickedWeak.length > 0
+            ? `本回智能配題：${pickedNew.length} 題今日新字 + ${pickedWeak.length} 題 ⭐不熟弱點複習` + (pickedGeneralOld.length ? ` + ${pickedGeneralOld.length} 題舊字。` : "。")
+            : pickedGeneralOld.length > 0
+              ? `本回已自動混合：${pickedNew.length} 題今日新字 + ${pickedGeneralOld.length} 題過去已學舊字複習。`
+              : `目前尚無過去舊字，本回 6 題全數來自今日新字。`;
+        renderVocabSlotBar();
         renderQuiz();
       }
 
@@ -9931,7 +10109,12 @@ Student draft: "${text}"`
         });
 
         // Quiz buttons
-        $("btn-rebuild-quiz").addEventListener("click", buildMixedQuiz);
+        if ($("btn-toggle-archive-quiz")) {
+          $("btn-toggle-archive-quiz").addEventListener("click", () => {
+            state.quizMode = state.quizMode === "archive" ? "daily" : "archive";
+            buildMixedQuiz();
+          });
+        }
         $("btn-retry-quiz").addEventListener("click", buildMixedQuiz);
 
         // Reading buttons (Main + Adult Social sub-page)
