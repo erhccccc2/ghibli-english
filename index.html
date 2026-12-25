@@ -3149,6 +3149,7 @@
       box-shadow: 0 8px 20px rgba(56, 97, 69, 0.14);
     }
     .home-entry-card:active { transform: scale(0.98); }
+    .home-entry-card > * { pointer-events: none; }
     .home-entry-icon { font-size: 34px; line-height: 1; }
     .home-entry-title {
       font-size: 1rem;
@@ -3622,6 +3623,98 @@
       font-weight: 700;
     }
 
+
+    #btn-bottom-new-topic:disabled {
+      background: #e5e7eb !important;
+      color: #6b7280 !important;
+      border-color: #d1d5db !important;
+      box-shadow: none !important;
+      cursor: not-allowed !important;
+      opacity: 0.92 !important;
+      transform: none !important;
+    }
+
+    /* V27: Home 3-col strict horizontal alignment + 2x2 auto height + compact milestone bars */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      align-items: center;
+    }
+    .hero-stats .stat-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .hero-stats .stat-val {
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-stats .stat-lbl {
+      font-size: 12px;
+      line-height: 18px;
+      height: 18px;
+      margin-top: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .home-entry-card {
+      min-height: 124px !important;
+      height: auto !important;
+      padding: 16px 12px !important;
+      overflow: visible !important;
+    }
+    #cal-milestone-card {
+      padding: 10px 12px !important;
+    }
+    #cal-milestone-card .tree-progress-track {
+      height: 6px !important;
+    }
+
+    /* V28: Global unified 12px / 1.45 subtitle & helper description typography */
+    .section-desc,
+    .home-entry-sub,
+    .modal-desc,
+    .modal-sub,
+    .modal-card > p,
+    .sync-desc,
+    .sync-step-desc,
+    .tree-sub,
+    .tree-hint,
+    .cal-desc,
+    #cal-m7-text,
+    #cal-m30-text,
+    .w-desc,
+    .w-step-desc,
+    .w-mode-desc,
+    .w-opt-desc,
+    .w-hint,
+    .w-example,
+    .phrase-sweep-hint,
+    .speech-unsup-note,
+    .candy-guide-row,
+    .gacha-sub,
+    .story-guide-note,
+    #daily-sync-modal p,
+    #settings-modal p,
+    #panel-tree-garden .section-desc,
+    #panel-streak-calendar .section-desc,
+    #panel-gacha .section-desc,
+    #panel-vocab-history .section-desc,
+    #panel-score-history .section-desc,
+    #panel-writing-history .section-desc,
+    #panel-reading-analysis .section-desc {
+      font-size: 12px !important;
+      line-height: 1.45 !important;
+    }
   </style>
 </head>
 <body>
@@ -3712,22 +3805,22 @@
 
     <!-- V21: 2x2 Home Entry Cards Grid -->
     <div class="home-grid-2x2" aria-label="四大主題學習入口">
-      <button type="button" class="home-entry-card" onclick="switchTab('vocab', true)">
+      <button type="button" class="home-entry-card" onclick="window.switchTab('vocab', true)">
         <span class="home-entry-icon">🃏</span>
         <span class="home-entry-title">生字卡</span>
         <span class="home-entry-sub">每日 6 字翻轉與 8 時段挑戰</span>
       </button>
-      <button type="button" class="home-entry-card" onclick="switchTab('grammar', true)">
+      <button type="button" class="home-entry-card" onclick="window.switchTab('grammar', true)">
         <span class="home-entry-icon">📝</span>
         <span class="home-entry-title">核心句子</span>
         <span class="home-entry-sub">實用生活句型與朗讀</span>
       </button>
-      <button type="button" class="home-entry-card" onclick="switchTab('reading', true)">
+      <button type="button" class="home-entry-card" onclick="window.switchTab('reading', true)">
         <span class="home-entry-icon">📖</span>
         <span class="home-entry-title">短文閱讀</span>
         <span class="home-entry-sub">2 篇生活短文與連掃查片語</span>
       </button>
-      <button type="button" class="home-entry-card" onclick="switchTab('chat', true)">
+      <button type="button" class="home-entry-card" onclick="window.switchTab('chat', true)">
         <span class="home-entry-icon">✍️</span>
         <span class="home-entry-title">作文站</span>
         <span class="home-entry-sub">四頁搭積木微寫作</span>
@@ -3973,7 +4066,6 @@
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
-            <button type="button" class="btn-ghost" id="btn-writing-new-topic" style="padding:6px 10px;font-size:0.75rem;">🔄 換新題目</button>
             <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3</button>
           </div>
         </div>
@@ -4058,7 +4150,7 @@
           <div id="w-report-content"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;">
             <button type="button" class="btn-ghost" data-wstep="3">⬅ 回 Step 3 修改</button>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-ghost" id="btn-w-copy-report">📋 一鍵複製整份報告</button><button type="button" class="btn-primary" id="btn-w-round2" style="display:none;">🚀 開始今日第 2 次全新挑戰</button><button type="button" class="btn-sun" id="btn-w-retry-new">🔄 再挑戰一題（換新題目）</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-ghost" id="btn-w-copy-report">📋 一鍵複製整份報告</button><button type="button" class="btn-sun" id="btn-bottom-new-topic" disabled>🔒 完成 Step 1–3 提交後解鎖換新題目</button></div>
           </div>
         </div>
 
@@ -4123,17 +4215,7 @@
               👑 豪華八連抽（100 顆）<span class="gacha-short-hint" id="hint-draw-8">➔ 抽 8 張</span>
             </button>
           </div>
-          <div style="font-size:0.74rem;color:var(--ink-muted);margin-top:10px;line-height:1.5;">
-            機率說明：傳說隱藏卡（#091–#100）0.05%（全滿前優先不重複）· 一般卡（#001–#090）99.95%（重複率 50%，連 2 次重複後第 3 次必出新卡）
-          </div>
 
-          <div class="dup-exchange-box">
-            <div class="dup-meta">
-              <div>♻️ 重複卡累積：<strong id="dup-count-label">0 / 5 張</strong></div>
-              <div id="pity-status-label">距離保底新卡還差：2 抽</div>
-            </div>
-            <button type="button" class="btn-dup-exchange" id="btn-dup-exchange" disabled>扣 5 張換必出新卡</button>
-          </div>
         </div>
 
         <details class="candy-guide-details" id="candy-guide-details">
@@ -4146,7 +4228,7 @@
 
         <div class="gallery-tabs" role="tablist" aria-label="圖鑑切換">
           <button type="button" class="gallery-tab-btn active" id="gtab-base" data-gtab="base">📖 基礎圖鑑（100 張）</button>
-          <button type="button" class="gallery-tab-btn" id="gtab-stories" data-gtab="stories">✨ 聯動故事館（<span id="story-unlocked-count">0</span> / 28）</button>
+          <button type="button" class="gallery-tab-btn" id="gtab-stories" data-gtab="stories">✨ 聯動故事館（<span id="story-unlocked-count">0</span> / <span id="story-total-count">28</span>）</button>
         </div>
 
         <div id="gacha-view-base">
@@ -4215,6 +4297,13 @@
           <div class="tree-stat-card"><div class="tree-stat-num" id="cal-stat-best">0 天</div><div class="tree-stat-lbl">歷史最長紀錄</div></div>
           <div class="tree-stat-card"><div class="tree-stat-num" id="cal-stat-month">0 天</div><div class="tree-stat-lbl">本月生火天數</div></div>
         </div>
+        <div class="tree-wood-sign" id="cal-milestone-card" style="max-width:none;margin:8px 0 10px;padding:10px 12px;">
+          <div style="font-size:13px;font-weight:700;margin-bottom:8px;">🎁 打卡里程碑獎勵進度條</div>
+          <div style="font-size:11.5px;line-height:1.4;font-weight:500;" id="cal-m7-text">目前連續：0 / 7 天（連滿 7 天得 +20 🍬，中斷重計）</div>
+          <div class="tree-progress-track" style="height:6px;margin:4px 0 8px;"><div class="tree-progress-fill" id="cal-m7-fill" style="width:0%;background:linear-gradient(90deg,#F29E38,#E8B960);"></div></div>
+          <div style="font-size:11.5px;line-height:1.4;font-weight:500;" id="cal-m30-text">歷史累積：0 / 30 天（不需連續，滿 30 天送 +100 🍬 + 免費 1 抽 🎁）</div>
+          <div class="tree-progress-track" style="height:6px;margin:4px 0 2px;"><div class="tree-progress-fill" id="cal-m30-fill" style="width:0%;"></div></div>
+        </div>
         <div class="cal-header">
           <button type="button" class="btn-ghost" onclick="window.shiftCalMonth(-1)" style="padding:6px 10px;font-size:0.8rem;">◀ 上個月</button>
           <div style="font-weight:800;color:var(--forest-dark);font-size:0.96rem;" id="cal-month-title">2026 年 12 月</div>
@@ -4272,9 +4361,9 @@
       </p>
       <div class="sync-bar-track"><div class="sync-bar-fill" id="sync-bar-fill"></div></div>
       <div class="sync-stage-list">
-        <div class="sync-stage-item sync-step-row" data-step="1"><span>1/4 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="2"><span>2/4 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="3"><span>3/4 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
+        <div class="sync-stage-item sync-step-row" data-step="1"><span>1/5 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
+        <div class="sync-stage-item sync-step-row" data-step="2"><span>2/5 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
+        <div class="sync-stage-item sync-step-row" data-step="3"><span>3/5 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
         <div class="sync-stage-item sync-step-row" data-step="4"><span>4/5 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
         <div class="sync-stage-item sync-step-row" data-step="5"><span>5/5 今日作文功課 AI 逐點批改（Step 1–3）</span><span class="sync-step-state">待機</span></div>
       </div>
@@ -4332,9 +4421,9 @@
         <div class="sync-status-box" id="sync-status-box" aria-live="polite">
           <div class="sync-status-headline" id="sync-status-headline">今日尚有課程素材未同步</div>
           <div class="sync-status-steps" id="sync-status-steps">
-            <div class="sync-status-row sync-step-row" data-step="1"><span>1/4 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="2"><span>2/4 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="3"><span>3/4 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
+            <div class="sync-status-row sync-step-row" data-step="1"><span>1/5 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
+            <div class="sync-status-row sync-step-row" data-step="2"><span>2/5 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
+            <div class="sync-status-row sync-step-row" data-step="3"><span>3/5 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
             <div class="sync-status-row sync-step-row" data-step="4"><span>4/5 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
             <div class="sync-status-row sync-step-row" data-step="5"><span>5/5 今日作文功課 AI 逐點批改（Step 1–3）</span><span class="sync-step-state">待機</span></div>
           </div>
@@ -5400,7 +5489,9 @@ Constraints:
           { label: "✍️ 作文站第 1 次挑戰（Step 1+2+3，最高 40 顆）", pts: `${r1Total}/40`, done: r1Total >= 30, status: r1Total >= 30 ? "✅ 已完成" : r1Total > 0 ? `已領 ${r1Total} 顆` : "⬜ 未完成" },
           { label: "✍️ 作文站第 2 次不重複挑戰（最高再領 40 顆，每日共 60～80 顆）", pts: `${r2Total}/40`, done: r2Total >= 30, status: r2Total >= 30 ? "✅ 已完成" : r2Total > 0 ? `已領 ${r2Total} 顆` : "⬜ 未完成" },
           { label: "🌟 每日 4 燈全亮大滿貫獎勵", pts: "+10 顆", done: r.grandSlam, status: r.grandSlam ? "✅ 已領取" : "⬜ 未完成" },
-          { label: "✨ 解鎖聯動故事卡（一般 #101–120 +20 / 珍藏 #121–128 +50）", pts: `${state.unlockedStories.length}/28`, done: state.unlockedStories.length >= 28, status: `已解鎖 ${state.unlockedStories.length} 張` }
+          { label: "✨ 解鎖聯動故事卡（一般 #101–120 +20 / 珍藏 #121–128 +50）", pts: `${state.unlockedStories.length}/28`, done: state.unlockedStories.length >= 28, status: `已解鎖 ${state.unlockedStories.length} 張` },
+          { label: "🔥 柴火連續打卡：每連續不斷登入滿 7 天送 +20 顆金平糖（中斷需重新計算）。", pts: "+20 顆", done: (state.growth?.streakDays || 0) >= 7 && (state.growth?.streakDays || 0) % 7 === 0, status: (() => { const cs = typeof calcCurrentStreakFromDates === "function" ? calcCurrentStreakFromDates(state.loginHistoryDates || []) : (state.growth?.streakDays || 0); const m7 = cs === 0 ? 0 : (cs % 7 || 7); return `${m7} / 7 天`; })() },
+          { label: "👑 累積生火大獎：歷史累積登入滿 30 天（不需連續）額外送 +100 顆金平糖 ＋ 免費觸發 1 次魔法抽卡！", pts: "+100 顆+1抽", done: (state.loginHistoryDates || []).length >= 30 && (state.loginHistoryDates || []).length % 30 === 0, status: (() => { const tl = (state.loginHistoryDates || []).length; const n30 = Math.max(30, Math.ceil((tl + 1) / 30) * 30); return `${tl} / ${n30} 天`; })() }
         ];
         box.innerHTML = rows.map(row => `
           <div class="candy-guide-row ${row.done ? "done" : ""}">
@@ -5910,10 +6001,10 @@ Words: ${listStr}`
       let syncLastFailedStep = 0;
 
       const SYNC_STEP_LABELS = {
-        1: "1/4 今日 6 個實用單字與 3 句例句",
-        2: "2/4 兩篇生動日常短文與離線片語／句型分析庫",
-        3: "3/4 今日動態生活文法例句",
-        4: "4/4 今日兩輪作文挑戰預存題組"
+        1: "1/5 今日 6 個實用單字與 3 句例句",
+        2: "2/5 兩篇生動日常短文與離線片語／句型分析庫",
+        3: "3/5 今日動態生活文法例句",
+        4: "4/5 今日兩輪作文挑戰預存題組"
       };
 
       function stopSyncHeartbeat() {
@@ -6296,7 +6387,7 @@ Return ONLY valid JSON:
           cfgBtn.disabled = true;
           cfgBtn.classList.remove("sync-pending", "sync-done");
           cfgBtn.classList.add("sync-running");
-          cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（1/4 執行中...）`;
+          cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（1/5 執行中...）`;
         }
         renderSettingsSyncBox("running", "正在連線生成今日素材，請保持 VPN 開啟...");
 
@@ -6314,7 +6405,7 @@ Return ONLY valid JSON:
         if (fill) fill.style.width = `${initialDone * 25}%`;
 
         try {
-          // Step 1/4: Vocab + 3 natural sentences per word (checkpoint saved immediately)
+          // Step 1/5: Vocab + 3 natural sentences per word (checkpoint saved immediately)
           currentStep = 1;
           if (!stepStates[1]) {
             setSyncStageUI(1, "active", "生成中...");
@@ -6338,10 +6429,10 @@ Return ONLY valid JSON:
           setSyncStageUI(1, "done", "✅ 已完成");
           if (fill) fill.style.width = "25%";
 
-          // Step 2/4: 2 lively daily reading stories + sentences & chunks (checkpoint saved immediately)
+          // Step 2/5: 2 lively daily reading stories + sentences & chunks (checkpoint saved immediately)
           currentStep = 2;
           if (!stepStates[2]) {
-            if (cfgBtn) cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（2/4 執行中...）`;
+            if (cfgBtn) cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（2/5 執行中...）`;
             setSyncStageUI(2, "active", "寫作中...");
             await generateDailyReadingStories();
             renderReadingArticle();
@@ -6351,10 +6442,10 @@ Return ONLY valid JSON:
           setSyncStageUI(2, "done", "✅ 已完成");
           if (fill) fill.style.width = "50%";
 
-          // Step 3/4: 4 dynamic everyday grammar examples (checkpoint saved immediately)
+          // Step 3/5: 4 dynamic everyday grammar examples (checkpoint saved immediately)
           currentStep = 3;
           if (!stepStates[3]) {
-            if (cfgBtn) cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（3/4 執行中...）`;
+            if (cfgBtn) cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（3/5 執行中...）`;
             setSyncStageUI(3, "active", "生成中...");
             await generateDailyDynamicGrammar();
             renderGrammar();
@@ -6363,10 +6454,10 @@ Return ONLY valid JSON:
           setSyncStageUI(3, "done", "✅ 已完成");
           if (fill) fill.style.width = "75%";
 
-          // Step 4/4: Round 1 & Round 2 non-repeating writing presets (checkpoint saved immediately)
+          // Step 4/5: Round 1 & Round 2 non-repeating writing presets (checkpoint saved immediately)
           currentStep = 4;
           if (!stepStates[4]) {
-            if (cfgBtn) cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（4/4 執行中...）`;
+            if (cfgBtn) cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（4/5 執行中...）`;
             setSyncStageUI(4, "active", "出題中...");
             await preGenerateBothWritingRounds();
             stepStates[4] = true;
@@ -6609,14 +6700,17 @@ Return ONLY valid JSON:
         let hist = [];
         try { hist = JSON.parse(storageGet("loginHistoryDates") || "[]"); } catch { hist = []; }
         if (!Array.isArray(hist)) hist = [];
-        if (!hist.length) {
-          const seedCount = Math.max(state.growth?.streakDays || 0, 3);
+        const legacySeed = Math.max(state.growth?.streakDays || 0, days || 0);
+        if (!hist.length || (hist.length <= 1 && legacySeed > 1)) {
+          const seedCount = Math.max(legacySeed, 3);
+          const histSet = new Set(hist);
           const now = new Date();
           for (let i = seedCount - 1; i >= 0; i--) {
             const dt = new Date(now);
             dt.setDate(now.getDate() - i);
-            hist.push(formatLocalDate(dt));
+            histSet.add(formatLocalDate(dt));
           }
+          hist = Array.from(histSet).sort();
         }
         if (!hist.includes(liveToday)) hist.push(liveToday);
         hist = Array.from(new Set(hist)).sort();
@@ -6628,6 +6722,64 @@ Return ONLY valid JSON:
         if ($("growth-tree-badge")) $("growth-tree-badge").textContent = stInfo.shortBadge;
         const streakVal = calcCurrentStreakFromDates(hist);
         if ($("growth-streak-text")) $("growth-streak-text").textContent = `🔥 連續學習 ${streakVal} 天`;
+        checkStreakMilestones(streakVal, hist.length, liveToday);
+      }
+
+      function checkStreakMilestones(streakVal, totalDays, liveToday) {
+        let claimedDates = [];
+        let claimedLegacy7 = [];
+        let claimedTotal = [];
+        let claimedLegacy30 = [];
+        try { claimedDates = JSON.parse(storageGet("claimedStreakDates") || "[]"); } catch { claimedDates = []; }
+        try { claimedLegacy7 = JSON.parse(storageGet("claimedStreakRewards") || "[]"); } catch { claimedLegacy7 = []; }
+        try { claimedTotal = JSON.parse(storageGet("claimedTotalMilestones") || "[]"); } catch { claimedTotal = []; }
+        try { claimedLegacy30 = JSON.parse(storageGet("claimedTotalDayRewards") || "[]"); } catch { claimedLegacy30 = []; }
+        if (!Array.isArray(claimedDates)) claimedDates = [];
+        if (!Array.isArray(claimedLegacy7)) claimedLegacy7 = [];
+        if (!Array.isArray(claimedTotal)) claimedTotal = [];
+        if (!Array.isArray(claimedLegacy30)) claimedLegacy30 = [];
+
+        // Merge any legacy claimed entries for 30-day cumulative milestones so nothing is double-claimed
+        const mergedTotal = Array.from(new Set([...claimedTotal.map(String), ...claimedLegacy30.map(String)]));
+        state.claimedStreakDates = claimedDates;
+        state.claimedStreakRewards = claimedLegacy7;
+        state.claimedTotalMilestones = mergedTotal;
+        state.claimedTotalDayRewards = mergedTotal;
+
+        // 1. Every consecutive 7 days (streakDays % 7 === 0) -> +20 candies
+        //    Track by date (claimedStreakDates) so breaking a streak and rebuilding to 7 earns it again!
+        if (streakVal >= 7 && streakVal % 7 === 0) {
+          const alreadyToday = claimedDates.includes(liveToday) || claimedLegacy7.includes(`${liveToday}_${streakVal}`);
+          if (!alreadyToday) {
+            claimedDates.push(liveToday);
+            claimedLegacy7.push(`${liveToday}_${streakVal}`);
+            state.claimedStreakDates = claimedDates;
+            state.claimedStreakRewards = claimedLegacy7;
+            storageSet("claimedStreakDates", JSON.stringify(claimedDates));
+            storageSet("claimedStreakRewards", JSON.stringify(claimedLegacy7));
+            awardCandies(20, `🔥 連續 ${streakVal} 天壁爐生火成功！獲得 +20 顆金平糖獎勵！`);
+          }
+        }
+
+        // 2. Cumulative 30, 60, 90... days (no need to be consecutive) -> +100 candies + 1 free gacha pull!
+        const hit30 = Math.floor(totalDays / 30) * 30;
+        if (hit30 >= 30 && !mergedTotal.includes(String(hit30))) {
+          mergedTotal.push(String(hit30));
+          state.claimedTotalMilestones = mergedTotal;
+          state.claimedTotalDayRewards = mergedTotal;
+          storageSet("claimedTotalMilestones", JSON.stringify(mergedTotal));
+          storageSet("claimedTotalDayRewards", JSON.stringify(mergedTotal));
+          awardCandies(100, `🎉 森林小屋累積生火滿 ${hit30} 天大慶典！獲得 +100 顆金平糖 ＋ 免費 1 抽！`);
+          setTimeout(() => {
+            try {
+              if (typeof performGachaDraw === "function") {
+                performGachaDraw(0, 1);
+              }
+            } catch (e) {
+              console.error("Free milestone gacha error:", e);
+            }
+          }, 900);
+        }
       }
 
       function getBanyanStageInfo(days, withered) {
@@ -6841,9 +6993,24 @@ Return ONLY valid JSON:
         const monthPrefix = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}`;
         const monthCount = dates.filter(d => d.startsWith(monthPrefix)).length;
 
-        $("cal-stat-streak").textContent = `${calcCurrentStreakFromDates(dates)} 天`;
+        const curStreak = calcCurrentStreakFromDates(dates);
+        const totalLogged = dates.length;
+        $("cal-stat-streak").textContent = `${curStreak} 天`;
         $("cal-stat-best").textContent = `${calcBestStreakFromDates(dates)} 天`;
         $("cal-stat-month").textContent = `${monthCount} 天`;
+        const mod7 = curStreak === 0 ? 0 : (curStreak % 7 || 7);
+        if ($("cal-m7-text")) {
+          $("cal-m7-text").textContent = (curStreak >= 7 && curStreak % 7 === 0)
+            ? `🔥 目前連續：7 / 7 天（已達 ${curStreak} 天，得 +20 🍬！）`
+            : `目前連續：${mod7} / 7 天（連滿 7 天得 +20 🍬，中斷重計）`;
+        }
+        if ($("cal-m7-fill")) $("cal-m7-fill").style.width = `${Math.round((mod7 / 7) * 100)}%`;
+        const next30 = Math.max(30, Math.ceil((totalLogged + 1) / 30) * 30);
+        const mod30 = totalLogged > 0 && totalLogged % 30 === 0 ? next30 : totalLogged;
+        if ($("cal-m30-text")) {
+          $("cal-m30-text").textContent = `歷史累積：${totalLogged} / ${next30} 天（不需連續，滿 ${next30} 天送 +100 🍬 + 免費 1 抽 🎁）`;
+        }
+        if ($("cal-m30-fill")) $("cal-m30-fill").style.width = `${Math.min(100, Math.round((mod30 / next30) * 100))}%`;
         $("cal-month-title").textContent = `${calViewYear} 年 ${calViewMonth + 1} 月`;
 
         const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
@@ -7097,7 +7264,19 @@ Return ONLY valid JSON:
       }
 
       window.switchAnalysisStory = function(idx) {
-        state.activeAnalysisIdx = (idx === 1) ? 1 : 0;
+        const targetIdx = (idx === 1) ? 1 : 0;
+        const curIdx = (state.activeAnalysisIdx === 1) ? 1 : 0;
+        if (targetIdx !== curIdx) {
+          stopSpeech();
+          state.activeAnalysisIdx = targetIdx;
+          state.activeReadingIdx = targetIdx;
+          switchTab("reading", true);
+          if (typeof window.switchArticle === "function") {
+            window.switchArticle(targetIdx);
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
         renderReadingAnalysis();
       };
 
@@ -7118,8 +7297,14 @@ Return ONLY valid JSON:
         const idx = (state.activeAnalysisIdx === 1) ? 1 : 0;
         const story = stories[idx] || stories[0];
 
-        if ($("an-tab-0")) $("an-tab-0").classList.toggle("active", idx === 0);
-        if ($("an-tab-1")) $("an-tab-1").classList.toggle("active", idx === 1);
+        if ($("an-tab-0")) {
+          $("an-tab-0").classList.toggle("active", idx === 0);
+          $("an-tab-0").textContent = idx === 0 ? "☕ 短文 1 分析" : "⬅ ☕ 短文 1（內文）";
+        }
+        if ($("an-tab-1")) {
+          $("an-tab-1").classList.toggle("active", idx === 1);
+          $("an-tab-1").textContent = idx === 1 ? "🌿 短文 2 分析" : "🌿 短文 2（內文）➔";
+        }
         if ($("an-story-title-bar")) {
           $("an-story-title-bar").textContent = `${story.tag || "📖"} ${story.title_en}｜${story.title_zh}`;
         }
@@ -7746,8 +7931,8 @@ Return ONLY valid JSON:
         const words = (state.lesson.vocab || [])
           .map(v => (v.word || "").trim().toLowerCase())
           .filter(Boolean);
-        const mdConverted = escapeHtml(String(sentence || "")).replace(/\*\*([^*]+)\*\*/g, '<span class="highlight-word">$1</span>').replace(/\*\*/g, "");
-        if (!words.length || mdConverted.includes('class="highlight-word"')) return mdConverted;
+        const mdConverted = escapeHtml(String(sentence || "")).replace(/\*\*(.*?)\*\*/g, '<span style="background:#fef08a; padding:2px 6px; border-radius:6px; font-weight:700; color:#854d0e;">$1</span>').replace(/\*\*/g, "");
+        if (!words.length || mdConverted.includes('background:#fef08a')) return mdConverted;
         const escaped = mdConverted;
         const parts = escaped.split(/(\s+)/);
         return parts.map(tok => {
@@ -8187,9 +8372,8 @@ Return ONLY valid JSON:
         const _prevEx = exclusions || state.writing?.usedExclusions || { topics: [], step1Words: [], step2Topics: [], step2Words: [] };
         const _targetRound = roundNum || _prevRound;
         const _targetDone = completedCount !== null ? completedCount : _prevDone;
-        const btn = $("btn-writing-new-topic");
-        btn.disabled = true;
-        btn.textContent = "出題中...";
+        const btn = $("btn-bottom-new-topic");
+        if (btn) { btn.disabled = true; btn.textContent = "出題中..."; }
         const weekWords = (state.learnedVocab.length >= 2 ? state.learnedVocab.slice(-12) : state.lesson.vocab || [])
           .map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
         const todayWords = (state.lesson.vocab || DEFAULT_LESSON.vocab).slice(0, 3)
@@ -8197,11 +8381,13 @@ Return ONLY valid JSON:
 
         if (!state.apiKey) {
           state.writing = createDefaultWritingData();
+          state.writing.round = _targetRound;
+          state.writing.completedRoundsToday = _targetDone;
+          state.writing.usedExclusions = _prevEx;
           state.writingStep = 1;
           saveWritingState();
-          renderWritingStation();
-          btn.disabled = false;
-          btn.textContent = "🔄 換新題目";
+          setWritingStep(1);
+          updateBottomNewTopicButton();
           showToast("已重新整理今日預設練習題 🌿");
           return;
         }
@@ -8250,8 +8436,7 @@ Return ONLY valid JSON:
         } catch (err) {
           showToast("暫時無法產生新題目，已保留目前題目。");
         } finally {
-          btn.disabled = false;
-          btn.textContent = "🔄 換新題目";
+          updateBottomNewTopicButton();
         }
       }
 
@@ -8442,6 +8627,62 @@ Return ONLY valid JSON:
         });
       }
 
+      function updateBottomNewTopicButton() {
+        const btn = $("btn-bottom-new-topic");
+        if (!btn) return;
+        const w = state.writing;
+        const today = formatLocalDate(new Date());
+        const claimedDate = storageGet("writingRerollClaimedDate") || "";
+        const step1Done = !!(w && Array.isArray(w.step1) && w.step1.length && w.step1.every(q => q && q.done));
+        const step2Done = !!(w && w.step2 && w.step2.done);
+        const step3Done = !!(w && w.step3 && w.step3.done);
+
+        if (claimedDate === today) {
+          btn.disabled = true;
+          btn.textContent = "✅ 今日已完成換題與首通抽卡（明天再來）";
+        } else if (step1Done && step2Done && step3Done) {
+          btn.disabled = false;
+          btn.textContent = "🔄 再挑戰一題（換新題目 · 🎁 送 1 抽）";
+        } else {
+          btn.disabled = true;
+          btn.textContent = "🔒 完成 Step 1–3 提交後解鎖換新題目";
+        }
+      }
+
+      function handleBottomNewTopicClick() {
+        const w = state.writing;
+        const today = formatLocalDate(new Date());
+        const claimedDate = storageGet("writingRerollClaimedDate") || "";
+        if (claimedDate === today) {
+          return;
+        }
+        const step1Done = !!(w && Array.isArray(w.step1) && w.step1.length && w.step1.every(q => q && q.done));
+        const step2Done = !!(w && w.step2 && w.step2.done);
+        const step3Done = !!(w && w.step3 && w.step3.done);
+        if (!(step1Done && step2Done && step3Done)) {
+          return;
+        }
+        // Record daily claim immediately so double-clicks cannot trigger twice
+        storageSet("writingRerollClaimedDate", today);
+        updateBottomNewTopicButton();
+
+        // 1. Trigger 1 free gacha draw (no candy cost) with animation & 28-story unlock check
+        try {
+          if (typeof performGachaDraw === "function") {
+            performGachaDraw(0, 1);
+          }
+        } catch (e) {
+          console.error("Writing reroll free gacha error:", e);
+        }
+
+        // 2. Load a brand-new topic set, clear Step 1-3 inputs, and switch to Round 2
+        if (typeof startNextWritingRound === "function") {
+          startNextWritingRound();
+        } else {
+          generateNewWritingTopic(true, null, 2, Math.max(w.completedRoundsToday || 0, 1));
+        }
+      }
+
       function renderWritingStation() {
         const w = state.writing;
         if (!w) return;
@@ -8452,10 +8693,6 @@ Return ONLY valid JSON:
             ? `今日進度：${doneNow} / 2 次 · 第 ${rNow} 回合（可領糖）`
             : `今日進度：2 / 2 次已完成 · 第 ${rNow} 回合（純練習）`;
         }
-        if ($("btn-w-round2")) {
-          $("btn-w-round2").style.display = (w.completedRoundsToday === 1) ? "inline-flex" : "none";
-        }
-        if ($("btn-w-round2")) $("btn-w-round2").style.display = (w.completedRoundsToday === 1) ? "inline-flex" : "none";
         $("writing-weekly-topic").textContent = w.topic || "我的日常小確幸";
 
         // Update stepper done badges
@@ -8464,6 +8701,7 @@ Return ONLY valid JSON:
         $("wstep-btn-2").classList.toggle("done", !!w.step2.done);
         $("wstep-btn-3").classList.toggle("done", !!w.step3.done);
         $("wstep-btn-4").classList.toggle("done", !!w.step3.done);
+        updateBottomNewTopicButton();
 
         // Render Step 1
         const s1Box = $("w-step1-list");
@@ -9332,6 +9570,7 @@ Student draft: "${text}"`
         const colUnlocked = colList.filter(s => unlockedSet.has(s.id)).length;
 
         if ($("story-unlocked-count")) $("story-unlocked-count").textContent = String(linkUnlocked + colUnlocked);
+        if ($("story-total-count")) $("story-total-count").textContent = String((state.storiesCatalog || BUILTIN_STORIES || []).length);
         if ($("story-link-count")) $("story-link-count").textContent = `${linkUnlocked} / ${linkList.length}`;
         if ($("story-collector-count")) $("story-collector-count").textContent = `${colUnlocked} / ${colList.length}`;
 
@@ -9574,6 +9813,7 @@ Student draft: "${text}"`
         renderChatSetup();
       }
 
+      window.switchTab = switchTab;
       function switchTab(tab, scrollTop = false) {
         const homeEl = $("home-dashboard-view");
         if (homeEl) homeEl.classList.add("is-hidden");
@@ -9738,6 +9978,8 @@ Student draft: "${text}"`
             treeGrowthDays: state.treeGrowthDays,
             lastTreeVisitDate: state.lastTreeVisitDate,
             loginHistoryDates: state.loginHistoryDates,
+            claimedStreakRewards: state.claimedStreakRewards || [],
+            claimedTotalDayRewards: state.claimedTotalDayRewards || [],
             vocab_slot_claims: state.vocabSlotClaims,
             last_daily_sync_date: state.lastDailySyncDate,
             used_quiz_sentences: state.usedQuizSentencesByWord,
@@ -9810,6 +10052,26 @@ Student draft: "${text}"`
             if (d.multi_sentences && typeof d.multi_sentences === "object") {
               state.multiSentences = d.multi_sentences;
               storageSet(STORAGE_KEYS.MULTI_SENTENCES, JSON.stringify(state.multiSentences));
+            }
+            if (Array.isArray(d.claimedStreakRewards)) {
+              state.claimedStreakRewards = d.claimedStreakRewards;
+              storageSet("claimedStreakRewards", JSON.stringify(d.claimedStreakRewards));
+            }
+            if (Array.isArray(d.claimedTotalDayRewards)) {
+              state.claimedTotalDayRewards = d.claimedTotalDayRewards;
+              storageSet("claimedTotalDayRewards", JSON.stringify(d.claimedTotalDayRewards));
+            }
+            if (Array.isArray(d.loginHistoryDates)) {
+              state.loginHistoryDates = d.loginHistoryDates;
+              storageSet("loginHistoryDates", JSON.stringify(d.loginHistoryDates));
+            }
+            if (d.treeGrowthDays) {
+              state.treeGrowthDays = parseInt(d.treeGrowthDays, 10) || 3;
+              storageSet("treeGrowthDays", String(state.treeGrowthDays));
+            }
+            if (d.lastTreeVisitDate) {
+              state.lastTreeVisitDate = d.lastTreeVisitDate;
+              storageSet("lastTreeVisitDate", d.lastTreeVisitDate);
             }
             if (Array.isArray(d.writing_reports_history)) {
               state.writingReports = d.writing_reports_history;
@@ -9904,8 +10166,7 @@ Student draft: "${text}"`
             setWritingStep(Number(btn.getAttribute("data-wstep")));
           });
         });
-        $("btn-writing-new-topic").addEventListener("click", generateNewWritingTopic);
-        $("btn-w-retry-new").addEventListener("click", generateNewWritingTopic);
+        if ($("btn-bottom-new-topic")) $("btn-bottom-new-topic").addEventListener("click", handleBottomNewTopicClick);
         $("btn-w-check-step1").addEventListener("click", checkStep1);
         $("btn-w-to-step2").addEventListener("click", () => setWritingStep(2));
         $("btn-w-check-step2").addEventListener("click", checkStep2);
@@ -9931,7 +10192,7 @@ Student draft: "${text}"`
             saveWritingState();
           }
         });
-        $("btn-dup-exchange").addEventListener("click", exchangeDuplicatesForNewCard);
+        if ($("btn-dup-exchange")) $("btn-dup-exchange").addEventListener("click", exchangeDuplicatesForNewCard);
 
         // V4 Bindings: Gallery Tabs & Writing History Modal
         document.querySelectorAll("[data-gtab]").forEach(btn => {
@@ -9953,9 +10214,6 @@ Student draft: "${text}"`
         }
         if ($("btn-w-copy-report")) {
           $("btn-w-copy-report").addEventListener("click", copyCurrentWritingReport);
-        }
-        if ($("btn-w-round2")) {
-          $("btn-w-round2").addEventListener("click", startNextWritingRound);
         }
         if ($("btn-close-writing-history")) {
           $("btn-close-writing-history").addEventListener("click", () => $("writing-history-modal").classList.remove("show"));
