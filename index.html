@@ -3369,8 +3369,8 @@
         </div>
 
         <div class="story-tab-bar" role="tablist" aria-label="短文切換">
-          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0">☕ 短文 1：生活趣事</button>
-          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1">🌿 短文 2：趣味見聞／微故事</button>
+          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0" onclick="window.switchArticle(0)">☕ 短文 1：生活趣事</button>
+          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1" onclick="window.switchArticle(1)">🌿 短文 2：趣味見聞／微故事</button>
         </div>
         <div id="rd-story-title-bar" style="font-size:0.96rem;font-weight:700;color:var(--forest-dark);margin-bottom:6px;"></div>
         <div class="phrase-sweep-hint">👆 手機小技巧：按住單字橫向滑動 2 個字以上，放開立刻顯示離線片語與整句翻譯！</div>
@@ -3727,20 +3727,20 @@
   <div class="overlay" id="vpn-sync-modal" role="dialog" aria-modal="true" aria-labelledby="vpn-sync-title">
     <div class="modal-card" style="max-width:480px;text-align:center;">
       <div style="font-size:2rem;margin-bottom:4px;">🌿</div>
-      <h2 class="modal-title" id="vpn-sync-title" style="justify-content:center;margin-bottom:6px;">🌿 早安！今日首次學習準備</h2>
+      <h2 class="modal-title" id="vpn-sync-title" style="justify-content:center;margin-bottom:6px;">🌿 今日課程自動準備中</h2>
       <p style="font-size:0.86rem;line-height:1.6;color:var(--ink-muted);margin:0 0 10px;">
         請先開啟一次 VPN 連線，點擊下方按鈕自動生成今日所有單字自然多例句、8 時段挑戰題庫與兩輪作文題目。完成後即可關閉 VPN，全天輕鬆離線練習！
       </p>
       <div class="sync-bar-track"><div class="sync-bar-fill" id="sync-bar-fill"></div></div>
       <div class="sync-stage-list">
-        <div class="sync-stage-item" id="sync-stage-1"><span>1/4 確保今日單字庫就緒</span><span id="sync-stage-1-st">待機</span></div>
-        <div class="sync-stage-item" id="sync-stage-2"><span>2/4 批次擴充單字自然多例句（每字 3 句）</span><span id="sync-stage-2-st">待機</span></div>
-        <div class="sync-stage-item" id="sync-stage-3"><span>3/4 生成 2 篇生動短文與離線意群解析</span><span id="sync-stage-3-st">待機</span></div>
-        <div class="sync-stage-item" id="sync-stage-4"><span>4/4 預生成今日第 1 & 2 輪不重複作文題組</span><span id="sync-stage-4-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-1"><span>1/4 今日 6 個實用單字＋每字 3 句自然例句</span><span id="sync-stage-1-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-2"><span>2/4 今日 2 篇生動短文＋逐句與片語快取</span><span id="sync-stage-2-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-3"><span>3/4 今日 4 句動態生活文法例句</span><span id="sync-stage-3-st">待機</span></div>
+        <div class="sync-stage-item" id="sync-stage-4"><span>4/4 今日第 1 & 2 輪不重複作文題組</span><span id="sync-stage-4-st">待機</span></div>
       </div>
       <div id="sync-error-box" style="display:none;font-size:0.8rem;font-weight:700;color:#8A2C22;background:#FBE9E5;border:1px solid #DF968B;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
       <div class="modal-actions" style="justify-content:center;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-primary" id="btn-run-daily-sync">已開啟 VPN，立即一鍵生成 ✨</button>
+        <button type="button" class="btn-primary" id="btn-run-daily-sync">已開啟 VPN，立即自動補齊全部課文 ✨</button>
         <button type="button" class="btn-ghost" id="btn-skip-daily-sync">稍後再說（先進入離線模式）</button>
       </div>
     </div>
@@ -5147,8 +5147,11 @@ Constraints:
           });
         }
         // Auto-open Daily VPN Sync modal once per day on first open
-        if (state.lastDailySyncDate !== state.today && storageGet("ghibli_vpn_dismissed_date") !== state.today && state.apiKey) {
-          setTimeout(() => { $("vpn-sync-modal").classList.add("show"); }, 650);
+        if (state.apiKey && !getDailyReadinessStatus().allReady && storageGet("ghibli_vpn_dismissed_date") !== state.today) {
+          setTimeout(() => {
+            $("vpn-sync-modal").classList.add("show");
+            runDailyVpnSync(false);
+          }, 500);
         }
 
 
@@ -5386,6 +5389,94 @@ Words: ${listStr}`
       }
 
 
+
+      // Global explicit article switcher (works reliably on every click)
+      window.switchArticle = function(idx) {
+        const target = Number(idx) === 1 ? 1 : 0;
+        state.activeReadingIdx = target;
+        const t0 = $("rd-tab-0"), t1 = $("rd-tab-1");
+        if (t0) t0.classList.toggle("active", target === 0);
+        if (t1) t1.classList.toggle("active", target === 1);
+        $("offline-phrase-panel")?.classList.remove("show");
+        $("lookup-panel")?.classList.remove("show");
+        if (typeof clearSweepHighlights === "function") clearSweepHighlights();
+        if (typeof renderReadingArticle === "function") renderReadingArticle();
+      };
+
+      const DYNAMIC_GRAMMAR_PREFIX = "ghibli_dynamic_grammar_";
+
+      function getDailyReadinessStatus() {
+        const liveToday = formatLocalDate(new Date());
+        // 1. Check vocab ready (AI-generated, non-default fallback set, >= 3 sentences each)
+        const defSet = new Set(["delicious", "crowded", "convenient", "explore", "peaceful", "memory"]);
+        const vArr = state.lesson?.vocab || [];
+        const isDefaultVocab = vArr.length === 6 && vArr.every(v => defSet.has(String(v?.word || "").toLowerCase()));
+        const allHave3Ex = vArr.length >= 4 && vArr.every(v => {
+          try { return getVocabSentences(v).length >= 3; } catch { return false; }
+        });
+        const todayVocabReady = !!(state.lessonIsAI && !isDefaultVocab && allHave3Ex);
+
+        // 2. Check reading ready (2 AI stories stored for today, not default fallback)
+        const cachedRd = (() => {
+          try {
+            const r = JSON.parse(storageGet(STORAGE_KEYS.READING_STORIES_PREFIX + liveToday) || "null");
+            return Array.isArray(r) ? r : null;
+          } catch { return null; }
+        })();
+        const todayReadingReady = !!(cachedRd && cachedRd.length >= 2 && cachedRd[0]?.sentences?.length && cachedRd[1]?.sentences?.length);
+
+        // 3. Check dynamic grammar ready (4 fresh examples generated today)
+        const cachedGr = (() => {
+          try {
+            const g = JSON.parse(storageGet(DYNAMIC_GRAMMAR_PREFIX + liveToday) || "null");
+            return Array.isArray(g) ? g : null;
+          } catch { return null; }
+        })();
+        const todayGrammarReady = !!(cachedGr && cachedGr.length >= 4);
+
+        // 4. Check writing presets ready (Round 1 + Round 2)
+        const cachedWr = (() => {
+          try {
+            const w = JSON.parse(storageGet(STORAGE_KEYS.WRITING_PRESETS_PREFIX + liveToday) || "null");
+            return w && w.round1 && w.round2 ? w : null;
+          } catch { return null; }
+        })();
+        const todayWritingReady = !!cachedWr;
+
+        return {
+          todayVocabReady,
+          todayReadingReady,
+          todayGrammarReady,
+          todayWritingReady,
+          allReady: todayVocabReady && todayReadingReady && todayGrammarReady && todayWritingReady
+        };
+      }
+
+      async function generateDailyDynamicGrammar() {
+        const liveToday = formatLocalDate(new Date());
+        const vocabStr = (state.lesson.vocab || []).map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
+        const data = await callGemini({
+          contents: [{
+            role: "user",
+            parts: [{
+              text: `Create 4 natural everyday English grammar example sentences (CEFR A2-B1) using today's words: ${vocabStr}. Focus on practical daily habits/routines (every morning, every evening, always, usually). Return ONLY valid JSON:
+{"examples": [{"marker": "every evening", "en": "...", "zh": "自然繁體中文", "tip": "一句白話文法重點"}]}
+Provide exactly 4 items.`
+            }]
+          }],
+          generationConfig: { temperature: 0.65, responseMimeType: "application/json" }
+        }, 18000);
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+        const parsed = safeParseJSON(raw);
+        if (parsed && Array.isArray(parsed.examples) && parsed.examples.length >= 2) {
+          const list = parsed.examples.slice(0, 4);
+          storageSet(DYNAMIC_GRAMMAR_PREFIX + liveToday, JSON.stringify(list));
+          state.dynamicGrammar = list;
+          return list;
+        }
+        throw new Error("動態文法例句格式不完整");
+      }
+
       function updateDailySyncStatusButton() {
         const btn = $("btn-daily-sync");
         if (!btn) return; // Removed from top bar to preserve full brand title width
@@ -5506,7 +5597,7 @@ Return ONLY valid JSON:
         throw new Error("作文預生成格式不完整");
       }
 
-      async function runDailyVpnSync() {
+      async function runDailyVpnSync(forceAll = false) {
         const btn = $("btn-run-daily-sync");
         const skipBtn = $("btn-skip-daily-sync");
         const errBox = $("sync-error-box");
@@ -5519,60 +5610,70 @@ Return ONLY valid JSON:
           return;
         }
 
+        const st = getDailyReadinessStatus();
         btn.disabled = true;
         skipBtn.disabled = true;
-        setSyncStageUI(1, "active", "進行中...");
-        setSyncStageUI(2, "", "待機");
-        setSyncStageUI(3, "", "待機");
-        fill.style.width = "18%";
 
         try {
-          // Stage 1/4: Ensure today's lesson vocab is ready
-          if (!state.lessonIsAI) {
-            await generateDailyLesson(false);
+          // Step 1/4 (25%): Vocab + 3 natural sentences per word
+          if (forceAll || !st.todayVocabReady) {
+            setSyncStageUI(1, "active", "生成中...");
+            fill.style.width = "10%";
+            if (forceAll || !state.lessonIsAI) {
+              await generateDailyLesson(false);
+            }
+            const weakItems = state.learnedVocab.filter(v => state.weakVocab.includes(String(v.word || "").toLowerCase()));
+            await batchExpandSentencesForWords([...(state.lesson.vocab || []), ...weakItems.slice(0, 6)]);
           }
           setSyncStageUI(1, "done", "✅ 完成");
-          fill.style.width = "28%";
+          fill.style.width = "25%";
 
-          // Stage 2/4: Batch expand natural multi-sentences
-          setSyncStageUI(2, "active", "擴充中...");
-          const weakItems = state.learnedVocab.filter(v => state.weakVocab.includes(String(v.word || "").toLowerCase()));
-          await batchExpandSentencesForWords([...(state.lesson.vocab || []), ...weakItems.slice(0, 6)]);
-          renderVocabCards();
+          // Step 2/4 (50%): 2 lively daily reading stories + sentences & chunks
+          if (forceAll || !st.todayReadingReady) {
+            setSyncStageUI(2, "active", "寫作中...");
+            await generateDailyReadingStories();
+          }
           setSyncStageUI(2, "done", "✅ 完成");
-          fill.style.width = "54%";
+          fill.style.width = "50%";
 
-          // Stage 3/4: Generate 2 lively daily reading stories + offline sentences/chunks
-          setSyncStageUI(3, "active", "寫作中...");
-          await generateDailyReadingStories();
+          // Step 3/4 (75%): 4 dynamic everyday grammar examples
+          if (forceAll || !st.todayGrammarReady) {
+            setSyncStageUI(3, "active", "生成中...");
+            await generateDailyDynamicGrammar();
+          }
           setSyncStageUI(3, "done", "✅ 完成");
-          fill.style.width = "78%";
+          fill.style.width = "75%";
 
-          // Stage 4/4: Pre-generate Round 1 & Round 2 non-repeating writing prompts
-          setSyncStageUI(4, "active", "出題中...");
-          await preGenerateBothWritingRounds();
+          // Step 4/4 (100%): Round 1 & Round 2 non-repeating writing presets
+          if (forceAll || !st.todayWritingReady) {
+            setSyncStageUI(4, "active", "出題中...");
+            await preGenerateBothWritingRounds();
+          }
           setSyncStageUI(4, "done", "✅ 完成");
           fill.style.width = "100%";
 
-          state.lastDailySyncDate = state.today;
-          storageSet(STORAGE_KEYS.LAST_DAILY_SYNC, state.today);
+          const liveToday = formatLocalDate(new Date());
+          state.lastDailySyncDate = liveToday;
+          storageSet(STORAGE_KEYS.LAST_DAILY_SYNC, liveToday);
+
+          // Force immediate refresh of ALL screens (no manual reload needed!)
+          renderAll(true);
+          renderReadingArticle();
+          if ($("rd-ai-gen-bar")) $("rd-ai-gen-bar").style.display = "none";
           updateDailySyncStatusButton();
           updateSettingsSyncButton();
-          showToast("✅ 今日所有學習素材已儲存至本機！現在可以放心關閉 VPN 囉！", 4500);
+
+          showToast("✅ 今日素材已就緒，可關閉 VPN 囉！", 4000);
           setTimeout(() => { $("vpn-sync-modal").classList.remove("show"); }, 900);
         } catch (err) {
           errBox.style.display = "block";
           errBox.textContent = `⚠️ 連線失敗，請確認 VPN 是否已開啟，然後再試一次（${err?.message || "網路逾時"}）`;
-          btn.textContent = "🔄 重新嘗試一鍵生成";
-          if (fill.style.width === "18%") setSyncStageUI(1, "err", "失敗");
-          else if (fill.style.width === "38%") setSyncStageUI(2, "err", "失敗");
-          else setSyncStageUI(3, "err", "失敗");
+          btn.textContent = "已開啟 VPN，立即自動補齊全部課文 ✨";
         } finally {
           btn.disabled = false;
           skipBtn.disabled = false;
         }
       }
-
 
       const COMMON_PHRASE_DICT = {
         "a cup of": { meaning: "一杯…", note: "後面可接 tea / coffee / warm milk。" },
@@ -5740,7 +5841,7 @@ Return ONLY valid JSON:
         if (parsed && Array.isArray(parsed.stories) && parsed.stories.length >= 2) {
           state.readingStories = [
             normalizeReadingStory(parsed.stories[0], DEFAULT_READING_STORIES[0]),
-            normalizeReadingStory(parsed.stories[1], DEFAULT_READING_STORIES[1])
+            normalizeReadingStory(parsed.stories[1] || DEFAULT_READING_STORIES[1], DEFAULT_READING_STORIES[1])
           ];
           storageSet(STORAGE_KEYS.READING_STORIES_PREFIX + state.today, JSON.stringify(state.readingStories));
           renderReadingArticle();
@@ -8037,12 +8138,10 @@ Student draft: "${text}"`
       function updateSettingsSyncButton() {
         const btn = $("btn-settings-resync");
         if (!btn) return;
-        const liveToday = formatLocalDate(new Date());
-        const syncedDate = storageGet(STORAGE_KEYS.LAST_DAILY_SYNC) || state.lastDailySyncDate || "";
-        const isSyncedToday = syncedDate === liveToday;
-        btn.classList.toggle("sync-done", isSyncedToday);
-        btn.classList.toggle("sync-pending", !isSyncedToday);
-        btn.textContent = isSyncedToday ? "✅ 已同步 AI 素材" : "🔄 同步 AI 素材";
+        const ready = getDailyReadinessStatus().allReady;
+        btn.classList.toggle("sync-done", ready);
+        btn.classList.toggle("sync-pending", !ready);
+        btn.textContent = ready ? "✅ 已同步 AI 素材" : "🔄 同步 AI 素材";
       }
 
       function openApiModal() {
