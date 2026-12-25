@@ -3121,6 +3121,241 @@
     .error-point-item .ep-fix { color: var(--forest-dark); font-weight: 700; margin-top: 2px; }
 
 
+    /* === V20: Minimalist Home Dashboard, 8-Stage Tree Garden & Campfire Calendar === */
+    #home-dashboard-view {
+      padding-top: 14px;
+      padding-bottom: 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    #home-dashboard-view.is-hidden { display: none !important; }
+    .brand-home-link {
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-home-link:active { opacity: 0.8; }
+    .clickable-badge {
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+    .clickable-badge:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 3px 10px rgba(74, 124, 89, 0.18);
+    }
+    .tree-garden-stage {
+      background: linear-gradient(180deg, #E8F4F8 0%, #F4F8EC 62%, #E5E8D5 100%);
+      border: 1px solid rgba(74, 124, 89, 0.22);
+      border-radius: 18px;
+      padding: 16px 12px 10px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .tree-garden-stage.is-withered {
+      background: linear-gradient(180deg, #ECEAE4 0%, #E3DDD3 65%, #D3C8BA 100%);
+    }
+    .tree-svg-wrap {
+      width: 100%;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+    .tree-wood-sign {
+      margin: 12px auto 0;
+      max-width: 420px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #FBF2DF, #F0DFBD);
+      border: 2px solid #C69C6D;
+      color: #5C4022;
+      font-size: 0.84rem;
+      line-height: 1.55;
+      box-shadow: 0 4px 10px rgba(92, 64, 34, 0.12);
+      text-align: left;
+    }
+    .tree-visitor-pills {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+    .tree-visitor-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(255, 253, 248, 0.88);
+      border: 1px solid rgba(74, 124, 89, 0.28);
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+    }
+    .tree-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0;
+    }
+    .tree-stat-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(74, 124, 89, 0.18);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+    .tree-stat-num { font-size: 1.05rem; font-weight: 800; color: var(--forest-dark); }
+    .tree-stat-lbl { font-size: 0.72rem; color: var(--ink-muted); margin-top: 2px; }
+    .tree-progress-track {
+      height: 10px;
+      border-radius: 999px;
+      background: #E7ECE4;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .tree-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6BA292, #4A7C59, #E8B960);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    /* Campfire Streak Calendar */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 10px 0;
+    }
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 5px;
+    }
+    .cal-cell {
+      aspect-ratio: 1 / 1.08;
+      border-radius: 10px;
+      border: 1px solid rgba(74, 124, 89, 0.12);
+      background: #FBF8F1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 2px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+    .cal-cell.is-empty { background: transparent; border-color: transparent; }
+    .cal-cell.is-lit {
+      background: linear-gradient(180deg, #FFF4DC, #FDE3B3);
+      border-color: #E09F3E;
+      color: #7A4408;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(224, 159, 62, 0.22);
+    }
+    .cal-cell.is-missed {
+      background: #ECEBE7;
+      border-color: #D2CFC8;
+      color: #6E6A63;
+    }
+    .cal-cell.is-today {
+      outline: 2px solid var(--forest);
+      outline-offset: -1px;
+    }
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) translateY(0); }
+      50% { transform: scaleY(1.09) translateY(-1px); }
+    }
+    .fire-flame-svg { transform-origin: 50% 85%; animation: flameFlicker 1.5s ease-in-out infinite; }
+    #btn-grade-homework {
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 155, 39, 0.55);
+      background: #FFF4CC;
+      color: #6B4D0C;
+      cursor: pointer;
+    }
+    #btn-grade-homework.graded-all {
+      background: #E3F2E7;
+      border-color: rgba(74, 124, 89, 0.5);
+      color: var(--forest-dark);
+    }
+
+    /* === V19: Writing Golden 4-Part Feedback & Offline Draft Notice === */
+    .w-draft-notice {
+      margin-top: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #F1F3F0;
+      border: 1px solid #CFD6CE;
+      color: #4A524D;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      font-weight: 600;
+    }
+    .w-zero-error-badge {
+      margin-top: 6px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #E8F5EC;
+      border: 1px solid rgba(74, 124, 89, 0.35);
+      color: var(--forest-dark);
+      font-size: 0.81rem;
+      font-weight: 700;
+    }
+    .w-sentence-box {
+      margin-top: 7px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #F7FBF8;
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .w-upgrade-box {
+      margin-top: 7px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #FFF9E6, #EEF6F0);
+      border: 1px solid rgba(212, 155, 39, 0.35);
+      font-size: 0.83rem;
+      line-height: 1.5;
+    }
+    .w-sent-zh {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    #btn-grade-homework {
+      padding: 6px 10px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border-radius: 999px;
+      border: 1px solid rgba(212, 155, 39, 0.5);
+      background: #FFF4CC;
+      color: #6B4D0C;
+      cursor: pointer;
+    }
+    #btn-grade-homework.graded-all {
+      background: #E3F2E7;
+      border-color: rgba(74, 124, 89, 0.45);
+      color: var(--forest-dark);
+    }
+
     /* === V18: Instant Live Sync Banner === */
     .sync-live-banner {
       display: none;
@@ -3335,14 +3570,14 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <div class="brand-logo" aria-hidden="true">
+        <div class="brand-logo brand-home-link" onclick="window.goHome()" title="返回首頁大廳">
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
             <path d="M5 17C5 10.5 9.8 5 19 5C18.4 13.5 13.5 18.2 5 17Z" fill="#E8B960"/>
             <path d="M6.2 16C9.5 12 12.6 9.8 16.5 8" stroke="#386145" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
         <div class="brand-text">
-          <div class="brand-title">Ghibli English Studio</div>
+          <div class="brand-title" style="cursor:pointer;" onclick="window.goHome()" title="返回首頁大廳">Ghibli English Studio</div>
           <div class="brand-sub">
             <span id="today-date-label" style="display:none;"></span><select id="history-date-select" class="history-select" aria-label="切換歷史課程日期" title="切換已保存的歷史課程"></select>
             <span>·</span>
@@ -3353,7 +3588,7 @@
 
       <div class="top-actions">
         <button type="button" id="header-sync-pill" class="pill-idle" title="查看今日 4 大素材同步進度">
-          <span class="pill-icon">🔄</span><span class="pill-text">0/4</span>
+          <span class="pill-icon">🔄</span><span class="pill-text">0/5</span>
         </button>
         <button class="btn-ghost" id="btn-vocab-bank" title="檢視已累積的生字庫">
           <span>📚</span><span class="hide-sm">字庫</span>
@@ -3366,11 +3601,13 @@
   </header>
 
   <main class="container">
+    <!-- V20 Minimalist Home Dashboard View -->
+    <div id="home-dashboard-view">
     <!-- Ghibli Growth Footprint Strip -->
     <div class="growth-strip" id="growth-strip" aria-label="學習成長足跡">
       <div class="growth-left">
-        <span class="growth-badge" id="growth-tree-badge">🌰 種子期</span>
-        <span id="growth-streak-text">🔥 連續學習 0 天</span>
+        <span class="growth-badge clickable-badge" id="growth-tree-badge" onclick="window.openTreeGarden()" title="進入百日古樹養成花園">🌰 種子期</span>
+        <span class="clickable-badge" id="growth-streak-text" onclick="window.openStreakCalendar()" title="查看吉卜力柴火打卡月曆">🔥 連續學習 0 天</span>
       </div>
       <div class="growth-right">
         <div class="lamps-group" aria-label="今日 4 燈打卡">
@@ -3428,9 +3665,10 @@
         <span>✍️</span><span>作文站</span>
       </button>
     </nav>
+    </div><!-- /#home-dashboard-view -->
 
     <!-- SYSTEM 1A: Vocab Cards Page -->
-    <section class="tab-panel active" id="panel-vocab" role="tabpanel" style="padding-bottom:100px;">
+    <section class="tab-panel" id="panel-vocab" role="tabpanel" style="padding-bottom:100px;">
       <div class="section-card">
         <div class="section-head">
           <div>
@@ -3652,6 +3890,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
             <button type="button" class="btn-ghost" id="btn-writing-new-topic" style="padding:6px 10px;font-size:0.75rem;">🔄 換新題目</button>
+            <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3</button>
           </div>
         </div>
 
@@ -3852,6 +4091,56 @@
         </div>
       </div>
     </section>
+    <!-- V20: 8-Stage Hundred-Day Banyan Tree Garden -->
+    <section class="tab-panel" id="panel-tree-garden" role="tabpanel" style="padding-bottom:80px;">
+      <div class="section-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn-ghost" onclick="window.goHome()" style="padding:6px 12px;font-size:0.82rem;font-weight:700;">← 返回主頁</button>
+          <span class="growth-badge" id="tg-stage-pill">階段 2</span>
+        </div>
+        <h2 class="section-title" style="margin-bottom:4px;">🌳 百日古樹養成花園</h2>
+        <p class="section-desc" style="margin-bottom:10px;">每 1–7 天回來學習就繼續成長 +1 天；超過 7 天未回來古樹會枯萎落葉。</p>
+        <div class="tree-stats-grid">
+          <div class="tree-stat-card"><div class="tree-stat-num" id="tg-days-val">3 天</div><div class="tree-stat-lbl">古樹成長天數</div></div>
+          <div class="tree-stat-card"><div class="tree-stat-num" id="tg-next-val">距下階段 4 天</div><div class="tree-stat-lbl">下一階段倒數</div></div>
+          <div class="tree-stat-card"><div class="tree-stat-num" id="tg-stage-name">🌱 破土發芽</div><div class="tree-stat-lbl">目前階段</div></div>
+        </div>
+        <div class="tree-progress-track"><div class="tree-progress-fill" id="tg-progress-fill" style="width:10%;"></div></div>
+        <div style="font-size:0.74rem;color:var(--ink-muted);text-align:right;margin-bottom:10px;" id="tg-progress-label">3 / 100 天</div>
+        <div class="tree-garden-stage" id="tg-garden-stage">
+          <div class="tree-svg-wrap" id="tg-svg-container"></div>
+          <div class="tree-visitor-pills" id="tg-visitor-pills"></div>
+          <div class="tree-wood-sign" id="tg-wood-sign" style="display:none;"></div>
+          <div id="tg-replant-wrap" style="display:none;margin-top:12px;">
+            <button type="button" class="btn-primary" onclick="window.replantTree()">🌱 重新播種</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- V20: Ghibli Campfire Streak Calendar -->
+    <section class="tab-panel" id="panel-streak-calendar" role="tabpanel" style="padding-bottom:80px;">
+      <div class="section-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <button type="button" class="btn-ghost" onclick="window.goHome()" style="padding:6px 12px;font-size:0.82rem;font-weight:700;">← 返回主頁</button>
+        </div>
+        <h2 class="section-title" style="margin-bottom:4px;">🔥 吉卜力柴火打卡月曆</h2>
+        <p class="section-desc" style="margin-bottom:10px;">每天登入都會點亮一簇溫暖柴火！點擊燃燒中的柴火格可查看當日學習紀錄。</p>
+        <div class="tree-stats-grid">
+          <div class="tree-stat-card"><div class="tree-stat-num" id="cal-stat-streak">0 天</div><div class="tree-stat-lbl">目前連燒天數</div></div>
+          <div class="tree-stat-card"><div class="tree-stat-num" id="cal-stat-best">0 天</div><div class="tree-stat-lbl">歷史最長紀錄</div></div>
+          <div class="tree-stat-card"><div class="tree-stat-num" id="cal-stat-month">0 天</div><div class="tree-stat-lbl">本月生火天數</div></div>
+        </div>
+        <div class="cal-header">
+          <button type="button" class="btn-ghost" onclick="window.shiftCalMonth(-1)" style="padding:6px 10px;font-size:0.8rem;">◀ 上個月</button>
+          <div style="font-weight:800;color:var(--forest-dark);font-size:0.96rem;" id="cal-month-title">2026 年 12 月</div>
+          <button type="button" class="btn-ghost" onclick="window.shiftCalMonth(1)" style="padding:6px 10px;font-size:0.8rem;">下個月 ▶</button>
+        </div>
+        <div class="cal-weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div>
+        <div class="cal-grid" id="cal-grid"></div>
+        <div class="tree-wood-sign" id="cal-day-detail">🔥 點擊上方任一「燃燒柴火」日期格，查看該日的學習紀錄摘要。</div>
+      </div>
+    </section>
   </main>
 
   <!-- Gacha Draw Reveal Modal -->
@@ -3890,7 +4179,7 @@
 
 
   <!-- Daily First-Open VPN Sync Modal -->
-  <div class="overlay" id="vpn-sync-modal" role="dialog" aria-modal="true" aria-labelledby="vpn-sync-title">
+  <div class="overlay" id="vpn-sync-modal" role="dialog" aria-modal="true" aria-labelledby="vpn-sync-title" onclick="if(event.target === this) window.closeDailySyncModal();">
     <div class="modal-card" style="max-width:480px;text-align:center;">
       <div style="font-size:2rem;margin-bottom:4px;">🌿</div>
       <h2 class="modal-title" id="vpn-sync-title" style="justify-content:center;margin-bottom:6px;">🌿 今日課程自動準備中</h2>
@@ -3902,7 +4191,8 @@
         <div class="sync-stage-item sync-step-row" data-step="1"><span>1/4 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
         <div class="sync-stage-item sync-step-row" data-step="2"><span>2/4 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
         <div class="sync-stage-item sync-step-row" data-step="3"><span>3/4 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="4"><span>4/4 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
+        <div class="sync-stage-item sync-step-row" data-step="4"><span>4/5 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
+        <div class="sync-stage-item sync-step-row" data-step="5"><span>5/5 今日作文功課 AI 逐點批改（Step 1–3）</span><span class="sync-step-state">待機</span></div>
       </div>
       <div class="sync-live-banner" role="status" aria-live="polite"></div>
       <div id="sync-error-box" style="display:none;font-size:0.8rem;font-weight:700;color:#8A2C22;background:#FBE9E5;border:1px solid #DF968B;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
@@ -3961,7 +4251,8 @@
             <div class="sync-status-row sync-step-row" data-step="1"><span>1/4 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
             <div class="sync-status-row sync-step-row" data-step="2"><span>2/4 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
             <div class="sync-status-row sync-step-row" data-step="3"><span>3/4 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="4"><span>4/4 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
+            <div class="sync-status-row sync-step-row" data-step="4"><span>4/5 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
+            <div class="sync-status-row sync-step-row" data-step="5"><span>5/5 今日作文功課 AI 逐點批改（Step 1–3）</span><span class="sync-step-state">待機</span></div>
           </div>
         </div>
         <textarea class="backup-textarea" id="backup-textarea" placeholder="按「匯出」會自動下載 .json 並顯示備份文字；若要還原，也可將備份文字貼在這裡再按「從文字框還原」。"></textarea>
@@ -5697,28 +5988,29 @@ Provide exactly 4 items.`
           state.today = liveToday;
         }
         const st = getDailyReadinessStatus();
-        const doneCount = [st.todayVocabReady, st.todayReadingReady, st.todayGrammarReady, st.todayWritingReady].filter(Boolean).length;
+        const hwDone = getWritingGradedCount() >= 3;
+        const doneCount = [st.todayVocabReady, st.todayReadingReady, st.todayGrammarReady, st.todayWritingReady, hwDone].filter(Boolean).length;
         const iconEl = pill.querySelector(".pill-icon");
         const textEl = pill.querySelector(".pill-text");
 
         pill.classList.remove("pill-idle", "pill-partial", "pill-done", "is-spinning");
-        if (doneCount >= 4) {
+        if (doneCount >= 5) {
           pill.classList.add("pill-done");
           if (iconEl) iconEl.textContent = "✅";
-          if (textEl) textEl.textContent = "4/4";
-          pill.title = "今日 4 大 AI 素材已全部就緒（點擊查看明細）";
+          if (textEl) textEl.textContent = "5/5";
+          pill.title = "今日 5 項素材與作文批改已全部完成（點擊查看明細）";
         } else if (doneCount > 0 || syncInProgress) {
           pill.classList.add("pill-partial");
           if (syncInProgress) pill.classList.add("is-spinning");
           if (iconEl) iconEl.textContent = "🔄";
-          if (textEl) textEl.textContent = `${doneCount}/4`;
+          if (textEl) textEl.textContent = `${doneCount}/5`;
           pill.title = syncInProgress
-            ? `正在同步今日素材（${doneCount}/4）`
-            : `今日已完成 ${doneCount}/4 項素材（點擊繼續同步）`;
+            ? `正在同步今日素材（${doneCount}/5）`
+            : `今日已完成 ${doneCount}/5 項（點擊查看或繼續同步）`;
         } else {
           pill.classList.add("pill-idle");
           if (iconEl) iconEl.textContent = "🔄";
-          if (textEl) textEl.textContent = "0/4";
+          if (textEl) textEl.textContent = "0/5";
           pill.title = "今日素材尚未更新（點擊開啟同步視窗）";
         }
       }
@@ -5731,7 +6023,9 @@ Provide exactly 4 items.`
         setSyncStageUI(1, st.todayVocabReady ? "done" : "", st.todayVocabReady ? "✅ 已完成" : "待機");
         setSyncStageUI(2, st.todayReadingReady ? "done" : "", st.todayReadingReady ? "✅ 已完成" : "待機");
         setSyncStageUI(3, st.todayGrammarReady ? "done" : "", st.todayGrammarReady ? "✅ 已完成" : "待機");
+        const hwOk = getWritingGradedCount() >= 3;
         setSyncStageUI(4, st.todayWritingReady ? "done" : "", st.todayWritingReady ? "✅ 已完成" : "待機");
+        setSyncStageUI(5, hwOk ? "done" : "", hwOk ? "✅ 已完成" : "待作答批改");
         updateHeaderSyncPill();
       }
 
@@ -6155,6 +6449,344 @@ Return ONLY valid JSON:
         setLiveSyncBanner("checking", "📡 正在檢查 VPN 連線並準備更新今日課程，請稍候...");
         const alreadyAllReady = fromSettings ? getDailyReadinessStatus().allReady : false;
         return await runMasterSync(alreadyAllReady, { fromSettings: !!fromSettings });
+      };
+
+      window.closeDailySyncModal = function() {
+        const m = $("vpn-sync-modal");
+        if (m) m.classList.remove("show");
+      };
+
+      window.goHome = function() {
+        stopSpeech();
+        const homeEl = $("home-dashboard-view");
+        if (homeEl) homeEl.classList.remove("is-hidden");
+        document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        const woodBar = document.querySelector(".wood-player");
+        if (woodBar) woodBar.style.display = "none";
+        updateHeaderSyncPill();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      // === V20: 8-Stage Hundred-Day Banyan Tree Garden ===
+      const FOREST_EVENTS_15 = [
+        { visitors: ["🐇 小白兔", "🦋 黃蝴蝶"], en: "A little white rabbit napped in the cool shade while a yellow butterfly danced nearby.", zh: "小白兔在涼爽的樹蔭下打盹，一隻黃蝴蝶在旁邊輕輕起舞。" },
+        { visitors: ["🦔 小刺蝟", "🍄 紅蘑菇"], en: "A tiny hedgehog carried a fallen berry back to its cozy home beneath the roots.", zh: "小刺蝟抱著掉落的小莓果，慢慢走回樹根下的溫暖小窩。" },
+        { visitors: ["🐈 打盹橘貓", "🍃 微風"], en: "A sleepy orange cat curled up by the tree trunk and purred with the afternoon breeze.", zh: "愛睏的橘貓蜷縮在樹幹旁，隨著午後微風發出滿足的呼嚕聲。" },
+        { visitors: ["🦌 小梅花鹿", "🌼 小白花"], en: "A gentle spotted deer stopped by the meadow to sniff the blooming daisies.", zh: "溫柔的小梅花鹿停在草地上，輕輕嗅聞剛開的小白花。" },
+        { visitors: ["🐿️ 灰松鼠", "🌰 金橡實"], en: "A busy squirrel hid three shiny acorns right beside the hanging roots.", zh: "忙碌的小松鼠把三顆閃亮的橡實藏在垂落的氣根旁邊。" },
+        { visitors: ["🐦 小青鳥", "🎵 晨歌"], en: "A cheerful bluebird sang a soft melody to wake up the forest before sunrise.", zh: "開心的青鳥在日出前唱起溫柔旋律，喚醒了整座森林。" },
+        { visitors: ["🦊 小紅狐", "🍂 楓葉"], en: "A curious red fox chased a drifting leaf in circles around the ancient trunk.", zh: "好奇的小紅狐圍著古樹追著一片飄落的葉子轉圈圈。" },
+        { visitors: ["🦉 小貓頭鷹", "✨ 螢火蟲"], en: "Little fireflies glowed like lanterns while the wise owl blinked from its hollow.", zh: "小螢火蟲像小燈籠一樣發亮，貓頭鷹在樹洞裡輕輕眨著眼。" },
+        { visitors: ["🐸 小綠蛙", "💧 露珠"], en: "A tiny green frog sipped a morning dewdrop sitting on a wide leaf.", zh: "小綠蛙喝著停在大葉片上的清晨露珠。" },
+        { visitors: ["🐝 小蜜蜂", "🌸 樹花"], en: "A humming bee visited sweet blossoms high up in the green canopy.", zh: "嗡嗡叫的小蜜蜂飛上翠綠樹冠拜訪香甜的小花。" },
+        { visitors: ["🦆 小鴨子", "☔ 細雨"], en: "Two ducklings hid safely under the thick branches during a gentle rain shower.", zh: "兩隻小鴨子在毛毛細雨中安心地躲在濃密樹枝下。" },
+        { visitors: ["🐌 小蝸牛", "🌿 嫩芽"], en: "A patient snail climbed slowly up the bark after the morning mist cleared.", zh: "晨霧散去後，有耐心的蝸牛沿著樹皮慢慢往上爬。" },
+        { visitors: ["🦋 藍彩蝶", "☀️ 暖陽"], en: "A sky-blue butterfly rested on a sunny root bathed in golden light.", zh: "天藍色蝴蝶停在灑滿金色陽光的樹根上休息。" },
+        { visitors: ["🦝 小浣熊", "🍵 松果"], en: "A playful raccoon stacked smooth pebbles near the banyan roots like tiny teacups.", zh: "調皮的小浣熊在榕樹氣根旁把光滑小石頭疊得像小茶杯。" },
+        { visitors: ["🕊️ 小白鴿", "☁️ 白雲"], en: "A peaceful dove watched fluffy white clouds drift slowly past the treetops.", zh: "安靜的小白鴿望著蓬鬆白雲慢慢飄過樹梢。" }
+      ];
+
+      function initTreeAndLoginHistory() {
+        const liveToday = formatLocalDate(new Date());
+        // 1. Tree growth days (inherit streak >= 3 on first run)
+        let days = parseInt(storageGet("treeGrowthDays") || "0", 10);
+        let lastVisit = storageGet("lastTreeVisitDate") || "";
+        let withered = storageGet("treeWithered") === "1";
+        if (!days || !lastVisit) {
+          days = Math.max(state.growth?.streakDays || 0, 3);
+          lastVisit = liveToday;
+          withered = false;
+          storageSet("treeGrowthDays", String(days));
+          storageSet("lastTreeVisitDate", lastVisit);
+          storageSet("treeWithered", "0");
+        } else if (lastVisit !== liveToday) {
+          const d1 = new Date(lastVisit + "T00:00:00");
+          const d2 = new Date(liveToday + "T00:00:00");
+          const diffDays = Math.round((d2 - d1) / 86400000);
+          if (diffDays > 7) {
+            withered = true;
+            storageSet("treeWithered", "1");
+          } else if (diffDays >= 1) {
+            days += 1;
+            lastVisit = liveToday;
+            withered = false;
+            storageSet("treeGrowthDays", String(days));
+            storageSet("lastTreeVisitDate", lastVisit);
+            storageSet("treeWithered", "0");
+          }
+        }
+        state.treeGrowthDays = days;
+        state.lastTreeVisitDate = lastVisit;
+        state.treeWithered = withered;
+
+        // 2. Login history dates (backfill streak if empty)
+        let hist = [];
+        try { hist = JSON.parse(storageGet("loginHistoryDates") || "[]"); } catch { hist = []; }
+        if (!Array.isArray(hist)) hist = [];
+        if (!hist.length) {
+          const seedCount = Math.max(state.growth?.streakDays || 0, 3);
+          const now = new Date();
+          for (let i = seedCount - 1; i >= 0; i--) {
+            const dt = new Date(now);
+            dt.setDate(now.getDate() - i);
+            hist.push(formatLocalDate(dt));
+          }
+        }
+        if (!hist.includes(liveToday)) hist.push(liveToday);
+        hist = Array.from(new Set(hist)).sort();
+        state.loginHistoryDates = hist;
+        storageSet("loginHistoryDates", JSON.stringify(hist));
+
+        // Update home badges
+        const stInfo = getBanyanStageInfo(state.treeGrowthDays, state.treeWithered);
+        if ($("growth-tree-badge")) $("growth-tree-badge").textContent = stInfo.shortBadge;
+        const streakVal = calcCurrentStreakFromDates(hist);
+        if ($("growth-streak-text")) $("growth-streak-text").textContent = `🔥 連續學習 ${streakVal} 天`;
+      }
+
+      function getBanyanStageInfo(days, withered) {
+        if (withered) return { num: 0, name: "🍂 古樹枯萎", shortBadge: "🍂 待播種", nextAt: 1 };
+        if (days <= 2) return { num: 1, name: "🌰 沉睡的種子", shortBadge: "🌰 種子期", nextAt: 3 };
+        if (days <= 6) return { num: 2, name: "🌱 破土發芽", shortBadge: "🌱 發芽", nextAt: 7 };
+        if (days <= 13) return { num: 3, name: "🌿 茁壯小樹苗", shortBadge: "🌿 小樹苗", nextAt: 14 };
+        if (days <= 24) return { num: 4, name: "🌳 茂密青年樹", shortBadge: "🌳 青年樹", nextAt: 25 };
+        if (days <= 42) return { num: 5, name: "🐿️ 松鼠來訪", shortBadge: "🐿️ 松鼠期", nextAt: 43 };
+        if (days <= 64) return { num: 6, name: "🐦 青鳥築巢 · 初生氣根", shortBadge: "🐦 青鳥期", nextAt: 65 };
+        if (days <= 89) return { num: 7, name: "🦉 貓頭鷹與精靈 · 氣根垂地", shortBadge: "🦉 氣根期", nextAt: 100 };
+        return { num: 8, name: "👑 百日古樹（百年神木）", shortBadge: "👑 百日古樹", nextAt: 100 };
+      }
+
+      function buildBanyanSvg(stageNum, withered) {
+        if (withered) {
+          return `<svg viewBox="0 0 320 220" width="100%">
+            <ellipse cx="160" cy="196" rx="125" ry="18" fill="#B8A99A"/>
+            <path d="M150 192 Q152 135 142 95 M170 192 Q168 135 182 90" stroke="#7E6E5E" stroke-width="10" fill="none" stroke-linecap="round"/>
+            <path d="M145 120 Q118 100 98 95 M175 112 Q208 92 228 96" stroke="#7E6E5E" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <text x="108" y="182" font-size="18">🍂</text><text x="195" y="186" font-size="16">🍁</text><text x="152" y="150" font-size="15">🍂</text>
+          </svg>`;
+        }
+        const roots6 = stageNum >= 6 ? `
+          <path d="M112 120 Q108 148 114 166" stroke="#8C6B4A" stroke-width="2.2" fill="none"/>
+          <path d="M132 122 Q130 154 134 172" stroke="#8C6B4A" stroke-width="2.2" fill="none"/>
+          <path d="M196 122 Q198 152 194 168" stroke="#8C6B4A" stroke-width="2.2" fill="none"/>
+          <path d="M214 118 Q218 146 212 164" stroke="#8C6B4A" stroke-width="2" fill="none"/>` : "";
+        const roots7 = stageNum >= 7 ? `
+          <path d="M98 124 Q94 162 96 192" stroke="#7B5B3B" stroke-width="2.8" fill="none"/>
+          <path d="M122 126 Q119 166 122 194" stroke="#7B5B3B" stroke-width="3" fill="none"/>
+          <path d="M186 126 Q189 164 186 194" stroke="#7B5B3B" stroke-width="2.8" fill="none"/>
+          <path d="M226 122 Q232 160 226 192" stroke="#7B5B3B" stroke-width="2.6" fill="none"/>` : "";
+        const roots8 = stageNum >= 8 ? `
+          <path d="M84 128 Q80 166 84 194" stroke="#6E5236" stroke-width="2.4" fill="none"/>
+          <path d="M142 128 Q140 164 143 194" stroke="#6E5236" stroke-width="2.2" fill="none"/>
+          <path d="M178 128 Q181 164 176 194" stroke="#6E5236" stroke-width="2.2" fill="none"/>
+          <path d="M238 126 Q244 164 238 194" stroke="#6E5236" stroke-width="2.4" fill="none"/>` : "";
+        if (stageNum === 1) {
+          return `<svg viewBox="0 0 320 220" width="100%">
+            <ellipse cx="160" cy="190" rx="115" ry="20" fill="#B6C49A"/>
+            <ellipse cx="160" cy="184" rx="44" ry="12" fill="#8C6E52"/>
+            <ellipse cx="160" cy="176" rx="15" ry="19" fill="#C28D4E"/>
+            <path d="M146 168 Q160 154 174 168" fill="#8A5E32"/>
+            <circle cx="176" cy="164" r="3.5" fill="#BFE9FF"/>
+            <circle cx="160" cy="144" r="3" fill="#FFE79A" opacity="0.9"/>
+          </svg>`;
+        }
+        if (stageNum === 2) {
+          return `<svg viewBox="0 0 320 220" width="100%">
+            <circle cx="240" cy="46" r="24" fill="#FFE8A3" opacity="0.7"/>
+            <ellipse cx="160" cy="192" rx="118" ry="20" fill="#B5C996"/>
+            <ellipse cx="160" cy="186" rx="34" ry="9" fill="#8C6E52"/>
+            <path d="M160 185 Q160 152 160 136" stroke="#4A7C59" stroke-width="6" stroke-linecap="round"/>
+            <path d="M160 144 Q130 120 122 142 Q140 156 160 148Z" fill="#6BA274"/>
+            <path d="M160 144 Q190 120 198 142 Q180 156 160 148Z" fill="#5A9265"/>
+          </svg>`;
+        }
+        if (stageNum === 3) {
+          return `<svg viewBox="0 0 320 220" width="100%">
+            <ellipse cx="160" cy="194" rx="122" ry="20" fill="#B2C992"/>
+            <path d="M160 192 Q156 142 160 98" stroke="#7A5A3A" stroke-width="10" stroke-linecap="round" fill="none"/>
+            <circle cx="160" cy="84" r="30" fill="#5A9265"/>
+            <circle cx="136" cy="96" r="20" fill="#6BA274"/>
+            <circle cx="184" cy="96" r="20" fill="#6BA274"/>
+            <circle cx="110" cy="188" r="5" fill="#FFFDF8"/><circle cx="212" cy="190" r="5" fill="#FFFDF8"/>
+          </svg>`;
+        }
+        if (stageNum === 4) {
+          return `<svg viewBox="0 0 320 220" width="100%">
+            <ellipse cx="160" cy="194" rx="128" ry="20" fill="#ACC78C"/>
+            <path d="M148 192 Q152 145 148 106 L172 106 Q168 145 174 192Z" fill="#7A5A3A"/>
+            <circle cx="160" cy="76" r="46" fill="#4A7C59"/>
+            <circle cx="118" cy="96" r="34" fill="#5A9265"/>
+            <circle cx="202" cy="96" r="34" fill="#5A9265"/>
+            <circle cx="160" cy="98" r="32" fill="#6BA274"/>
+            <text x="112" y="190" font-size="18">🍄</text><text x="192" y="192" font-size="16">🍄</text>
+          </svg>`;
+        }
+        // Stages 5, 6, 7, 8 (Large banyan tree with progressive aerial roots & wildlife)
+        return `<svg viewBox="0 0 320 220" width="100%">
+          ${stageNum >= 8 ? '<circle cx="160" cy="78" r="96" fill="#FFF3B8" opacity="0.4"/>' : ""}
+          <ellipse cx="160" cy="196" rx="134" ry="20" fill="#A7C484"/>
+          <path d="M138 196 Q146 140 140 102 L180 102 Q174 140 186 196Z" fill="#765536"/>
+          ${roots6}${roots7}${roots8}
+          <circle cx="160" cy="70" r="56" fill="#3D6B4A"/>
+          <circle cx="106" cy="92" r="40" fill="#4A7C59"/>
+          <circle cx="214" cy="92" r="40" fill="#4A7C59"/>
+          <circle cx="160" cy="94" r="38" fill="#5E956A"/>
+          <text x="92" y="114" font-size="22">🐿️</text>
+          ${stageNum >= 6 ? '<text x="196" y="72" font-size="21">🐦</text><text x="180" y="78" font-size="16">🪺</text>' : ""}
+          ${stageNum >= 7 ? '<ellipse cx="160" cy="138" rx="9" ry="11" fill="#3A2818"/><text x="150" y="143" font-size="15">🦉</text><text x="116" y="194" font-size="16">⚫</text>' : ""}
+          ${stageNum >= 8 ? '<text x="64" y="194" font-size="20">🐇</text><text x="234" y="194" font-size="21">🦌</text><text x="130" y="42" font-size="16">✨</text><text x="200" y="44" font-size="16">🌸</text><text x="156" y="28" font-size="18">👑</text>' : ""}
+        </svg>`;
+      }
+
+      window.openTreeGarden = function() {
+        initTreeAndLoginHistory();
+        const days = state.treeGrowthDays || 3;
+        const info = getBanyanStageInfo(days, state.treeWithered);
+        $("tg-stage-pill").textContent = state.treeWithered ? "枯萎重置" : `階段 ${info.num} / 8`;
+        $("tg-days-val").textContent = `${days} 天`;
+        $("tg-next-val").textContent = info.num >= 8 ? "已達滿級" : (state.treeWithered ? "等待播種" : `再 ${Math.max(0, info.nextAt - days)} 天`);
+        $("tg-stage-name").textContent = info.shortBadge;
+        $("tg-progress-fill").style.width = `${Math.min(100, Math.round((days / 100) * 100))}%`;
+        $("tg-progress-label").textContent = `${days} / 100 天（${info.name}）`;
+        $("tg-garden-stage").classList.toggle("is-withered", !!state.treeWithered);
+        $("tg-svg-container").innerHTML = buildBanyanSvg(info.num, state.treeWithered);
+        $("tg-replant-wrap").style.display = state.treeWithered ? "block" : "none";
+
+        const vPills = $("tg-visitor-pills");
+        const wSign = $("tg-wood-sign");
+        if (!state.treeWithered && info.num >= 5 && info.num <= 7) {
+          const seedStr = formatLocalDate(new Date());
+          let hash = 0;
+          for (let i = 0; i < seedStr.length; i++) hash = (hash * 31 + seedStr.charCodeAt(i)) >>> 0;
+          const ev = FOREST_EVENTS_15[hash % FOREST_EVENTS_15.length];
+          vPills.innerHTML = ev.visitors.map(v => `<span class="tree-visitor-pill">${v}</span>`).join("");
+          wSign.style.display = "block";
+          wSign.innerHTML = `<div style="font-weight:800;margin-bottom:3px;">🪵 今日森林小插曲</div><div>${escapeHtml(ev.en)}</div><div style="opacity:0.85;margin-top:2px;">${escapeHtml(ev.zh)}</div>`;
+        } else if (!state.treeWithered && info.num >= 8) {
+          vPills.innerHTML = `<span class="tree-visitor-pill">🐿️ 松鼠</span><span class="tree-visitor-pill">🐦 青鳥</span><span class="tree-visitor-pill">🐇 白兔</span><span class="tree-visitor-pill">🦌 小鹿</span><span class="tree-visitor-pill">🦉 貓頭鷹</span>`;
+          wSign.style.display = "block";
+          wSign.innerHTML = `<div style="font-weight:800;margin-bottom:3px;">👑 百日古樹慶祝時刻</div><div>All your forest friends gathered beneath the ancient banyan tree to celebrate your journey.</div><div style="opacity:0.85;margin-top:2px;">所有森林好朋友都齊聚在百年榕樹下，為你的堅持與成長歡呼！</div>`;
+        } else {
+          vPills.innerHTML = "";
+          wSign.style.display = "none";
+        }
+        switchTab("tree-garden", true);
+      };
+
+      window.replantTree = function() {
+        const liveToday = formatLocalDate(new Date());
+        state.treeGrowthDays = 1;
+        state.lastTreeVisitDate = liveToday;
+        state.treeWithered = false;
+        storageSet("treeGrowthDays", "1");
+        storageSet("lastTreeVisitDate", liveToday);
+        storageSet("treeWithered", "0");
+        showToast("🌱 已重新播下種子！每天回來灌溉就能慢慢長成百日古樹！");
+        window.openTreeGarden();
+      };
+
+      // === V20: Ghibli Campfire Streak Calendar ===
+      let calViewYear = new Date().getFullYear();
+      let calViewMonth = new Date().getMonth();
+
+      function calcCurrentStreakFromDates(datesArr) {
+        const set = new Set(datesArr || []);
+        let streak = 0;
+        const d = new Date();
+        while (set.has(formatLocalDate(d))) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        }
+        return streak;
+      }
+
+      function calcBestStreakFromDates(datesArr) {
+        const sorted = Array.from(new Set(datesArr || [])).sort();
+        if (!sorted.length) return 0;
+        let best = 1, cur = 1;
+        for (let i = 1; i < sorted.length; i++) {
+          const prev = new Date(sorted[i - 1] + "T00:00:00");
+          const curr = new Date(sorted[i] + "T00:00:00");
+          if (Math.round((curr - prev) / 86400000) === 1) {
+            cur++;
+            if (cur > best) best = cur;
+          } else {
+            cur = 1;
+          }
+        }
+        return best;
+      }
+
+      const FIRE_LIT_SVG = `<svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M5 19 L19 14 M5 14 L19 19" stroke="#7A4B2A" stroke-width="2.6" stroke-linecap="round"/>
+        <path class="fire-flame-svg" d="M12 4 C16 8, 17 12, 12 15 C7 12, 8 8, 12 4 Z" fill="#F29E38"/>
+        <path class="fire-flame-svg" d="M12 8 C14 10, 14 12.5, 12 14 C10 12.5, 10 10, 12 8 Z" fill="#FFE680"/>
+      </svg>`;
+      const FIRE_COLD_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 19 L18 15 M6 15 L18 19" stroke="#8C8982" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M11 12 Q9 9 12 7 Q15 5 13 3" stroke="#B5B1A9" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      </svg>`;
+
+      window.shiftCalMonth = function(delta) {
+        calViewMonth += delta;
+        if (calViewMonth < 0) { calViewMonth = 11; calViewYear--; }
+        if (calViewMonth > 11) { calViewMonth = 0; calViewYear++; }
+        renderStreakCalendar();
+      };
+
+      window.showCalDayInfo = function(dateStr) {
+        const box = $("cal-day-detail");
+        if (!box) return;
+        const lessonRaw = storageGet(STORAGE_KEYS.LESSON_PREFIX + dateStr);
+        let title = "今日有完成登入打卡與練習";
+        try {
+          const parsed = lessonRaw ? JSON.parse(lessonRaw) : null;
+          if (parsed?.title_zh) title = `主題：《${parsed.title_zh}》`;
+        } catch {}
+        box.innerHTML = `<strong>🔥 ${escapeHtml(dateStr)} 學習足跡</strong><div style="margin-top:3px;">${escapeHtml(title)}｜繼續保持溫暖柴火！</div>`;
+      };
+
+      function renderStreakCalendar() {
+        const grid = $("cal-grid");
+        if (!grid) return;
+        const dates = state.loginHistoryDates || [];
+        const dateSet = new Set(dates);
+        const todayStr = formatLocalDate(new Date());
+        const monthPrefix = `${calViewYear}-${String(calViewMonth + 1).padStart(2, "0")}`;
+        const monthCount = dates.filter(d => d.startsWith(monthPrefix)).length;
+
+        $("cal-stat-streak").textContent = `${calcCurrentStreakFromDates(dates)} 天`;
+        $("cal-stat-best").textContent = `${calcBestStreakFromDates(dates)} 天`;
+        $("cal-stat-month").textContent = `${monthCount} 天`;
+        $("cal-month-title").textContent = `${calViewYear} 年 ${calViewMonth + 1} 月`;
+
+        const firstDay = new Date(calViewYear, calViewMonth, 1).getDay();
+        const daysInMonth = new Date(calViewYear, calViewMonth + 1, 0).getDate();
+        const cells = [];
+        for (let i = 0; i < firstDay; i++) cells.push(`<div class="cal-cell is-empty"></div>`);
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${monthPrefix}-${String(day).padStart(2, "0")}`;
+          const isLit = dateSet.has(ds);
+          const isPast = ds < todayStr;
+          const isToday = ds === todayStr;
+          if (isLit) {
+            cells.push(`<button type="button" class="cal-cell is-lit ${isToday ? "is-today" : ""}" onclick="window.showCalDayInfo('${ds}')"><div>${day}</div>${FIRE_LIT_SVG}</button>`);
+          } else if (isPast) {
+            cells.push(`<div class="cal-cell is-missed"><div>${day}</div>${FIRE_COLD_SVG}</div>`);
+          } else {
+            cells.push(`<div class="cal-cell ${isToday ? "is-today" : ""}"><div>${day}</div></div>`);
+          }
+        }
+        grid.innerHTML = cells.join("");
+      }
+
+      window.openStreakCalendar = function() {
+        initTreeAndLoginHistory();
+        const now = new Date();
+        calViewYear = now.getFullYear();
+        calViewMonth = now.getMonth();
+        renderStreakCalendar();
+        switchTab("streak-calendar", true);
       };
 
       const runDailyVpnSync = runMasterSync;
@@ -7549,16 +8181,69 @@ Return ONLY valid JSON:
 
 
 
-      function renderErrorPointsHtml(points) {
-        if (!Array.isArray(points) || !points.length) return "";
-        return `<ul class="error-points-list">${points.map(pt => {
-          if (typeof pt === "string") return `<li class="error-point-item">💡 ${escapeHtml(pt)}</li>`;
-          return `<li class="error-point-item">
-            ${pt.issue ? `<div class="ep-issue">❌ ${escapeHtml(pt.issue)}</div>` : ""}
-            ${pt.reason ? `<div class="ep-reason">💡 ${escapeHtml(pt.reason)}</div>` : ""}
-            ${pt.fix ? `<div class="ep-fix">✅ 正確寫法：${escapeHtml(pt.fix)}</div>` : ""}
-          </li>`;
-        }).join("")}</ul>`;
+      const OFFLINE_DRAFT_MSG = "💾 已暫存你的作答草稿！稍後開啟 VPN 點擊頂部「📝 批改功課 0/3」即可由 AI 老師逐點詳細批改。";
+
+      function getWritingGradedCount() {
+        const w = state.writing;
+        if (!w) return 0;
+        const s1Ok = Array.isArray(w.step1) && w.step1.length >= 2 && w.step1.every(q => q && q.aiGraded);
+        const s2Ok = !!(w.step2 && w.step2.aiGraded);
+        const s3Ok = !!(w.step3 && w.step3.aiGraded);
+        return (s1Ok ? 1 : 0) + (s2Ok ? 1 : 0) + (s3Ok ? 1 : 0);
+      }
+
+      function updateWritingGradeButton() {
+        const btn = $("btn-grade-homework");
+        if (!btn) return;
+        const cnt = getWritingGradedCount();
+        btn.classList.toggle("graded-all", cnt >= 3);
+        btn.textContent = cnt >= 3 ? "✅ 批改完成 3/3" : `📝 批改功課 ${cnt}/3`;
+      }
+
+      function renderErrorPointsHtml(points, isAiGraded = false) {
+        if (Array.isArray(points) && points.length) {
+          return `<ul class="error-points-list">${points.map(pt => {
+            if (typeof pt === "string") return `<li class="error-point-item">💡 ${escapeHtml(pt)}</li>`;
+            return `<li class="error-point-item">
+              ${pt.issue ? `<div class="ep-issue">❌ 原句問題點：${escapeHtml(pt.issue)}</div>` : ""}
+              ${pt.reason ? `<div class="ep-reason">💡 白話規則原因：${escapeHtml(pt.reason)}</div>` : ""}
+              ${pt.fix ? `<div class="ep-fix">✅ 正確改法：${escapeHtml(pt.fix)}</div>` : ""}
+            </li>`;
+          }).join("")}</ul>`;
+        }
+        if (isAiGraded) {
+          return `<div class="w-zero-error-badge">🌟 零文法錯誤！用字同結構都非常自然！</div>`;
+        }
+        return "";
+      }
+
+      function renderGoldenWritingFeedbackHtml(item) {
+        if (!item) return "";
+        if (item.isDraft && !item.aiGraded) {
+          return `<div class="w-draft-notice">${OFFLINE_DRAFT_MSG}</div>`;
+        }
+        const praise = item.praise || item.feedback || "";
+        const corrected = item.correctedSentence || item.corrected || "";
+        const correctedZh = item.correctedZh || "";
+        const upgraded = item.upgradedSentence || item.nativePolish || "";
+        const upgradedZh = item.upgradedZh || "";
+        if (!praise && !corrected && !upgraded && !item.aiGraded) return "";
+        return `
+          <div class="w-feedback">
+            ${praise ? `<div><strong>💬 親切總評：</strong>${escapeHtml(praise)}</div>` : ""}
+            ${renderErrorPointsHtml(item.errorPoints, !!item.aiGraded)}
+            ${corrected ? `
+              <div class="w-sentence-box">
+                <div><strong>✅ 完整自然修正句：</strong>${escapeHtml(corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(corrected)}">🔊</button></div>
+                ${correctedZh ? `<div class="w-sent-zh">${escapeHtml(correctedZh)}</div>` : ""}
+              </div>` : ""}
+            ${upgraded ? `
+              <div class="w-upgrade-box">
+                <div><strong>🌟 地道加分進階句：</strong>${escapeHtml(upgraded)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(upgraded)}">🔊</button></div>
+                ${upgradedZh ? `<div class="w-sent-zh">${escapeHtml(upgradedZh)}</div>` : ""}
+              </div>` : ""}
+          </div>
+        `;
       }
 
       function renderWritingHistoryModal() {
@@ -7578,21 +8263,59 @@ Return ONLY valid JSON:
             </div>
             <div style="font-weight:700;color:var(--forest-dark);font-size:0.94rem;">主題：${escapeHtml(rep.topic || "")}</div>
             <div class="w-history-sec">
-              <div><strong>Step 1：</strong>${(rep.step1 || []).map(q => escapeHtml(q.corrected || q.userText || "")).filter(Boolean).join(" / ") || "—"}</div>
-              <div><strong>Step 2：</strong>${escapeHtml(rep.step2?.corrected || rep.step2?.userText || "—")}</div>
+              <div><strong>Step 1：</strong>${(rep.step1 || []).map(q => escapeHtml(q.correctedSentence || q.corrected || q.userText || "")).filter(Boolean).join(" / ") || "—"}</div>
+              ${(rep.step1 || []).map(q => renderErrorPointsHtml(q.errorPoints, false)).join("")}
+              <div style="margin-top:5px;"><strong>Step 2：</strong>${escapeHtml(rep.step2?.correctedSentence || rep.step2?.corrected || rep.step2?.userText || "—")}</div>
+              ${renderErrorPointsHtml(rep.step2?.errorPoints, false)}
             </div>
             <div class="w-history-sec">
+              ${rep.step3?.praise ? `<div style="margin-bottom:4px;"><strong>💬 親切總評：</strong>${escapeHtml(rep.step3.praise)}</div>` : ""}
               <div><strong>原文：</strong>${escapeHtml(rep.step3?.original || "—")}</div>
-              <div style="margin-top:4px;"><strong>✅ Corrected：</strong>${escapeHtml(rep.step3?.corrected || "—")}</div>
-              <div style="margin-top:4px;"><strong>🌟 Native Polish：</strong>${escapeHtml(rep.step3?.nativePolish || "—")}</div>
+              <div style="margin-top:4px;"><strong>✅ 自然修正句：</strong>${escapeHtml(rep.step3?.correctedSentence || rep.step3?.corrected || "—")}</div>
+              ${rep.step3?.correctedZh ? `<div class="w-sent-zh">${escapeHtml(rep.step3.correctedZh)}</div>` : ""}
+              <div style="margin-top:4px;"><strong>🌟 加分進階句：</strong>${escapeHtml(rep.step3?.upgradedSentence || rep.step3?.nativePolish || "—")}</div>
+              ${rep.step3?.upgradedZh ? `<div class="w-sent-zh">${escapeHtml(rep.step3.upgradedZh)}</div>` : ""}
             </div>
-            ${renderErrorPointsHtml(rep.step3?.errorPoints)}
+            ${renderErrorPointsHtml(rep.step3?.errorPoints, false)}
             <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;">
               💡 ${escapeHtml((rep.step3?.highlights || []).join(" · "))} ${rep.step3?.nextTip ? `｜小貼士：${escapeHtml(rep.step3.nextTip)}` : ""}
             </div>
           </div>
         `).join("");
       }
+
+      window.gradeAllWritingDrafts = async function() {
+        const w = state.writing;
+        if (!w) return;
+        if (!state.apiKey) {
+          showToast("⚠️ 請先點右上角 ⚙️ 設定 Gemini API Key 再批改功課！", 3500);
+          return;
+        }
+        const btn = $("btn-grade-homework");
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ 進行中 1/3"; }
+        try {
+          if (w.step1?.[0]?.userText && w.step1?.[1]?.userText && !w.step1.every(q => q.aiGraded)) {
+            await checkWritingStep1();
+          }
+          if (w.step2?.userText && !w.step2.aiGraded) {
+            if (btn) btn.textContent = "⏳ 進行中 2/3";
+            await checkWritingStep2();
+          }
+          if (w.step3?.userText && !w.step3.aiGraded) {
+            if (btn) btn.textContent = "⏳ 進行中 3/3";
+            await checkWritingStep3();
+          }
+          updateWritingGradeButton();
+          updateHeaderSyncPill();
+          renderWritingStation();
+          showToast("🎉 AI 老師逐點批改完成！快去第 4 頁查看整合報告！");
+        } catch (err) {
+          showToast(`⚠️ 無法連接 AI 老師，請先開啟 VPN 連線後再按批改功課！（${err?.message || "連線逾時"}）`, 4200);
+        } finally {
+          if (btn) btn.disabled = false;
+          updateWritingGradeButton();
+        }
+      };
 
       async function startNextWritingRound() {
         const w = state.writing;
@@ -7670,13 +8393,7 @@ Return ONLY valid JSON:
               <textarea class="w-textarea" id="w-s1-input-${idx}" placeholder="照樣寫一句簡單英文句子...">${escapeHtml(q.userText || "")}</textarea>
               <button type="button" class="chat-mic-btn" data-wmic="w-s1-input-${idx}" title="語音輸入">🎙️</button>
             </div>
-            ${q.feedback ? `
-              <div class="w-feedback">
-                <div><strong>💬 老師回饋：</strong>${escapeHtml(q.feedback)}</div>
-                ${q.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(q.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button></div>` : ""}
-                ${renderErrorPointsHtml(q.errorPoints)}
-              </div>
-            ` : ""}
+            ${renderGoldenWritingFeedbackHtml(q)}
           </div>
         `).join("");
         $("btn-w-to-step2").style.display = step1Done ? "inline-flex" : "none";
@@ -7691,12 +8408,14 @@ Return ONLY valid JSON:
           $("w-step2-input").value = w.step2.userText || "";
         }
         const s2Fb = $("w-step2-feedback");
-        if (w.step2.feedback) {
+        const s2Html = renderGoldenWritingFeedbackHtml(w.step2);
+        if (s2Html) {
           s2Fb.style.display = "block";
-          s2Fb.innerHTML = `<div><strong>💬 老師回饋：</strong>${escapeHtml(w.step2.feedback)}</div>${w.step2.corrected ? `<div style="margin-top:4px;"><strong>✅ 修正句：</strong>${escapeHtml(w.step2.corrected)} <button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.corrected)}">🔊</button></div>` : ""}${renderErrorPointsHtml(w.step2.errorPoints)}`;
+          s2Fb.innerHTML = s2Html;
         } else {
           s2Fb.style.display = "none";
         }
+        updateWritingGradeButton();
         $("btn-w-to-step3").style.display = w.step2.done ? "inline-flex" : "none";
         $("btn-w-check-step2").textContent = state.dailyRewards.wStep2 ? "🔄 重新提交（今日已領獎）" : "✨ 提交短句並領取 10 粒糖";
 
@@ -7736,8 +8455,9 @@ Return ONLY valid JSON:
               <div class="compare-box">
                 <div style="font-size:0.82rem;line-height:1.5;">
                   <div><strong>Step 1-${i + 1} 原句：</strong>${escapeHtml(q.userText || "（未填寫）")}</div>
-                  <div style="color:var(--forest-dark);"><strong>✅ 修正：</strong>${escapeHtml(q.corrected || q.userText || "—")}</div>
-                  ${renderErrorPointsHtml(q.errorPoints)}
+                  ${q.aiGraded && (q.correctedSentence || q.corrected)
+                    ? `<div style="color:var(--forest-dark);"><strong>✅ 自然修正句：</strong>${escapeHtml(q.correctedSentence || q.corrected)}</div>${q.correctedZh ? `<div class="w-sent-zh">${escapeHtml(q.correctedZh)}</div>` : ""}${q.upgradedSentence ? `<div style="color:#6B4D0C;margin-top:3px;"><strong>🌟 加分進階句：</strong>${escapeHtml(q.upgradedSentence)}</div>` : ""}${renderErrorPointsHtml(q.errorPoints, true)}`
+                    : `<div class="w-draft-notice" style="margin-top:4px;">${OFFLINE_DRAFT_MSG}</div>`}
                 </div>
                 ${q.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button>` : ""}
               </div>
@@ -7745,23 +8465,31 @@ Return ONLY valid JSON:
             <div class="compare-box">
               <div style="font-size:0.82rem;line-height:1.5;">
                 <div><strong>Step 2 原句：</strong>${escapeHtml(w.step2.userText || "（未填寫）")}</div>
-                <div style="color:var(--forest-dark);"><strong>✅ 修正：</strong>${escapeHtml(w.step2.corrected || w.step2.userText || "—")}</div>
+                ${w.step2.aiGraded && (w.step2.correctedSentence || w.step2.corrected)
+                  ? `<div style="color:var(--forest-dark);"><strong>✅ 自然修正句：</strong>${escapeHtml(w.step2.correctedSentence || w.step2.corrected)}</div>${w.step2.correctedZh ? `<div class="w-sent-zh">${escapeHtml(w.step2.correctedZh)}</div>` : ""}${w.step2.upgradedSentence ? `<div style="color:#6B4D0C;margin-top:3px;"><strong>🌟 加分進階句：</strong>${escapeHtml(w.step2.upgradedSentence)}</div>` : ""}${renderErrorPointsHtml(w.step2.errorPoints, true)}`
+                  : `<div class="w-draft-notice" style="margin-top:4px;">${OFFLINE_DRAFT_MSG}</div>`}
               </div>
-              ${w.step2.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.corrected)}">🔊</button>` : ""}
+              ${w.step2.aiGraded && (w.step2.correctedSentence || w.step2.corrected) ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.correctedSentence || w.step2.corrected)}">🔊</button>` : ""}
             </div>
           </div>
 
           <div class="w-card">
             <div style="font-weight:700;color:var(--forest-dark);font-size:0.9rem;">✨ Step 3 微寫作精修對照</div>
             <div class="compare-box"><div style="font-size:0.85rem;"><strong>你的原文 (Original)：</strong><br>${escapeHtml(w.step3.original || w.step3.userText || "（尚未提交）")}</div></div>
-            <div class="compare-box">
-              <div style="font-size:0.85rem;"><strong>✅ 文法修正版 (Corrected)：</strong><br>${escapeHtml(w.step3.corrected || w.step3.userText || "—")}</div>
-              ${w.step3.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step3.corrected)}">🔊</button>` : ""}
-            </div>
-            <div class="compare-box" style="background:linear-gradient(135deg,#FFF9E6,#EEF6F0);">
-              <div style="font-size:0.85rem;"><strong>🌟 地道升級版 (Native Polish)：</strong><br>${escapeHtml(w.step3.nativePolish || w.step3.corrected || "—")}</div>
-              ${w.step3.nativePolish ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step3.nativePolish)}">🔊</button>` : ""}
-            </div>
+            ${w.step3.isDraft && !w.step3.aiGraded
+              ? `<div class="w-draft-notice">${OFFLINE_DRAFT_MSG}</div>`
+              : `
+                ${w.step3.praise ? `<div style="font-size:0.84rem;margin:6px 0;"><strong>💬 親切總評：</strong>${escapeHtml(w.step3.praise)}</div>` : ""}
+                ${renderErrorPointsHtml(w.step3.errorPoints, !!w.step3.aiGraded)}
+                <div class="compare-box">
+                  <div style="font-size:0.85rem;"><strong>✅ 完整自然修正句：</strong><br>${escapeHtml(w.step3.correctedSentence || w.step3.corrected || "—")}${w.step3.correctedZh ? `<div class="w-sent-zh">${escapeHtml(w.step3.correctedZh)}</div>` : ""}</div>
+                  ${(w.step3.correctedSentence || w.step3.corrected) ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step3.correctedSentence || w.step3.corrected)}">🔊</button>` : ""}
+                </div>
+                <div class="compare-box" style="background:linear-gradient(135deg,#FFF9E6,#EEF6F0);">
+                  <div style="font-size:0.85rem;"><strong>🌟 地道加分進階句：</strong><br>${escapeHtml(w.step3.upgradedSentence || w.step3.nativePolish || "—")}${w.step3.upgradedZh ? `<div class="w-sent-zh">${escapeHtml(w.step3.upgradedZh)}</div>` : ""}</div>
+                  ${(w.step3.upgradedSentence || w.step3.nativePolish) ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step3.upgradedSentence || w.step3.nativePolish)}">🔊</button>` : ""}
+                </div>
+              `}
           </div>
 
           <div class="summary-card" style="margin-bottom:0;">
@@ -7829,11 +8557,19 @@ Return ONLY valid JSON:
               contents: [{
                 role: "user",
                 parts: [{
-                  text: `Check these 2 beginner English sentences for a Hong Kong learner. NEVER give vague feedback like "文法執一執". Reply in warm Hong Kong Cantonese / plain Chinese. For each sentence, provide 1-3 specific errorPoints explaining exact issue (e.g. verb pattern like "like go", agreement, preposition, capitalization), plain grammar rule WHY, and exact fix (if perfect, give 1 praise point with issue:"零錯誤超叻！"). Return ONLY JSON:
+                  text: `You are a warm Hong Kong English teacher checking 2 beginner CEFR A2-B1 sentences. Use friendly Cantonese / Traditional Chinese plain explanations (junior-secondary friendly, NO stiff jargon). Return ONLY valid JSON with the Golden 4-part format for each sentence:
 {"items": [
-  {"feedback": "一句鼓勵", "corrected": "修正後英文句", "errorPoints": [{"issue": "原句問題點", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}]},
-  {"feedback": "一句鼓勵", "corrected": "修正後英文句", "errorPoints": [{"issue": "原句問題點", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}]}
+  {
+    "praise": "一句輕鬆鼓勵的親切總評",
+    "errorPoints": [{"issue": "原句寫錯的片段", "reason": "白話規則原因（為什麼錯、正確規則是什麼）", "fix": "正確改法"}],
+    "correctedSentence": "最貼近原意、文法 100% 正確的自然英文句子",
+    "correctedZh": "繁體中文翻譯",
+    "upgradedSentence": "母語人士日常更生動自然的加分進階句（約10-18字）",
+    "upgradedZh": "繁體中文翻譯"
+  },
+  { ...same 6 fields for sentence 2... }
 ]}
+If a sentence has ZERO grammar/spelling/punctuation errors, set "errorPoints": [].
 1. Target word "${w.step1[0].word}": "${w.step1[0].userText}"
 2. Target word "${w.step1[1].word}": "${w.step1[1].userText}"`
                 }]
@@ -7843,22 +8579,37 @@ Return ONLY valid JSON:
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
             const parsed = safeParseJSON(raw);
             (parsed.items || []).slice(0, 2).forEach((it, idx) => {
-              w.step1[idx].feedback = it.feedback || "寫得唔錯！繼續加油！";
-              w.step1[idx].corrected = it.corrected || w.step1[idx].userText;
-              w.step1[idx].errorPoints = Array.isArray(it.errorPoints) ? it.errorPoints.slice(0, 3) : [];
+              w.step1[idx].praise = it.praise || it.feedback || "寫得唔錯！繼續加油！";
+              w.step1[idx].feedback = w.step1[idx].praise;
+              w.step1[idx].errorPoints = Array.isArray(it.errorPoints) ? it.errorPoints.slice(0, 4) : [];
+              w.step1[idx].correctedSentence = it.correctedSentence || it.corrected || w.step1[idx].userText;
+              w.step1[idx].corrected = w.step1[idx].correctedSentence;
+              w.step1[idx].correctedZh = it.correctedZh || "";
+              w.step1[idx].upgradedSentence = it.upgradedSentence || "";
+              w.step1[idx].upgradedZh = it.upgradedZh || "";
+              w.step1[idx].aiGraded = true;
+              w.step1[idx].isDraft = false;
               w.step1[idx].done = true;
             });
           } else {
             w.step1.forEach(q => {
-              q.feedback = "願意開口寫英文已經好叻！（設定 API Key 可享即時文法批改）";
-              q.corrected = q.userText;
+              q.isDraft = true;
+              q.aiGraded = false;
+              q.corrected = "";
+              q.correctedSentence = "";
+              q.feedback = "";
+              q.praise = "";
               q.done = true;
             });
           }
         } catch (err) {
           w.step1.forEach(q => {
-            q.feedback = "收到你嘅句子啦！連線暫時繁忙，先比你順利通關。";
-            q.corrected = q.userText;
+            q.isDraft = true;
+            q.aiGraded = false;
+            q.corrected = "";
+            q.correctedSentence = "";
+            q.feedback = "";
+            q.praise = "";
             q.done = true;
           });
         } finally {
@@ -7896,8 +8647,16 @@ Return ONLY valid JSON:
               contents: [{
                 role: "user",
                 parts: [{
-                  text: `Gently check this beginner everyday English short sentence(s) for a Hong Kong learner (target words: ${wordStr}). NEVER give vague remarks like "文法執一執". Reply in warm Hong Kong Cantonese / plain Chinese with 1-3 concrete errorPoints explaining exact issue, plain grammar rule WHY, and exact fix. Return ONLY JSON:
-{"feedback": "一句溫暖鼓勵（廣東話）", "corrected": "自然修正後英文句", "errorPoints": [{"issue": "原句問題點", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}]}
+                  text: `You are a warm Hong Kong English teacher checking beginner CEFR A2-B1 short sentence(s) (target words: ${wordStr}). Use friendly Cantonese / Traditional Chinese plain explanations. Return ONLY valid JSON with the Golden 4-part format:
+{
+  "praise": "一句輕鬆鼓勵的親切總評",
+  "errorPoints": [{"issue": "原句寫錯的片段", "reason": "白話規則原因", "fix": "正確改法"}],
+  "correctedSentence": "最貼近原意、文法 100% 正確的自然英文句子",
+  "correctedZh": "繁體中文翻譯",
+  "upgradedSentence": "母語人士日常更生動自然的加分進階句（約10-18字）",
+  "upgradedZh": "繁體中文翻譯"
+}
+If ZERO errors, set "errorPoints": [].
 Sentence: "${w.step2.userText}"`
                 }]
               }],
@@ -7905,17 +8664,32 @@ Sentence: "${w.step2.userText}"`
             });
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
             const parsed = safeParseJSON(raw);
-            w.step2.feedback = parsed.feedback || "好自然嘅生活短句！";
-            w.step2.corrected = parsed.corrected || w.step2.userText;
-            w.step2.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 3) : [];
+            w.step2.praise = parsed.praise || parsed.feedback || "好自然嘅生活短句！";
+            w.step2.feedback = w.step2.praise;
+            w.step2.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 4) : [];
+            w.step2.correctedSentence = parsed.correctedSentence || parsed.corrected || w.step2.userText;
+            w.step2.corrected = w.step2.correctedSentence;
+            w.step2.correctedZh = parsed.correctedZh || "";
+            w.step2.upgradedSentence = parsed.upgradedSentence || "";
+            w.step2.upgradedZh = parsed.upgradedZh || "";
+            w.step2.aiGraded = true;
+            w.step2.isDraft = false;
           } else {
-            w.step2.feedback = "寫得好好！（設定 API Key 可享 AI 批改與升級建議）";
-            w.step2.corrected = w.step2.userText;
+            w.step2.isDraft = true;
+            w.step2.aiGraded = false;
+            w.step2.corrected = "";
+            w.step2.correctedSentence = "";
+            w.step2.feedback = "";
+            w.step2.praise = "";
           }
           w.step2.done = true;
         } catch (err) {
-          w.step2.feedback = "收到你嘅創作！連線暫時繁忙，先比你順利前往 Step 3。";
-          w.step2.corrected = w.step2.userText;
+          w.step2.isDraft = true;
+          w.step2.aiGraded = false;
+          w.step2.corrected = "";
+          w.step2.correctedSentence = "";
+          w.step2.feedback = "";
+          w.step2.praise = "";
           w.step2.done = true;
         } finally {
           btn.disabled = false;
@@ -7954,14 +8728,18 @@ Sentence: "${w.step2.userText}"`
               contents: [{
                 role: "user",
                 parts: [{
-                  text: `You are a warm Hong Kong English writing teacher reviewing a short A2-B1 diary paragraph (Mode ${w.step3.mode}). Return ONLY valid JSON:
+                  text: `You are a warm Hong Kong English writing teacher reviewing a short CEFR A2-B1 diary paragraph (Mode ${w.step3.mode}). Use friendly Cantonese / Traditional Chinese plain explanations. Return ONLY valid JSON with the Golden 4-part format:
 {
-  "corrected": "只修文法與拼字、保留原意的英文段落",
-  "nativePolish": "母語人士日常更自然的升級版英文段落",
-  "errorPoints": [{"issue": "原句問題點（切勿只寫文法執一執）", "reason": "為什麼要這樣改（白話規則）", "fix": "正確寫法對照"}],
+  "praise": "一句輕鬆鼓勵的親切總評",
+  "errorPoints": [{"issue": "原句寫錯的片段", "reason": "白話規則原因", "fix": "正確改法"}],
+  "correctedSentence": "最貼近原意、文法 100% 正確的自然英文段落",
+  "correctedZh": "繁體中文翻譯",
+  "upgradedSentence": "母語人士日常更生動自然的加分進階版（簡潔自然）",
+  "upgradedZh": "繁體中文翻譯",
   "highlights": ["寫得好的亮點1（廣東話）", "寫得好的亮點2（廣東話）"],
   "nextTip": "1 個下次可以記住的小貼士（廣東話）"
 }
+If ZERO errors, set "errorPoints": [].
 Student draft: "${text}"`
                 }]
               }],
@@ -7969,23 +8747,38 @@ Student draft: "${text}"`
             });
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
             const parsed = safeParseJSON(raw);
-            w.step3.corrected = parsed.corrected || text;
-            w.step3.nativePolish = parsed.nativePolish || parsed.corrected || text;
-            w.step3.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 3) : [];
+            w.step3.praise = parsed.praise || "寫得好用心！";
+            w.step3.correctedSentence = parsed.correctedSentence || parsed.corrected || text;
+            w.step3.corrected = w.step3.correctedSentence;
+            w.step3.correctedZh = parsed.correctedZh || "";
+            w.step3.upgradedSentence = parsed.upgradedSentence || parsed.nativePolish || w.step3.correctedSentence;
+            w.step3.nativePolish = w.step3.upgradedSentence;
+            w.step3.upgradedZh = parsed.upgradedZh || "";
+            w.step3.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 5) : [];
             w.step3.highlights = Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 2) : ["勇敢嘗試串聯完整段落！", "用字貼近日常生活情境。"];
             w.step3.nextTip = parsed.nextTip || "下次試下多加一個 because 或者 so，句子會更流暢。";
+            w.step3.aiGraded = true;
+            w.step3.isDraft = false;
           } else {
-            w.step3.corrected = text;
-            w.step3.nativePolish = text;
-            w.step3.highlights = ["成功完成今日自由微寫作！", "好好運用咗 Step 1 同 Step 2 嘅句子積木。"];
-            w.step3.nextTip = "設定 Gemini API Key 即可獲得 AI 地道升級版與老師總評。";
+            w.step3.isDraft = true;
+            w.step3.aiGraded = false;
+            w.step3.corrected = "";
+            w.step3.correctedSentence = "";
+            w.step3.nativePolish = "";
+            w.step3.upgradedSentence = "";
+            w.step3.highlights = ["已暫存作答草稿，開啟 VPN 後點「📝 批改功課 0/3」即可取得 AI 老師詳細批改！"];
+            w.step3.nextTip = "記得連線後再讓 AI 幫你逐點拆解文法同升級表達。";
           }
           w.step3.done = true;
         } catch (err) {
-          w.step3.corrected = text;
-          w.step3.nativePolish = text;
-          w.step3.highlights = ["成功完成微寫作挑戰！", "保持每日寫英文嘅好習慣。"];
-          w.step3.nextTip = "連線暫時繁忙，下次再試即可取得 AI 精修版。";
+          w.step3.isDraft = true;
+          w.step3.aiGraded = false;
+          w.step3.corrected = "";
+          w.step3.correctedSentence = "";
+          w.step3.nativePolish = "";
+          w.step3.upgradedSentence = "";
+          w.step3.highlights = ["已暫存作答草稿，開啟 VPN 後點「📝 批改功課 0/3」即可取得 AI 老師詳細批改！"];
+          w.step3.nextTip = "連線暫時繁忙，稍後點擊頂部「📝 批改功課」即可完成批改。";
           w.step3.done = true;
         } finally {
           btn.disabled = false;
@@ -8028,15 +8821,21 @@ Student draft: "${text}"`
               topic: w.topic,
               mode: w.step3.mode,
               candies: totalRoundCandies,
-              step1: w.step1.map(q => ({ word: q.word, userText: q.userText, corrected: q.corrected, errorPoints: q.errorPoints || [] })),
-              step2: { prompt: w.step2.prompt, userText: w.step2.userText, corrected: w.step2.corrected, errorPoints: w.step2.errorPoints || [] },
+              step1: w.step1.map(q => ({ word: q.word, userText: q.userText, praise: q.praise || "", corrected: q.corrected || "", correctedSentence: q.correctedSentence || q.corrected || "", correctedZh: q.correctedZh || "", upgradedSentence: q.upgradedSentence || "", upgradedZh: q.upgradedZh || "", errorPoints: q.errorPoints || [], aiGraded: !!q.aiGraded })),
+              step2: { prompt: w.step2.prompt, userText: w.step2.userText, praise: w.step2.praise || "", corrected: w.step2.corrected || "", correctedSentence: w.step2.correctedSentence || w.step2.corrected || "", correctedZh: w.step2.correctedZh || "", upgradedSentence: w.step2.upgradedSentence || "", upgradedZh: w.step2.upgradedZh || "", errorPoints: w.step2.errorPoints || [], aiGraded: !!w.step2.aiGraded },
               step3: {
                 original: w.step3.original,
-                corrected: w.step3.corrected,
-                nativePolish: w.step3.nativePolish,
+                praise: w.step3.praise || "",
+                corrected: w.step3.corrected || "",
+                correctedSentence: w.step3.correctedSentence || w.step3.corrected || "",
+                correctedZh: w.step3.correctedZh || "",
+                nativePolish: w.step3.nativePolish || "",
+                upgradedSentence: w.step3.upgradedSentence || w.step3.nativePolish || "",
+                upgradedZh: w.step3.upgradedZh || "",
                 errorPoints: w.step3.errorPoints || [],
                 highlights: w.step3.highlights,
-                nextTip: w.step3.nextTip
+                nextTip: w.step3.nextTip,
+                aiGraded: !!w.step3.aiGraded
               }
             };
             state.writingReports.unshift(reportEntry);
@@ -8689,6 +9488,8 @@ Student draft: "${text}"`
       }
 
       function switchTab(tab, scrollTop = false) {
+        const homeEl = $("home-dashboard-view");
+        if (homeEl) homeEl.classList.add("is-hidden");
         const navOwner = tab === "quiz"
           ? "vocab"
           : (tab === "grammar-deep" || tab === "time-markers")
@@ -8706,11 +9507,11 @@ Student draft: "${text}"`
         document.querySelectorAll(".tab-panel").forEach(p => {
           p.classList.toggle("active", p.id === `panel-${tab}`);
         });
-        // Hide bottom wooden audio bar on Chat pages so mobile keyboard never covers input
+        // Show floating wooden audio bar ONLY on vocab, grammar, reading & analysis pages
         const woodBar = document.querySelector(".wood-player");
         if (woodBar) {
-          const isChat = tab === "chat" || tab === "chat-notes";
-          woodBar.style.display = isChat ? "none" : "flex";
+          const showAudio = ["vocab", "grammar", "grammar-deep", "time-markers", "reading", "reading-analysis"].includes(tab);
+          woodBar.style.display = showAudio ? "flex" : "none";
         }
         // Trigger check-in lamps automatically according to rules
         if (tab === "grammar-deep") markCheckin("grammar");
@@ -8779,7 +9580,10 @@ Student draft: "${text}"`
           updateDailySyncModalProgress();
           $("vpn-sync-modal")?.classList.add("show");
         });
+        initTreeAndLoginHistory();
         updateHeaderSyncPill();
+        const _wb = document.querySelector(".wood-player");
+        if (_wb) _wb.style.display = "none";
         $("btn-vocab-bank").addEventListener("click", openVocabBank);
         $("btn-settings").addEventListener("click", openApiModal);
 
@@ -8839,6 +9643,9 @@ Student draft: "${text}"`
             unlocked_stories: state.unlockedStories,
             multi_sentences: state.multiSentences,
             writing_reports_history: state.writingReports,
+            treeGrowthDays: state.treeGrowthDays,
+            lastTreeVisitDate: state.lastTreeVisitDate,
+            loginHistoryDates: state.loginHistoryDates,
             vocab_slot_claims: state.vocabSlotClaims,
             last_daily_sync_date: state.lastDailySyncDate,
             used_quiz_sentences: state.usedQuizSentencesByWord,
