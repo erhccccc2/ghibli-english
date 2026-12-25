@@ -3121,6 +3121,35 @@
     .error-point-item .ep-fix { color: var(--forest-dark); font-weight: 700; margin-top: 2px; }
 
 
+    /* === V18: Instant Live Sync Banner === */
+    .sync-live-banner {
+      display: none;
+      margin: 8px 0 10px;
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      line-height: 1.5;
+      text-align: left;
+      word-break: break-word;
+    }
+    .sync-live-banner.show { display: block; }
+    .sync-live-banner.banner-checking {
+      background: #E8F2FC;
+      border: 1px solid #90BCE8;
+      color: #1B4E80;
+    }
+    .sync-live-banner.banner-error {
+      background: #FDECEA;
+      border: 1px solid #E58C83;
+      color: #8E2318;
+    }
+    .sync-live-banner.banner-success {
+      background: #E5F4EA;
+      border: 1px solid #6FB082;
+      color: #215935;
+    }
+
     /* === V17: Compact Header Sync Progress Pill === */
     #header-sync-pill {
       display: inline-flex;
@@ -3875,10 +3904,11 @@
         <div class="sync-stage-item sync-step-row" data-step="3"><span>3/4 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
         <div class="sync-stage-item sync-step-row" data-step="4"><span>4/4 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
       </div>
+      <div class="sync-live-banner" role="status" aria-live="polite"></div>
       <div id="sync-error-box" style="display:none;font-size:0.8rem;font-weight:700;color:#8A2C22;background:#FBE9E5;border:1px solid #DF968B;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
       <div class="modal-actions" style="justify-content:center;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-primary" id="btn-run-daily-sync">已開啟 VPN，立即統一更新全部素材 ✨</button>
-        <button type="button" class="btn-ghost" id="btn-skip-daily-sync">稍後再說（先用離線模式）</button>
+        <button type="button" class="btn-primary" id="btn-run-daily-sync" onclick="window.startUnifiedSync()">已開啟 VPN，立即統一更新全部素材 ✨</button>
+        <button type="button" class="btn-ghost" id="btn-skip-daily-sync" onclick="window.enterOfflineMode()">稍後再說（先用離線模式）</button>
       </div>
     </div>
   </div>
@@ -3922,8 +3952,9 @@
             <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;">
           </label>
           <button type="button" class="btn-ghost" id="btn-import-text" style="padding:6px 11px;font-size:0.78rem;">♻️ 從文字框還原</button>
-          <button type="button" class="btn-ghost" id="btn-settings-resync" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
+          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(true)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
         </div>
+        <div class="sync-live-banner" role="status" aria-live="polite"></div>
         <div class="sync-status-box" id="sync-status-box" aria-live="polite">
           <div class="sync-status-headline" id="sync-status-headline">今日尚有課程素材未同步</div>
           <div class="sync-status-steps" id="sync-status-steps">
@@ -3937,8 +3968,8 @@
       </div>
 
       <div class="modal-actions">
-        <button type="button" class="btn-ghost" id="api-use-fallback">先體驗預設課程</button>
-        <button type="button" class="btn-primary" id="api-save-btn">儲存並開始</button>
+        <button type="button" class="btn-ghost" id="api-use-fallback" onclick="window.enterOfflineMode()">先體驗預設課程</button>
+        <button type="button" class="btn-primary" id="api-save-btn" onclick="window.saveApiKeyAndStart()">儲存並開始</button>
       </div>
     </div>
   </div>
@@ -5219,38 +5250,7 @@ Constraints:
             $("vpn-sync-modal").classList.add("show");
           });
         }
-        if ($("btn-run-daily-sync")) {
-          $("btn-run-daily-sync").addEventListener("click", () => runMasterSync(false));
-        }
-        if ($("btn-skip-daily-sync")) {
-          $("btn-skip-daily-sync").addEventListener("click", () => {
-            $("vpn-sync-modal").classList.remove("show");
-            state.vpnSyncDismissedDate = state.today;
-            storageSet("ghibli_vpn_dismissed_date", state.today);
-            showToast("已進入離線模式，開啟 VPN 後切回畫面仍會自動補齊今日素材！");
-          });
-        }
-        if ($("btn-settings-resync")) {
-          $("btn-settings-resync").addEventListener("click", async () => {
-            // Auto-trim and persist API Key from input box BEFORE syncing
-            const inputEl = $("api-key-input");
-            if (inputEl) {
-              const trimmedKey = inputEl.value.trim();
-              if (trimmedKey) {
-                state.apiKey = trimmedKey;
-                storageSet(STORAGE_KEYS.API_KEY, trimmedKey);
-                if ($("chat-api-hint")) $("chat-api-hint").style.display = "none";
-              }
-            }
-            if (!state.apiKey) {
-              renderSettingsSyncBox("err", "⚠️ 尚未填寫 Gemini API Key，請先在上方輸入框貼上金鑰後再點同步。");
-              showToast("請先在上方貼上 Gemini API Key 再同步！");
-              return;
-            }
-            const alreadyAllReady = getDailyReadinessStatus().allReady;
-            await runMasterSync(alreadyAllReady, { fromSettings: true });
-          });
-        }
+        // Sync & offline buttons are bound globally via inline onclick (startUnifiedSync / enterOfflineMode)
 
         // V14: Auto-resume sync on tab visibility return & window focus
         const triggerAutoResumeSync = () => {
@@ -5903,6 +5903,7 @@ Return ONLY valid JSON:
           stopSyncHeartbeat();
           syncLastFailedStep = 0;
           updateSettingsSyncButton();
+          setLiveSyncBanner("success", "🎉 今日全部課程更新成功！正在自動進入主頁面...");
           renderSettingsSyncBox("done", "🎉 今日 4 大學習素材已全部更新並儲存完畢！現在可關閉 VPN 囉！");
           return true;
         }
@@ -6014,6 +6015,7 @@ Return ONLY valid JSON:
             cfgBtn.classList.add("sync-done");
             cfgBtn.textContent = "✅ 已同步 AI 素材";
           }
+          setLiveSyncBanner("success", "🎉 今日全部課程更新成功！正在自動進入主頁面...");
           renderSettingsSyncBox("done", "🎉 今日 4 大學習素材已全部更新並儲存完畢！現在可關閉 VPN 囉！");
 
           showToast("🎉 今日 4 大學習素材已全部就緒！現在可關閉 VPN 囉！", 4500);
@@ -6040,9 +6042,10 @@ Return ONLY valid JSON:
             errBox.style.display = "block";
             errBox.textContent = friendlyMsg;
           }
+          setLiveSyncBanner("error", `⚠️ 無法連接 AI 伺服器，請先開啟 VPN 連線後再按一次更新！（${rawMsg}）`);
           renderSettingsSyncBox(isNet ? "warn" : "err", friendlyMsg);
 
-          if (btn) btn.textContent = "已開啟 VPN，立即統一更新全部素材 ✨";
+          if (btn) { btn.disabled = false; btn.textContent = "已開啟 VPN，立即統一更新全部素材 ✨"; }
           if (cfgBtn) {
             cfgBtn.disabled = false;
             cfgBtn.classList.remove("sync-done", "sync-running");
@@ -6063,6 +6066,96 @@ Return ONLY valid JSON:
           }
         }
       }
+
+      function setLiveSyncBanner(kind, message) {
+        document.querySelectorAll(".sync-live-banner").forEach(el => {
+          el.classList.remove("show", "banner-checking", "banner-error", "banner-success");
+          if (!message) return;
+          el.textContent = message;
+          if (kind === "checking") el.classList.add("show", "banner-checking");
+          else if (kind === "error") el.classList.add("show", "banner-error");
+          else if (kind === "success") el.classList.add("show", "banner-success");
+          else el.classList.add("show");
+        });
+      }
+
+      window.enterOfflineMode = function() {
+        // 0.01s: unconditionally close ALL modals & backdrop overlays
+        document.querySelectorAll(".overlay").forEach(ov => ov.classList.remove("show"));
+        try {
+          stopSyncHeartbeat();
+        } catch (e) {}
+        try {
+          if (!state.lesson || !Array.isArray(state.lesson.vocab) || !state.lesson.vocab.length) {
+            state.lesson = DEFAULT_LESSON;
+          }
+          renderAll(true);
+          renderReadingArticle();
+          renderReadingAnalysis();
+          updateHeaderSyncPill();
+        } catch (e) {
+          console.error("enterOfflineMode render error:", e);
+        }
+        try { switchTab("vocab", true); } catch (e) {}
+        try { showToast("已進入離線模式，隨時可點右上角膠囊同步今日素材 🌿"); } catch (e) {}
+      };
+
+      window.saveApiKeyAndStart = function() {
+        const inputEl = $("api-key-input");
+        const val = inputEl ? inputEl.value.trim() : "";
+        if (!val) {
+          setLiveSyncBanner("error", "⚠️ 請先貼上有效的 Gemini API Key，或點「先體驗預設課程」。");
+          showToast("請先貼上有效的 Gemini API Key，或點「先體驗預設課程」。");
+          return;
+        }
+        state.apiKey = val;
+        storageSet(STORAGE_KEYS.API_KEY, val);
+        if ($("chat-api-hint")) $("chat-api-hint").style.display = "none";
+        if ($("api-modal")) $("api-modal").classList.remove("show");
+        showToast("API Key 已永久儲存於此裝置 🔑");
+        updateHeaderSyncPill();
+        if (!getDailyReadinessStatus().allReady) {
+          updateDailySyncModalProgress();
+          if ($("vpn-sync-modal")) $("vpn-sync-modal").classList.add("show");
+          startSyncHeartbeat();
+        } else {
+          updateSettingsSyncButton();
+        }
+      };
+
+      window.startUnifiedSync = async function(fromSettings = false) {
+        // 0.01s: auto-trim & persist API Key from input box BEFORE syncing
+        const inputEl = $("api-key-input");
+        if (inputEl && inputEl.value.trim()) {
+          const trimmedKey = inputEl.value.trim();
+          state.apiKey = trimmedKey;
+          storageSet(STORAGE_KEYS.API_KEY, trimmedKey);
+          if ($("chat-api-hint")) $("chat-api-hint").style.display = "none";
+        }
+        if (!state.apiKey) {
+          const noKeyMsg = "⚠️ 尚未填寫 Gemini API Key，請先點右上角 ⚙️ 貼上金鑰後再按一次更新！";
+          setLiveSyncBanner("error", noKeyMsg);
+          renderSettingsSyncBox("err", noKeyMsg);
+          showToast(noKeyMsg, 3600);
+          return false;
+        }
+        // Immediate 0.01s visual feedback on buttons + live banner
+        const mainBtn = $("btn-run-daily-sync");
+        const cfgBtn = $("btn-settings-resync");
+        if (mainBtn) {
+          mainBtn.disabled = true;
+          mainBtn.textContent = "⏳ 正在連接 AI 伺服器，更新中...";
+        }
+        if (cfgBtn) {
+          cfgBtn.disabled = true;
+          cfgBtn.classList.remove("sync-pending", "sync-done");
+          cfgBtn.classList.add("sync-running");
+          cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在連接 AI 伺服器，更新中...`;
+        }
+        setLiveSyncBanner("checking", "📡 正在檢查 VPN 連線並準備更新今日課程，請稍候...");
+        const alreadyAllReady = fromSettings ? getDailyReadinessStatus().allReady : false;
+        return await runMasterSync(alreadyAllReady, { fromSettings: !!fromSettings });
+      };
 
       const runDailyVpnSync = runMasterSync;
 
@@ -8977,30 +9070,7 @@ Student draft: "${text}"`
         setTimeout(() => { ensureMultiSentencesForLesson(); }, 1200);
 
 
-        // Modals
-        $("api-save-btn").addEventListener("click", async () => {
-          const val = $("api-key-input").value.trim();
-          if (!val) {
-            showToast("請先貼上有效的 Gemini API Key，或點「先體驗預設課程」。");
-            return;
-          }
-          state.apiKey = val;
-          storageSet(STORAGE_KEYS.API_KEY, val);
-          $("api-modal").classList.remove("show");
-          $("chat-api-hint").style.display = "none";
-          showToast("API Key 已永久儲存於此裝置 🔑");
-          // Auto-sync all 4 today materials if incomplete
-          if (!getDailyReadinessStatus().allReady) {
-            startSyncHeartbeat();
-            runMasterSync(false, { autoTriggered: true });
-          } else {
-            updateSettingsSyncButton();
-          }
-        });
-        $("api-use-fallback").addEventListener("click", () => {
-          $("api-modal").classList.remove("show");
-          showToast("已載入預設森林課程，隨時可點右上角 ⚙️ 補填金鑰。");
-        });
+        // Modals (save/fallback bound globally via saveApiKeyAndStart / enterOfflineMode)
         $("vocab-modal-close").addEventListener("click", () => $("vocab-modal").classList.remove("show"));
         $("btn-close-reveal").addEventListener("click", () => {
           $("gacha-reveal-modal").classList.remove("show");
