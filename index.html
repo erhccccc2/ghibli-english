@@ -3121,6 +3121,66 @@
     .error-point-item .ep-fix { color: var(--forest-dark); font-weight: 700; margin-top: 2px; }
 
 
+    /* === V21: Home 2x2 Card Grid, Subpage Tabs Bar & .highlight-word === */
+    .home-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .home-entry-card {
+      min-height: 118px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      border: 1px solid rgba(74, 124, 89, 0.18);
+      background: linear-gradient(180deg, #FFFDF8 0%, #F7F2E7 100%);
+      box-shadow: 0 4px 14px rgba(56, 97, 69, 0.08);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+    .home-entry-card:hover {
+      transform: translateY(-2px);
+      border-color: rgba(74, 124, 89, 0.38);
+      box-shadow: 0 8px 20px rgba(56, 97, 69, 0.14);
+    }
+    .home-entry-card:active { transform: scale(0.98); }
+    .home-entry-icon { font-size: 34px; line-height: 1; }
+    .home-entry-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      line-height: 1.2;
+    }
+    .home-entry-sub {
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      line-height: 1.35;
+    }
+    #learning-tabs-bar {
+      display: none;
+      margin: 12px 0 14px;
+    }
+    #learning-tabs-bar.is-visible { display: grid; }
+    #learning-tabs-bar .tab-btn.active {
+      background: #FFFFFF;
+      color: var(--forest-dark);
+      box-shadow: 0 3px 10px rgba(56, 97, 69, 0.14);
+      border-color: rgba(74, 124, 89, 0.25);
+    }
+    .highlight-word {
+      display: inline;
+      background: linear-gradient(180deg, transparent 58%, #FCE39D 58%);
+      color: #385E43;
+      font-weight: 800;
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
     /* === V20: Minimalist Home Dashboard, 8-Stage Tree Garden & Campfire Calendar === */
     #home-dashboard-view {
       padding-top: 14px;
@@ -3650,8 +3710,33 @@
       </div>
     </section>
 
-    <!-- Learning Systems Navigation (4 Main Tabs) -->
-    <nav class="tabs-bar" role="tablist" aria-label="四大主要學習分頁">
+    <!-- V21: 2x2 Home Entry Cards Grid -->
+    <div class="home-grid-2x2" aria-label="四大主題學習入口">
+      <button type="button" class="home-entry-card" onclick="switchTab('vocab', true)">
+        <span class="home-entry-icon">🃏</span>
+        <span class="home-entry-title">生字卡</span>
+        <span class="home-entry-sub">每日 6 字翻轉與 8 時段挑戰</span>
+      </button>
+      <button type="button" class="home-entry-card" onclick="switchTab('grammar', true)">
+        <span class="home-entry-icon">📝</span>
+        <span class="home-entry-title">核心句子</span>
+        <span class="home-entry-sub">實用生活句型與朗讀</span>
+      </button>
+      <button type="button" class="home-entry-card" onclick="switchTab('reading', true)">
+        <span class="home-entry-icon">📖</span>
+        <span class="home-entry-title">短文閱讀</span>
+        <span class="home-entry-sub">2 篇生活短文與連掃查片語</span>
+      </button>
+      <button type="button" class="home-entry-card" onclick="switchTab('chat', true)">
+        <span class="home-entry-icon">✍️</span>
+        <span class="home-entry-title">作文站</span>
+        <span class="home-entry-sub">四頁搭積木微寫作</span>
+      </button>
+    </div>
+    </div><!-- /#home-dashboard-view -->
+
+    <!-- V21: Horizontal 4-Tab Bar (visible ONLY inside the 4 learning pages) -->
+    <nav class="tabs-bar" id="learning-tabs-bar" role="tablist" aria-label="四大主要學習分頁">
       <button class="tab-btn active" role="tab" aria-selected="true" data-tab="vocab">
         <span>🃏</span><span>生字卡</span>
       </button>
@@ -3665,7 +3750,6 @@
         <span>✍️</span><span>作文站</span>
       </button>
     </nav>
-    </div><!-- /#home-dashboard-view -->
 
     <!-- SYSTEM 1A: Vocab Cards Page -->
     <section class="tab-panel" id="panel-vocab" role="tabpanel" style="padding-bottom:100px;">
@@ -6461,6 +6545,8 @@ Return ONLY valid JSON:
         const homeEl = $("home-dashboard-view");
         if (homeEl) homeEl.classList.remove("is-hidden");
         document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+        const tabsBar = $("learning-tabs-bar");
+        if (tabsBar) tabsBar.classList.remove("is-visible");
         const woodBar = document.querySelector(".wood-player");
         if (woodBar) woodBar.style.display = "none";
         updateHeaderSyncPill();
@@ -7660,8 +7746,9 @@ Return ONLY valid JSON:
         const words = (state.lesson.vocab || [])
           .map(v => (v.word || "").trim().toLowerCase())
           .filter(Boolean);
-        if (!words.length) return escapeHtml(sentence || "");
-        const escaped = escapeHtml(sentence || "");
+        const mdConverted = escapeHtml(String(sentence || "")).replace(/\*\*([^*]+)\*\*/g, '<span class="highlight-word">$1</span>').replace(/\*\*/g, "");
+        if (!words.length || mdConverted.includes('class="highlight-word"')) return mdConverted;
+        const escaped = mdConverted;
         const parts = escaped.split(/(\s+)/);
         return parts.map(tok => {
           if (!tok.trim()) return tok;
@@ -7710,8 +7797,8 @@ Return ONLY valid JSON:
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span style="font-size:0.78rem;font-weight:700;color:var(--forest-dark);background:var(--forest-soft);padding:3px 10px;border-radius:999px;">Sentence #${idx + 1}</span>
               <div style="display:flex;align-items:center;gap:6px;">
-                <button type="button" class="audio-chip small" data-speak="${escapeHtml(g.sentence)}">🔊 朗讀此句</button>
-                <button type="button" class="mic-btn" data-mic-sentence="${escapeHtml(g.sentence)}" data-mic-target="core-mic-fb-${idx}">🎙️ 跟讀練習</button>
+                <button type="button" class="audio-chip small" data-speak="${escapeHtml(String(g.sentence || "").replace(/\*\*/g, ""))}">🔊 朗讀此句</button>
+                <button type="button" class="mic-btn" data-mic-sentence="${escapeHtml(String(g.sentence || "").replace(/\*\*/g, ""))}" data-mic-target="core-mic-fb-${idx}">🎙️ 跟讀練習</button>
               </div>
             </div>
             <div class="core-en">${highlightVocabInSentence(g.sentence)}</div>
@@ -7736,7 +7823,7 @@ Return ONLY valid JSON:
           sCard.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span style="font-size:0.78rem;font-weight:700;color:var(--forest-dark);background:var(--sun-soft);padding:3px 10px;border-radius:999px;">Sentence #${idx + 1}</span>
-              <button type="button" class="audio-chip small" data-speak="${escapeHtml(g.sentence)}">🔊 朗讀原句</button>
+              <button type="button" class="audio-chip small" data-speak="${escapeHtml(String(g.sentence || "").replace(/\*\*/g, ""))}">🔊 朗讀原句</button>
             </div>
             <div class="core-en" style="font-size:1.06rem;">${highlightVocabInSentence(g.sentence)}</div>
             <div class="core-zh" style="font-size:0.88rem;">${escapeHtml(g.zh || "")}</div>
@@ -9508,6 +9595,11 @@ Student draft: "${text}"`
           p.classList.toggle("active", p.id === `panel-${tab}`);
         });
         // Show floating wooden audio bar ONLY on vocab, grammar, reading & analysis pages
+        const tabsBar = $("learning-tabs-bar");
+        if (tabsBar) {
+          const isLearningPage = ["vocab", "quiz", "grammar", "grammar-deep", "time-markers", "reading", "reading-analysis", "chat", "chat-notes"].includes(tab);
+          tabsBar.classList.toggle("is-visible", isLearningPage);
+        }
         const woodBar = document.querySelector(".wood-player");
         if (woodBar) {
           const showAudio = ["vocab", "grammar", "grammar-deep", "time-markers", "reading", "reading-analysis"].includes(tab);
