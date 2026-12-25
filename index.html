@@ -3121,6 +3121,52 @@
     .error-point-item .ep-fix { color: var(--forest-dark); font-weight: 700; margin-top: 2px; }
 
 
+    /* === V17: Compact Header Sync Progress Pill === */
+    #header-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      line-height: 1;
+      white-space: nowrap;
+      flex-shrink: 0;
+      cursor: pointer;
+      border: 1px solid rgba(90, 96, 92, 0.25);
+      background: #ECEFE9;
+      color: #4A524D;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.12s ease;
+    }
+    #header-sync-pill:active { transform: scale(0.96); }
+    #header-sync-pill.pill-idle {
+      background: #ECEFE9;
+      color: #4A524D;
+      border-color: rgba(90, 96, 92, 0.26);
+    }
+    #header-sync-pill.pill-partial {
+      background: #FFF3CC;
+      color: #7A5406;
+      border-color: #E0B85A;
+    }
+    #header-sync-pill.pill-done {
+      background: var(--forest, #4A7C59);
+      color: #FFFFFF;
+      border-color: var(--forest-dark, #386145);
+      box-shadow: 0 2px 6px rgba(56, 97, 69, 0.22);
+    }
+    #header-sync-pill .pill-icon {
+      display: inline-block;
+      font-size: 0.78rem;
+      line-height: 1;
+    }
+    #header-sync-pill.is-spinning .pill-icon {
+      animation: syncSpin 0.9s linear infinite;
+    }
+
     /* === V15: Reading Analysis Sub-page === */
     .analysis-sub-tabs {
       display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px;
@@ -3277,6 +3323,9 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" id="header-sync-pill" class="pill-idle" title="查看今日 4 大素材同步進度">
+          <span class="pill-icon">🔄</span><span class="pill-text">0/4</span>
+        </button>
         <button class="btn-ghost" id="btn-vocab-bank" title="檢視已累積的生字庫">
           <span>📚</span><span class="hide-sm">字庫</span>
         </button>
@@ -5588,7 +5637,10 @@ Words: ${listStr}`
 
       async function generateDailyDynamicGrammar() {
         const liveToday = formatLocalDate(new Date());
-        const vocabStr = (state.lesson.vocab || []).map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
+        let savedToday = null;
+        try { savedToday = JSON.parse(storageGet(STORAGE_KEYS.LESSON_PREFIX + liveToday) || "null"); } catch {}
+        const vocabArr = (savedToday?.vocab?.length ? savedToday.vocab : (state.lesson?.vocab || [])).slice(0, 6);
+        const vocabStr = vocabArr.map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
         const data = await callGemini({
           contents: [{
             role: "user",
@@ -5634,6 +5686,41 @@ Provide exactly 4 items.`
             }
           }
         });
+        updateHeaderSyncPill();
+      }
+
+      function updateHeaderSyncPill() {
+        const pill = $("header-sync-pill");
+        if (!pill) return;
+        const liveToday = formatLocalDate(new Date());
+        if (state.today !== liveToday) {
+          state.today = liveToday;
+        }
+        const st = getDailyReadinessStatus();
+        const doneCount = [st.todayVocabReady, st.todayReadingReady, st.todayGrammarReady, st.todayWritingReady].filter(Boolean).length;
+        const iconEl = pill.querySelector(".pill-icon");
+        const textEl = pill.querySelector(".pill-text");
+
+        pill.classList.remove("pill-idle", "pill-partial", "pill-done", "is-spinning");
+        if (doneCount >= 4) {
+          pill.classList.add("pill-done");
+          if (iconEl) iconEl.textContent = "✅";
+          if (textEl) textEl.textContent = "4/4";
+          pill.title = "今日 4 大 AI 素材已全部就緒（點擊查看明細）";
+        } else if (doneCount > 0 || syncInProgress) {
+          pill.classList.add("pill-partial");
+          if (syncInProgress) pill.classList.add("is-spinning");
+          if (iconEl) iconEl.textContent = "🔄";
+          if (textEl) textEl.textContent = `${doneCount}/4`;
+          pill.title = syncInProgress
+            ? `正在同步今日素材（${doneCount}/4）`
+            : `今日已完成 ${doneCount}/4 項素材（點擊繼續同步）`;
+        } else {
+          pill.classList.add("pill-idle");
+          if (iconEl) iconEl.textContent = "🔄";
+          if (textEl) textEl.textContent = "0/4";
+          pill.title = "今日素材尚未更新（點擊開啟同步視窗）";
+        }
       }
 
       function updateDailySyncModalProgress() {
@@ -5645,6 +5732,7 @@ Provide exactly 4 items.`
         setSyncStageUI(2, st.todayReadingReady ? "done" : "", st.todayReadingReady ? "✅ 已完成" : "待機");
         setSyncStageUI(3, st.todayGrammarReady ? "done" : "", st.todayGrammarReady ? "✅ 已完成" : "待機");
         setSyncStageUI(4, st.todayWritingReady ? "done" : "", st.todayWritingReady ? "✅ 已完成" : "待機");
+        updateHeaderSyncPill();
       }
 
       function renderSettingsSyncBox(mode = "", customHeadline = "") {
@@ -6183,7 +6271,10 @@ Return ONLY valid JSON:
       }
 
       async function generateDailyReadingStories() {
-        const vocabArr = (state.lesson.vocab || []).slice(0, 6);
+        const liveToday = formatLocalDate(new Date());
+        let savedToday = null;
+        try { savedToday = JSON.parse(storageGet(STORAGE_KEYS.LESSON_PREFIX + liveToday) || "null"); } catch {}
+        const vocabArr = (savedToday?.vocab?.length ? savedToday.vocab : (state.lesson?.vocab || [])).slice(0, 6);
         const vocabStr = vocabArr.map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
         const s1 = await generateSingleReadingStory(0, vocabStr);
         const s2 = await generateSingleReadingStory(1, vocabStr);
@@ -8591,6 +8682,11 @@ Student draft: "${text}"`
           renderAll(true);
           showToast(`已切換至 ${pickedDate} 課程 📅`);
         });
+        $("header-sync-pill")?.addEventListener("click", () => {
+          updateDailySyncModalProgress();
+          $("vpn-sync-modal")?.classList.add("show");
+        });
+        updateHeaderSyncPill();
         $("btn-vocab-bank").addEventListener("click", openVocabBank);
         $("btn-settings").addEventListener("click", openApiModal);
 
@@ -8877,7 +8973,7 @@ Student draft: "${text}"`
           renderStoryGallery();
         });
         renderVocabSlotBar();
-        setInterval(renderVocabSlotBar, 60000);
+        setInterval(() => { renderVocabSlotBar(); updateHeaderSyncPill(); }, 60000);
         setTimeout(() => { ensureMultiSentencesForLesson(); }, 1200);
 
 
