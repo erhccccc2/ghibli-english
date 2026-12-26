@@ -3774,10 +3774,55 @@
       body.ghibli-printing > *:not(#ghibli-pdf-print-host) { display: none !important; }
       #ghibli-pdf-print-host { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; background: #fff !important; }
     }
+
+    /* V34: Single-line sync step status badge + floating 3-state AI/VPN top banner */
+    .sync-step-state {
+      white-space: nowrap !important;
+      flex-shrink: 0 !important;
+      margin-left: 8px !important;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    #global-ai-banner {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 9999;
+      max-width: min(94vw, 520px);
+      width: max-content;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      transition: transform 0.24s ease, opacity 0.24s ease;
+      opacity: 0;
+      pointer-events: none;
+      text-align: center;
+    }
+    #global-ai-banner.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+    #global-ai-banner.ai-running { background: linear-gradient(135deg, #2563EB, #1D4ED8); }
+    #global-ai-banner.ai-success { background: linear-gradient(135deg, #16A34A, #15803D); }
+    #global-ai-banner.ai-error   { background: linear-gradient(135deg, #EA580C, #DC2626); }
+    .vpn-hint-note {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--ink-muted);
+      margin-top: 6px;
+      width: 100%;
+    }
   </style>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
 <body>
+  <div id="global-ai-banner" role="status" aria-live="polite"></div>
 
   <!-- Top Bar -->
   <header class="topbar">
@@ -4127,7 +4172,7 @@
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
             <button type="button" class="btn-ghost" id="btn-mid-reroll" style="padding:6px 10px;font-size:0.75rem;">🔄 中途換題</button>
-            <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3</button>
+            <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3（需打開 VPN）</button>
           </div>
         </div>
 
@@ -4144,6 +4189,7 @@
           <div id="w-step1-list"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;">
             <button type="button" class="btn-primary" id="btn-w-check-step1">✨ 檢查並領取 10 粒糖</button>
+          <div class="vpn-hint-note">💡 需打開 VPN 才可由 AI 老師逐點批改（未開 VPN 亦可先暫存作答草稿）</div>
             <button type="button" class="btn-sun" id="btn-w-to-step2" style="display:none;">前往 Step 2 ➔</button>
           </div>
         </div>
@@ -4165,6 +4211,7 @@
             <button type="button" class="btn-ghost" data-wstep="1">⬅ 回 Step 1</button>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" id="btn-w-check-step2">✨ 提交短句並領取 10 粒糖</button>
+          <div class="vpn-hint-note">💡 需打開 VPN 才可由 AI 老師逐點批改（未開 VPN 亦可先暫存作答草稿）</div>
               <button type="button" class="btn-sun" id="btn-w-to-step3" style="display:none;">前往 Step 3 ➔</button>
             </div>
           </div>
@@ -4203,6 +4250,7 @@
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:8px;">
             <button type="button" class="btn-ghost" data-wstep="2">⬅ 回 Step 2</button>
             <button type="button" class="btn-primary" id="btn-w-submit-step3">🎉 完成微寫作並查看整合報告</button>
+          <div class="vpn-hint-note">💡 需打開 VPN 才可由 AI 老師逐點批改（未開 VPN 亦可先暫存作答草稿）</div>
           </div>
         </div>
 
@@ -4490,7 +4538,7 @@
             <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;">
           </label>
           <button type="button" class="btn-ghost" id="btn-import-text" style="padding:6px 11px;font-size:0.78rem;">♻️ 從文字框還原</button>
-          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(false)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
+          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(false)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材（需打開 VPN）</button>
         </div>
         <div class="sync-live-banner" role="status" aria-live="polite"></div>
         <div class="sync-status-box" id="sync-status-box" aria-live="polite">
@@ -5228,7 +5276,7 @@
         }
       }
 
-      async function callGemini(body, timeoutMs = 15000) {
+      async function callGemini(body, timeoutMs = 12000) {
         const savedApiKey = String(state.apiKey || "").trim();
         if (!savedApiKey) throw new Error("NO_API_KEY");
         const models = ["gemini-3.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
@@ -8711,7 +8759,7 @@ Return ONLY valid JSON:
         if (!btn) return;
         const cnt = getWritingGradedCount();
         btn.classList.toggle("graded-all", cnt >= 3);
-        btn.textContent = cnt >= 3 ? "✅ 批改完成 3/3" : `📝 批改功課 ${cnt}/3`;
+        btn.textContent = cnt >= 3 ? "✅ 批改完成 3/3" : `📝 批改功課 ${cnt}/3（需打開 VPN）`;
       }
 
       function renderErrorPointsHtml(points, isAiGraded = false) {
@@ -9042,6 +9090,24 @@ Return ONLY valid JSON:
       window.checkWritingStep2 = checkWritingStep2;
       window.checkWritingStep3 = checkWritingStep3;
 
+      let _aiBannerTimer = null;
+      function showGlobalAiBanner(mode, text, autoHideMs = 0) {
+        const el = $("global-ai-banner");
+        if (!el) return;
+        clearTimeout(_aiBannerTimer);
+        el.classList.remove("ai-running", "ai-success", "ai-error");
+        if (mode === "running") el.classList.add("ai-running");
+        else if (mode === "success") el.classList.add("ai-success");
+        else if (mode === "error") el.classList.add("ai-error");
+        el.textContent = text;
+        el.classList.add("show");
+        if (autoHideMs > 0) {
+          _aiBannerTimer = setTimeout(() => el.classList.remove("show"), autoHideMs);
+        }
+      }
+      window.showGlobalAiBanner = showGlobalAiBanner;
+
+      // Wrap gradeAllWritingDrafts with 3-state button + top banner feedback
       window.gradeAllWritingDrafts = async function() {
         const w = state.writing;
         if (!w) return;
@@ -9050,7 +9116,8 @@ Return ONLY valid JSON:
           return;
         }
         const btn = $("btn-grade-homework");
-        if (btn) { btn.disabled = true; btn.textContent = "⏳ 進行中 1/3"; }
+        if (btn) { btn.disabled = true; btn.textContent = "⏳ 連線 AI 進行中..."; }
+        showGlobalAiBanner("running", "⏳ 正在連線 AI 進行中...（若長時間無回應，請確認是否已開啟 VPN）");
         try {
           if (w.step1?.[0]?.userText && w.step1?.[1]?.userText && !w.step1.every(q => q.aiGraded)) {
             await checkWritingStep1();
@@ -9066,9 +9133,13 @@ Return ONLY valid JSON:
           updateWritingGradeButton();
           updateHeaderSyncPill();
           renderWritingStation();
+          if (btn) { btn.textContent = "✅ 已完成！"; }
+          showGlobalAiBanner("success", "✅ 已完成！AI 生成與批改結果已儲存（現在可關閉 VPN 離線使用）", 4000);
           showToast("🎉 AI 老師逐點批改完成！快去第 4 頁查看整合報告！");
         } catch (err) {
-          showToast(`⚠️ 無法連接 AI 老師，請先開啟 VPN 連線後再按批改功課！（${err?.message || "連線逾時"}）`, 4200);
+          if (btn) { btn.textContent = "❌ 失敗（請開 VPN 重試）"; }
+          showGlobalAiBanner("error", "❌ 連線失敗：無法連上 Google AI，請先打開 VPN 連線後再試一次！", 5000);
+          showToast("❌ 無法連上 Google AI，請先打開 VPN 後重試！", 4200);
         } finally {
           if (btn) btn.disabled = false;
           updateWritingGradeButton();
@@ -9113,6 +9184,82 @@ Return ONLY valid JSON:
         });
       }
 
+      const OFFLINE_STORY_SCENARIOS = [
+        { topic: "週末清晨市集尋寶記", prompt: "延續剛才去市集嘅畫面，寫出你買咗或者發現咗乜嘢特別嘅嘢（試用 1–3 個今日生字）", guide: "試下用 First / Then / After that 交代由出門去市集到買完嘢嘅順序，加一句 because 講點解鍾意！" },
+        { topic: "轉角咖啡店的午後小歇", prompt: "接住入咖啡店嘅場景，形容杯飲品、環境氣氛或者同邊個傾計", guide: "將 Step 1 嘅入店動作接住 Step 2 嘅細節，最後加一句感覺點解呢個下午好放鬆！" },
+        { topic: "下雨天的居家小料理", prompt: "延續落雨留喺屋企整嘢食嘅故事，講下整咗乜嘢同味道點樣", guide: "用 when it rained 開始，再講整嘢食嘅過程同結果，最後用一句話總結自己嘅滿足感！" },
+        { topic: "黃昏海邊散步與微風", prompt: "延續傍晚行海邊嘅畫面，寫出你見到嘅風景或者同朋友講咗乜嘢", guide: "用時間詞帶出由黃昏到入夜嘅變化，再用 because 解釋點解鍾意呢個散步習慣！" },
+        { topic: "獨立書店的意外發現", prompt: "接住行入書店嘅情節，講下你揭開咗邊本書或者諗起乜嘢回憶", guide: "先交代點解會行入書店，再寫你嘅發現，最後用 so / therefore 總結你嘅心情！" },
+        { topic: "公園草地上的輕鬆野餐", prompt: "延續同朋友喺公園草地坐低嘅場景，寫出你哋帶咗咩食物同傾咗咩話題", guide: "試下用 and 同 while 串連大家一齊食嘢、傾計嘅輕鬆畫面，收尾加句覺得好開心！" },
+        { topic: "整理書桌與沖一杯熱茶", prompt: "接住執拾書桌嘅動作，形容執完之後個空間同沖茶嘅享受時刻", guide: "對比執之前同執之後嘅感覺，加上 because 表達點解整潔嘅桌面令人心情更好！" },
+        { topic: "傍晚出門買剛出爐麵包", prompt: "延續行去麵包店嘅故事，寫出聞到嘅香氣同揀咗邊款包返屋企", guide: "由行出門口聞到香味寫起，接住排隊同返到屋企試食嘅細節，寫成温暖小日記！" }
+      ];
+
+      function buildOfflineStoryTopic(seedOffset = 0) {
+        const vPool = (state.lesson && Array.isArray(state.lesson.vocab) && state.lesson.vocab.length >= 2)
+          ? state.lesson.vocab
+          : DEFAULT_LESSON.vocab;
+        const n = vPool.length;
+        const idx = Math.abs(seedOffset) % OFFLINE_STORY_SCENARIOS.length;
+        const sc = OFFLINE_STORY_SCENARIOS[idx];
+        const w1 = vPool[(idx) % n];
+        const w2 = vPool[(idx + 1) % n];
+        const s2Words = [vPool[(idx + 2) % n], vPool[(idx + 3) % n], vPool[(idx + 4) % n]].map(v => ({
+          word: v.word, meaning: v.meaning_zh || ""
+        }));
+        return {
+          topic: sc.topic,
+          storyGuideYue: sc.guide,
+          step1: [
+            { word: w1.word, meaning: w1.meaning_zh || "", example: w1.example || `It was very ${w1.word} today.`, hint_yue: `照板煮碗用「${w1.word}」講出故事開場一句`, userText: "", done: false, aiGraded: false, feedback: "", corrected: "" },
+            { word: w2.word, meaning: w2.meaning_zh || "", example: w2.example || `I noticed something ${w2.word} there.`, hint_yue: `用「${w2.word}」延續同一個故事畫面`, userText: "", done: false, aiGraded: false, feedback: "", corrected: "" }
+          ],
+          step2: {
+            prompt: sc.prompt,
+            words: s2Words,
+            userText: "", done: false, aiGraded: false, feedback: "", corrected: ""
+          },
+          step3: {
+            mode: "A", original: "", userText: "", done: false, aiGraded: false,
+            corrected: "", correctedSentence: "", nativePolish: "", upgradedSentence: "",
+            praise: "", errorPoints: [], highlights: [], nextTip: ""
+          }
+        };
+      }
+
+      function applyNextOfflineOrPooledTopic(roundNum, completedCount) {
+        let pool = [];
+        try { pool = JSON.parse(storageGet("writingTopicPool") || "[]"); } catch { pool = []; }
+        let picked = null;
+        if (Array.isArray(pool) && pool.length > 0) {
+          picked = pool.shift();
+          storageSet("writingTopicPool", JSON.stringify(pool));
+        } else {
+          state._offlineTopicSeq = (state._offlineTopicSeq || 0) + 1;
+          picked = buildOfflineStoryTopic(state._offlineTopicSeq);
+        }
+        const prev = state.writing || {};
+        state.writing = {
+          ...picked,
+          round: roundNum,
+          completedRoundsToday: completedCount,
+          savedReportForRound: false,
+          usedExclusions: prev.usedExclusions || { topics: [], step1Words: [], step2Topics: [], step2Words: [] },
+          step1Claimed: prev.step1Claimed || false,
+          step2Claimed: prev.step2Claimed || false,
+          step3Claimed: prev.step3Claimed || false
+        };
+        if ($("w-step3-guide-tip") && picked.storyGuideYue) {
+          $("w-step3-guide-tip").innerHTML = `📖 故事串連引導：${escapeHtml(picked.storyGuideYue)}`;
+        }
+        state.writingStep = 1;
+        saveWritingState();
+        setWritingStep(1);
+        showToast("✅ 已離線切換全新連貫故事題組（免開 VPN）");
+      }
+      window.buildOfflineStoryTopic = buildOfflineStoryTopic;
+      window.applyNextOfflineOrPooledTopic = applyNextOfflineOrPooledTopic;
+
       function handleMidRerollClick() {
         const w = state.writing;
         if (!w) return;
@@ -9139,7 +9286,27 @@ Return ONLY valid JSON:
           s2: rNum === 1 ? !!dr.wR1_step2 : !!dr.wR2_step2,
           s3: rNum === 1 ? ((dr.wR1_step3 || 0) > 0) : ((dr.wR2_step3 || 0) > 0)
         };
-        generateNewWritingTopic(!!state.apiKey, prevEx, rNum, w.completedRoundsToday || 0).then(() => {
+        let hasPool = false;
+        try { const _p = JSON.parse(storageGet("writingTopicPool") || "[]"); hasPool = Array.isArray(_p) && _p.length > 0; } catch {}
+        if (hasPool || !state.apiKey) {
+          applyNextOfflineOrPooledTopic(rNum, w.completedRoundsToday || 0);
+          if (state.writing) {
+            state.writing.step1Claimed = savedClaims.s1;
+            state.writing.step2Claimed = savedClaims.s2;
+            state.writing.step3Claimed = savedClaims.s3;
+            saveWritingState();
+          }
+          return;
+        }
+        generateNewWritingTopic(true, prevEx, rNum, w.completedRoundsToday || 0).then(() => {
+          if (state.writing) {
+            state.writing.step1Claimed = savedClaims.s1;
+            state.writing.step2Claimed = savedClaims.s2;
+            state.writing.step3Claimed = savedClaims.s3;
+            saveWritingState();
+          }
+        }).catch(() => {
+          applyNextOfflineOrPooledTopic(rNum, w.completedRoundsToday || 0);
           if (state.writing) {
             state.writing.step1Claimed = savedClaims.s1;
             state.writing.step2Claimed = savedClaims.s2;
@@ -10415,7 +10582,7 @@ Student draft: "${text}"`
         btn.classList.remove("sync-running");
         btn.classList.toggle("sync-done", ready);
         btn.classList.toggle("sync-pending", !ready);
-        btn.textContent = ready ? "✅ 今日課程已同步（明日凌晨解鎖更新）" : "🔄 同步 AI 素材";
+        btn.textContent = ready ? "✅ 今日課程已全部同步（明日解鎖更新）" : "🔄 同步 AI 素材（需打開 VPN）";
         if (ready) {
           renderSettingsSyncBox("done", "今日 1/5～4/5 課程已鎖定（點擊僅會批改未完成作文功課或補齊缺漏）");
         } else if (syncLastFailedStep > 0) {
