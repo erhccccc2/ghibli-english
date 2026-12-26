@@ -4126,6 +4126,7 @@
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
             <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
+            <button type="button" class="btn-ghost" id="btn-mid-reroll" style="padding:6px 10px;font-size:0.75rem;">🔄 中途換題</button>
             <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3</button>
           </div>
         </div>
@@ -6731,6 +6732,7 @@ Return ONLY valid JSON:
       }
 
       window.enterOfflineMode = function() {
+        state.offlineEntered = true;
         // 0.01s: unconditionally close ALL modals & backdrop overlays
         document.querySelectorAll(".overlay").forEach(ov => ov.classList.remove("show"));
         try {
@@ -8857,7 +8859,19 @@ Return ONLY valid JSON:
         `;
       }
 
-      function downloadWritingReportPdf(rep) {
+      function openNativePrintPdf(host) {
+        host.style.display = "block";
+        document.body.classList.add("ghibli-printing");
+        setTimeout(() => {
+          try { window.print(); } catch (e) { console.error(e); }
+          setTimeout(() => {
+            document.body.classList.remove("ghibli-printing");
+            host.style.display = "none";
+          }, 800);
+        }, 120);
+      }
+
+      function downloadReportPDF(rep) {
         if (!rep) {
           showToast("⚠️ 找不到可匯出的報告內容！");
           return;
@@ -8876,41 +8890,63 @@ Return ONLY valid JSON:
         }
         host.innerHTML = htmlStr;
 
-        if (typeof window.html2pdf === "function") {
-          showToast("📄 正在生成學習報告 PDF...");
-          host.style.display = "block";
+        const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || "");
+        if (isMobile || typeof window.html2pdf !== "function") {
+          showToast("📄 請在跳出的視窗選擇「儲存為 PDF」即可下載！");
+          openNativePrintPdf(host);
+          return;
+        }
+
+        let settled = false;
+        const fallbackTimer = setTimeout(() => {
+          if (!settled) {
+            settled = true;
+            showToast("📄 改用系統「儲存為 PDF」對話框...");
+            openNativePrintPdf(host);
+          }
+        }, 1500);
+
+        showToast("📄 正在生成學習報告 PDF...");
+        host.style.display = "block";
+        try {
           window.html2pdf().set({
             margin: [10, 10, 10, 10],
             filename,
             image: { type: "jpeg", quality: 0.96 },
-            html2canvas: { scale: 2, useCORS: true, logging: false },
+            html2canvas: { scale: 2, useCORS: true, logging: false, scrollY: 0, scrollX: 0, windowWidth: 794 },
             jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
-          }).from(host).save().then(() => {
+          }).from(host).outputPdf("blob").then(blob => {
+            if (settled) return;
+            settled = true;
+            clearTimeout(fallbackTimer);
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = filename;
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(() => {
+              document.body.removeChild(a);
+              URL.revokeObjectURL(url);
+            }, 400);
             host.style.display = "none";
             showToast(`✅ 已下載：${filename}`);
           }).catch(() => {
-            host.style.display = "block";
-            document.body.classList.add("ghibli-printing");
-            window.print();
-            setTimeout(() => {
-              document.body.classList.remove("ghibli-printing");
-              host.style.display = "none";
-            }, 600);
+            if (settled) return;
+            settled = true;
+            clearTimeout(fallbackTimer);
+            openNativePrintPdf(host);
           });
-        } else {
-          // Pure offline fallback via browser print-to-PDF (zero VPN needed!)
-          showToast("📄 離線模式：請在列印視窗選擇「儲存為 PDF」即可下載！");
-          host.style.display = "block";
-          document.body.classList.add("ghibli-printing");
-          setTimeout(() => {
-            window.print();
-            setTimeout(() => {
-              document.body.classList.remove("ghibli-printing");
-              host.style.display = "none";
-            }, 600);
-          }, 120);
+        } catch (e) {
+          if (!settled) {
+            settled = true;
+            clearTimeout(fallbackTimer);
+            openNativePrintPdf(host);
+          }
         }
       }
+      function downloadWritingReportPdf(rep) { return downloadReportPDF(rep); }
+      window.downloadReportPDF = downloadReportPDF;
       window.downloadWritingReportPdf = downloadWritingReportPdf;
 
       function renderSelectedHistoryReport(rep) {
@@ -8963,8 +8999,9 @@ Return ONLY valid JSON:
             </div>
           </div>
         `;
+        window.currentSelectedReport = rep;
         if ($("btn-hist-download-pdf")) {
-          $("btn-hist-download-pdf").addEventListener("click", () => downloadWritingReportPdf(rep));
+          $("btn-hist-download-pdf").addEventListener("click", () => downloadReportPDF(window.currentSelectedReport));
         }
       }
 
@@ -9076,6 +9113,46 @@ Return ONLY valid JSON:
         });
       }
 
+      function handleMidRerollClick() {
+        const w = state.writing;
+        if (!w) return;
+        const rNum = w.round || 1;
+        const dr = state.dailyRewards || {};
+        const hasClaimedPartial = rNum === 1
+          ? !!(dr.wR1_step1 || dr.wR1_step2 || (dr.wR1_step3 || 0) > 0)
+          : !!(dr.wR2_step1 || dr.wR2_step2 || (dr.wR2_step3 || 0) > 0);
+
+        if (hasClaimedPartial) {
+          const ok = confirm("本輪已有部分步驟領過糖果。確定要中途換新題目嗎？\n\n・已領過糖果的步驟會維持鎖定（純練習不重複發糖）\n・不會觸發抽卡，也不會消耗每日首通抽卡資格");
+          if (!ok) return;
+        }
+
+        const prevEx = w.usedExclusions || { topics: [], step1Words: [], step2Topics: [], step2Words: [] };
+        if (w.topic && !prevEx.topics.includes(w.topic)) prevEx.topics.push(w.topic);
+        (w.step1 || []).forEach(q => { if (q.word && !prevEx.step1Words.includes(q.word)) prevEx.step1Words.push(q.word); });
+        if (w.step2?.prompt && !prevEx.step2Topics.includes(w.step2.prompt)) prevEx.step2Topics.push(w.step2.prompt);
+        (w.step2?.words || []).forEach(v => { if (v.word && !prevEx.step2Words.includes(v.word)) prevEx.step2Words.push(v.word); });
+
+        // Strictly preserve step1Claimed / step2Claimed / step3Claimed flags across mid-round topic switch
+        const savedClaims = {
+          s1: rNum === 1 ? !!dr.wR1_step1 : !!dr.wR2_step1,
+          s2: rNum === 1 ? !!dr.wR1_step2 : !!dr.wR2_step2,
+          s3: rNum === 1 ? ((dr.wR1_step3 || 0) > 0) : ((dr.wR2_step3 || 0) > 0)
+        };
+        generateNewWritingTopic(!!state.apiKey, prevEx, rNum, w.completedRoundsToday || 0).then(() => {
+          if (state.writing) {
+            state.writing.step1Claimed = savedClaims.s1;
+            state.writing.step2Claimed = savedClaims.s2;
+            state.writing.step3Claimed = savedClaims.s3;
+            saveWritingState();
+          }
+        });
+        setWritingStep(1);
+        showToast(hasClaimedPartial
+          ? "已中途換新題目（已領糖步驟維持鎖定，純練習不重發）"
+          : "已中途換新題目，完整保留本輪領糖資格 🌿");
+      }
+
       function updateBottomNewTopicButton() {
         const btn = $("btn-bottom-new-topic");
         if (!btn) return;
@@ -9086,51 +9163,61 @@ Return ONLY valid JSON:
         const step2Done = !!(w && w.step2 && w.step2.done);
         const step3Done = !!(w && w.step3 && w.step3.done);
 
-        if (claimedDate === today) {
-          btn.disabled = true;
-          btn.textContent = "✅ 今日已完成換題與首通抽卡（明天再來）";
-        } else if (step1Done && step2Done && step3Done) {
-          btn.disabled = false;
-          btn.textContent = "🔄 再挑戰一題（換新題目 · 🎁 送 1 抽）";
-        } else {
+        if (!(step1Done && step2Done && step3Done)) {
           btn.disabled = true;
           btn.textContent = "🔒 完成 Step 1–3 提交後解鎖換新題目";
+        } else if (claimedDate === today) {
+          btn.disabled = false;
+          btn.textContent = "🔄 再換一題純練習（今日首通抽卡已領）";
+        } else {
+          btn.disabled = false;
+          btn.textContent = "🔄 再挑戰一題（換新題目 · 🎁 送 1 抽）";
         }
       }
 
       function handleBottomNewTopicClick() {
         const w = state.writing;
+        if (!w) return;
         const today = formatLocalDate(new Date());
         const claimedDate = storageGet("writingRerollClaimedDate") || "";
-        if (claimedDate === today) {
-          return;
-        }
         const step1Done = !!(w && Array.isArray(w.step1) && w.step1.length && w.step1.every(q => q && q.done));
         const step2Done = !!(w && w.step2 && w.step2.done);
         const step3Done = !!(w && w.step3 && w.step3.done);
-        if (!(step1Done && step2Done && step3Done)) {
-          return;
-        }
-        // Record daily claim immediately so double-clicks cannot trigger twice
-        storageSet("writingRerollClaimedDate", today);
-        updateBottomNewTopicButton();
+        if (!(step1Done && step2Done && step3Done)) return;
 
-        // 1. Trigger 1 free gacha draw (no candy cost) with animation & 28-story unlock check
-        try {
-          if (typeof performGachaDraw === "function") {
-            performGachaDraw(0, 1);
+        if (claimedDate !== today) {
+          // Case 3a: First full clear today -> claim free 1 pull & advance to Round 2
+          storageSet("writingRerollClaimedDate", today);
+          updateBottomNewTopicButton();
+          try {
+            if (typeof performGachaDraw === "function") performGachaDraw(0, 1);
+          } catch (e) {
+            console.error("Writing reroll free gacha error:", e);
           }
-        } catch (e) {
-          console.error("Writing reroll free gacha error:", e);
-        }
-
-        // 2. Load a brand-new topic set, clear Step 1-3 inputs, and switch to Round 2
-        if (typeof startNextWritingRound === "function") {
-          startNextWritingRound();
+          // Formally advance to Round 2 and reset per-round claim flags
+          if (state.writing) {
+            state.writing.step1Claimed = false;
+            state.writing.step2Claimed = false;
+            state.writing.step3Claimed = false;
+          }
+          if (typeof startNextWritingRound === "function") {
+            startNextWritingRound();
+          } else {
+            generateNewWritingTopic(true, null, 2, Math.max(w.completedRoundsToday || 0, 1));
+          }
+          setWritingStep(1);
         } else {
-          generateNewWritingTopic(true, null, 2, Math.max(w.completedRoundsToday || 0, 1));
+          // Case 3b: Already claimed today's first-clear draw -> pure practice topic switch
+          const prevEx = w.usedExclusions || { topics: [], step1Words: [], step2Topics: [], step2Words: [] };
+          if (w.topic && !prevEx.topics.includes(w.topic)) prevEx.topics.push(w.topic);
+          const nextRound = Math.max(3, (w.round || 2) + 1);
+          generateNewWritingTopic(!!state.apiKey, prevEx, nextRound, Math.max(w.completedRoundsToday || 0, 2));
+          setWritingStep(1);
+          showToast("已切換純練習新題目（今日首通抽卡與糖果已領取）🌿");
         }
       }
+
+      window.handleMidRerollClick = handleMidRerollClick;
 
       function renderWritingStation() {
         const w = state.writing;
@@ -9171,7 +9258,8 @@ Return ONLY valid JSON:
           </div>
         `).join("");
         $("btn-w-to-step2").style.display = step1Done ? "inline-flex" : "none";
-        $("btn-w-check-step1").textContent = state.dailyRewards.wStep1 ? "🔄 重新檢查（今日已領獎）" : "✨ 檢查並領取 10 粒糖";
+        const _s1Locked = (w.round || 1) === 1 ? !!state.dailyRewards.wR1_step1 : !!state.dailyRewards.wR2_step1;
+        $("btn-w-check-step1").textContent = _s1Locked ? "🔄 已領過本輪糖果，純練習不重發" : "✨ 檢查並領取 10 粒糖";
 
         // Render Step 2
         $("w-step2-prompt").textContent = w.step2.prompt;
@@ -9191,7 +9279,8 @@ Return ONLY valid JSON:
         }
         updateWritingGradeButton();
         $("btn-w-to-step3").style.display = w.step2.done ? "inline-flex" : "none";
-        $("btn-w-check-step2").textContent = state.dailyRewards.wStep2 ? "🔄 重新提交（今日已領獎）" : "✨ 提交短句並領取 10 粒糖";
+        const _s2Locked = (w.round || 1) === 1 ? !!state.dailyRewards.wR1_step2 : !!state.dailyRewards.wR2_step2;
+        $("btn-w-check-step2").textContent = _s2Locked ? "🔄 已領過本輪糖果，純練習不重發" : "✨ 提交短句並領取 10 粒糖";
 
         // Render Step 3 building blocks & mood cards
         const blocks = [
@@ -10714,6 +10803,7 @@ Student draft: "${text}"`
           });
         });
         if ($("btn-bottom-new-topic")) $("btn-bottom-new-topic").addEventListener("click", handleBottomNewTopicClick);
+        if ($("btn-mid-reroll")) $("btn-mid-reroll").addEventListener("click", handleMidRerollClick);
         $("btn-w-check-step1").addEventListener("click", checkStep1);
         $("btn-w-to-step2").addEventListener("click", () => setWritingStep(2));
         $("btn-w-check-step2").addEventListener("click", checkStep2);
@@ -10792,6 +10882,19 @@ Student draft: "${text}"`
         if ($("btn-ex-cancel")) $("btn-ex-cancel").addEventListener("click", () => {
           pendingExchangeCardId = null;
           $("card-exchange-modal")?.classList.remove("show");
+        });
+
+
+        // V33: Universal click-outside-backdrop to close all modals/overlays cleanly
+        document.querySelectorAll('.overlay, [id$="-modal"]').forEach(ov => {
+          if (!ov.classList.contains("overlay") && !ov.classList.contains("modal-overlay")) return;
+          ov.addEventListener("click", (ev) => {
+            if (ev.target !== ov) return;
+            // Only keep initial welcome API modal open when no API key AND user hasn't entered offline mode yet
+            if (ov.id === "api-modal" && !state.apiKey && !state.offlineEntered) return;
+            if (ov.id === "card-exchange-modal") pendingExchangeCardId = null;
+            ov.classList.remove("show");
+          });
         });
 
         // Clickable Hero Stats -> Linked Pages
