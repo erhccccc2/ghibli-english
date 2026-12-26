@@ -4154,7 +4154,7 @@
         <div class="writing-page" id="writing-page-3">
           <div class="w-card">
             <div style="font-size:0.8rem;font-weight:700;color:var(--forest-dark);">🧱 積木輔助區（剛才寫好或修正後的句子）</div>
-            <div style="font-size:0.78rem;color:var(--ink-muted);" id="w-step3-guide-tip">試下將下面幾塊積木串埋一齊，加句感受就完成今日微寫作！</div>
+            <div style="font-size:0.78rem;color:var(--ink-muted);" id="w-step3-guide-tip">📖 故事串連引導：先用 Step 1 交代場景同動作，再接住 Step 2 嘅細節，試下加入時間順序（<code>First / Then / After that</code>）、原因（<code>because</code>）同最後一句個人感受小結，把積木串成一篇有畫面嘅小故事！</div>
             <div class="w-block-list" id="w-step3-blocks"></div>
           </div>
 
@@ -4456,7 +4456,7 @@
             <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;">
           </label>
           <button type="button" class="btn-ghost" id="btn-import-text" style="padding:6px 11px;font-size:0.78rem;">♻️ 從文字框還原</button>
-          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(true)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
+          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(false)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
         </div>
         <div class="sync-live-banner" role="status" aria-live="polite"></div>
         <div class="sync-status-box" id="sync-status-box" aria-live="polite">
@@ -6412,32 +6412,34 @@ Words: ${listStr}`
           contents: [{
             role: "user",
             parts: [{
-              text: `Create TWO completely non-repeating beginner A2-B1 writing challenge rounds for a Hong Kong learner (use warm Hong Kong Cantonese hints).
-Weekly pool: ${weekStr}
-Today pool: ${todayStr}
+              text: `Create TWO completely non-repeating coherent story-trilogy writing rounds (CEFR A2-B1) for a Hong Kong learner using warm Hong Kong Cantonese hints.
+STRICT RULE: Both Step 1's 2 words AND Step 2's 3 words MUST ALL be chosen strictly from TODAY'S 6 VOCAB WORDS below: [${todayStr}].
+Step 1, Step 2, and Step 3 in each round MUST belong to the SAME connected everyday story scenario so the learner can combine Step 1 + Step 2 sentences into a smooth mini-story in Step 3.
 Return ONLY valid JSON:
 {
   "round1": {
-    "topic": "輕鬆小主題1（繁中）",
+    "topic": "連貫生活故事主題1（繁中）",
     "step1": [
-      {"word": "w1", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
-      {"word": "w2", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
     ],
     "step2": {
-      "prompt": "日常生活小題目1（廣東話）",
-      "words": [{"word": "t1", "meaning": "繁中"}, {"word": "t2", "meaning": "繁中"}, {"word": "t3", "meaning": "繁中"}]
-    }
+      "prompt": "延續 Step 1 故事嘅日常情境問題（廣東話）",
+      "words": [{"word": "today word", "meaning": "繁中"}, {"word": "today word", "meaning": "繁中"}, {"word": "today word", "meaning": "繁中"}]
+    },
+    "storyGuideYue": "廣東話具體引導點樣用時間順序、because 原因同感受小結將前面幾句串成有畫面嘅小短文"
   },
   "round2": {
-    "topic": "完全不同的輕鬆小主題2（繁中）",
+    "topic": "完全不同的連貫故事主題2（繁中）",
     "step1": [
-      {"word": "w3", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
-      {"word": "w4", "meaning": "繁中", "example": "Simple 5-8 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
     ],
     "step2": {
-      "prompt": "完全不同的生活小題目2（廣東話）",
-      "words": [{"word": "t4", "meaning": "繁中"}, {"word": "t5", "meaning": "繁中"}, {"word": "t6", "meaning": "繁中"}]
-    }
+      "prompt": "延續 Round 2 故事嘅生活情境問題（廣東話）",
+      "words": [{"word": "today word", "meaning": "繁中"}, {"word": "today word", "meaning": "繁中"}, {"word": "today word", "meaning": "繁中"}]
+    },
+    "storyGuideYue": "廣東話具體引導點樣加上時間順序、原因同感受小結串連故事"
   }
 }`
             }]
@@ -6477,6 +6479,30 @@ Return ONLY valid JSON:
         }
 
         const st = getDailyReadinessStatus();
+        // Strict daily lock: once today's 1/5-4/5 are generated, never overwrite them!
+        if (st.allReady) {
+          forceAll = false;
+          // If user has ungraded writing drafts, run Step 5/5 grading only
+          const hasPendingDrafts = !!(
+            state.writing && (
+              (state.writing.step1?.[0]?.userText && state.writing.step1?.[1]?.userText && !state.writing.step1.every(q => q.aiGraded)) ||
+              (state.writing.step2?.userText && !state.writing.step2.aiGraded) ||
+              (state.writing.step3?.userText && !state.writing.step3.aiGraded)
+            )
+          );
+          if (hasPendingDrafts && typeof window.gradeAllWritingDrafts === "function") {
+            updateSettingsSyncButton();
+            await window.gradeAllWritingDrafts();
+            return true;
+          }
+          stopSyncHeartbeat();
+          syncLastFailedStep = 0;
+          updateSettingsSyncButton();
+          setLiveSyncBanner("success", "✅ 今日課程已同步並鎖定（明日凌晨解鎖更新）");
+          renderSettingsSyncBox("done", "✅ 今日 1/5～4/5 課程已同步並鎖定，防止誤按重洗（明日凌晨解鎖更新）。");
+          showToast("✅ 今日課程已同步（明日凌晨解鎖更新）");
+          return true;
+        }
         if (!forceAll && st.allReady) {
           stopSyncHeartbeat();
           syncLastFailedStep = 0;
@@ -7364,6 +7390,7 @@ Return ONLY valid JSON:
           }],
           generationConfig: { temperature: 0.72, responseMimeType: "application/json", maxOutputTokens: 4096 }
         }, 22000);
+        const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
         const parsed = safeParseJSON(raw);
         if (!parsed || !Array.isArray(parsed.sentences) || parsed.sentences.length < 3) {
           throw new Error(`短文 ${storyIndex + 1} 格式不完整`);
@@ -8734,6 +8761,13 @@ Return ONLY valid JSON:
         `).join("");
       }
 
+      async function checkWritingStep1() { return await checkStep1(); }
+      async function checkWritingStep2() { return await checkStep2(); }
+      async function checkWritingStep3() { return await submitStep3(); }
+      window.checkWritingStep1 = checkWritingStep1;
+      window.checkWritingStep2 = checkWritingStep2;
+      window.checkWritingStep3 = checkWritingStep3;
+
       window.gradeAllWritingDrafts = async function() {
         const w = state.writing;
         if (!w) return;
@@ -9962,9 +9996,9 @@ Student draft: "${text}"`
         btn.classList.remove("sync-running");
         btn.classList.toggle("sync-done", ready);
         btn.classList.toggle("sync-pending", !ready);
-        btn.textContent = ready ? "✅ 已同步 AI 素材" : "🔄 同步 AI 素材";
+        btn.textContent = ready ? "✅ 今日課程已同步（明日凌晨解鎖更新）" : "🔄 同步 AI 素材";
         if (ready) {
-          renderSettingsSyncBox("done", "今日素材已全部就緒（點擊可強制重新生成）");
+          renderSettingsSyncBox("done", "今日 1/5～4/5 課程已鎖定（點擊僅會批改未完成作文功課或補齊缺漏）");
         } else if (syncLastFailedStep > 0) {
           renderSettingsSyncBox("warn");
         } else {
