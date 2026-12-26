@@ -4373,6 +4373,19 @@
     <div class="modal-card" style="max-width:360px;text-align:center;" id="card-detail-body"></div>
   </div>
 
+  <!-- Single-Card x5 Exchange Confirmation Modal -->
+  <div class="overlay" id="card-exchange-modal" role="dialog" aria-modal="true" aria-labelledby="card-exchange-title" style="z-index:260;">
+    <div class="modal-card" style="max-width:380px;text-align:center;">
+      <div id="ex-card-icon" style="margin-bottom:8px;"></div>
+      <h2 class="modal-title" id="card-exchange-title" style="justify-content:center;font-size:1.08rem;">♻️ 單卡五換一兌換確認</h2>
+      <p id="ex-card-msg" style="font-size:0.88rem;line-height:1.58;color:var(--ink);margin:10px 0 16px;"></p>
+      <div class="modal-actions" style="justify-content:center;gap:10px;flex-wrap:wrap;">
+        <button type="button" class="btn-sun" id="btn-ex-confirm">是（扣除 5 張換 1 新卡）</button>
+        <button type="button" class="btn-ghost" id="btn-ex-cancel">否（關閉）</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Writing History Report Library Modal -->
   <div class="overlay" id="writing-history-modal" role="dialog" aria-modal="true" aria-labelledby="writing-history-title">
@@ -4513,6 +4526,7 @@
         WRITING_REPORTS: "writing_reports_history",
         VOCAB_SLOT_CLAIMS: "ghibli_vocab_slot_claims",
         ARCHIVE_SLOT_CLAIMS: "archiveVocabSlotClaims",
+        UNLOCKED_CARD_IDS: "ghibli_unlocked_card_ids",
         LAST_DAILY_SYNC: "lastDailySyncDate",
         WRITING_PRESETS_PREFIX: "ghibli_writing_presets_",
         USED_QUIZ_SENTENCES: "ghibli_used_quiz_sentences",
@@ -4889,6 +4903,7 @@
         quizMode: "daily",
         vocabSlotClaims: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
         archiveVocabSlotClaims: (() => { try { const o = JSON.parse(storageGet("archiveVocabSlotClaims") || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
+        unlockedCardIds: (() => { try { const a = JSON.parse(storageGet("ghibli_unlocked_card_ids") || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } })(),
         lastDailySyncDate: storageGet(STORAGE_KEYS.LAST_DAILY_SYNC) || "",
         usedQuizSentencesByWord: (() => { try { const o = JSON.parse(storageGet(STORAGE_KEYS.USED_QUIZ_SENTENCES) || "{}"); return o && typeof o === "object" && !Array.isArray(o) ? o : {}; } catch { return {}; } })(),
         writingPresets: null,
@@ -9703,9 +9718,94 @@ Student draft: "${text}"`
         state.storiesCatalog = BUILTIN_STORIES;
       }
 
-      function isCardOwnedByNum(num) {
-        return (state.collectedCards[String(num).padStart(3, "0")] || 0) > 0;
+      function isCardUnlocked(cardId) {
+        return (state.collectedCards[cardId] || 0) > 0 || (Array.isArray(state.unlockedCardIds) && state.unlockedCardIds.includes(cardId));
       }
+
+      function markCardUnlocked(cardId) {
+        if (!Array.isArray(state.unlockedCardIds)) state.unlockedCardIds = [];
+        if (!state.unlockedCardIds.includes(cardId)) {
+          state.unlockedCardIds.push(cardId);
+          storageSet(STORAGE_KEYS.UNLOCKED_CARD_IDS, JSON.stringify(state.unlockedCardIds));
+        }
+      }
+
+      function isCardOwnedByNum(num) {
+        const id = String(num).padStart(3, "0");
+        return isCardUnlocked(id);
+      }
+
+      let pendingExchangeCardId = null;
+
+      function openCardExchangeModal(cardId) {
+        const card = CARD_CATALOG.find(x => x.id === cardId);
+        if (!card) return;
+        const cnt = state.collectedCards[card.id] || 0;
+        if (cnt < 5) return;
+        pendingExchangeCardId = card.id;
+        if ($("ex-card-icon")) $("ex-card-icon").innerHTML = cardSvgBadge(card, 74);
+        if ($("ex-card-msg")) {
+          $("ex-card-msg").textContent = `✨『${card.name_zh}』已擁有 x${cnt} 張！是否扣除 5 張，立即兌換抽 1 張全新卡片？`;
+        }
+        $("card-exchange-modal")?.classList.add("show");
+      }
+
+      function findFirstExchangeableCard() {
+        return CARD_CATALOG.find(c => (state.collectedCards[c.id] || 0) >= 5) || null;
+      }
+
+      function confirmCardExchange() {
+        const cid = pendingExchangeCardId;
+        pendingExchangeCardId = null;
+        if (!cid) {
+          $("card-exchange-modal")?.classList.remove("show");
+          return;
+        }
+        const card = CARD_CATALOG.find(x => x.id === cid);
+        const cnt = state.collectedCards[cid] || 0;
+        if (!card || cnt < 5) {
+          $("card-exchange-modal")?.classList.remove("show");
+          return;
+        }
+
+        // Preserve unlocked=true forever so 28 linked story recipes are never broken!
+        markCardUnlocked(cid);
+        state.collectedCards[cid] = Math.max(0, cnt - 5);
+        storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
+
+        $("card-exchange-modal")?.classList.remove("show");
+        $("card-detail-modal")?.classList.remove("show");
+
+        // Guarantee 100% NEW unlocked card if any remain; otherwise +30 candies
+        const unowned = CARD_CATALOG.filter(c => !isCardUnlocked(c.id));
+        if (!unowned.length) {
+          renderGachaGallery();
+          awardCandies(30, "🎉 全圖鑑 100 張皆已解鎖！改贈 +30 顆金平糖獎勵！");
+          return;
+        }
+
+        const picked = unowned[Math.floor(Math.random() * unowned.length)];
+        state.collectedCards[picked.id] = (state.collectedCards[picked.id] || 0) + 1;
+        markCardUnlocked(picked.id);
+        storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
+        checkAndUnlockStories();
+        renderGachaGallery();
+
+        const grid = $("gacha-reveal-grid");
+        if (grid) {
+          grid.innerHTML = `
+            <div class="reveal-card ${picked.rarity === "secret" ? "secret" : ""}">
+              <span class="rc-badge new">🆕 五換一必出新卡!</span>
+              <div style="margin-top:10px;">${cardSvgBadge(picked, 64)}</div>
+              <div class="rc-id">#${picked.id} ${picked.rarity === "secret" ? "✨ 傳說隱藏" : "典藏水彩"}</div>
+              <div class="rc-name">${escapeHtml(picked.name_zh)}</div>
+            </div>
+          `;
+        }
+        $("gacha-reveal-modal")?.classList.add("show");
+      }
+
+      window.openCardExchangeModal = openCardExchangeModal;
 
       function checkAndUnlockStories() {
         const catalog = state.storiesCatalog.length ? state.storiesCatalog : BUILTIN_STORIES;
@@ -9878,12 +9978,19 @@ Student draft: "${text}"`
               <h3 style="margin:6px 0 4px;font-size:1.25rem;color:var(--forest-dark);">${escapeHtml(card.name_zh)}</h3>
               <div style="font-size:0.88rem;color:var(--ink-muted);margin-bottom:10px;">${escapeHtml(card.name_en)}</div>
               <div style="font-size:0.82rem;font-weight:700;color:#6B4D0C;background:var(--sun-soft);display:inline-block;padding:4px 12px;border-radius:999px;">已擁有 x${cnt} 張</div>
-              <div class="modal-actions" style="justify-content:center;margin-top:16px;">
+              <div class="modal-actions" style="justify-content:center;gap:8px;flex-wrap:wrap;margin-top:16px;">
+                ${cnt >= 5 ? `<button type="button" class="btn-sun" id="btn-detail-exchange-5">♻ 消耗 5 張換 1 新卡</button>` : ""}
                 <button type="button" class="btn-primary" id="btn-close-card-detail">關閉</button>
               </div>
             `;
+            if ($("btn-detail-exchange-5")) {
+              $("btn-detail-exchange-5").addEventListener("click", () => openCardExchangeModal(card.id));
+            }
             $("btn-close-card-detail").addEventListener("click", () => $("card-detail-modal").classList.remove("show"));
             $("card-detail-modal").classList.add("show");
+            if (cnt >= 5) {
+              setTimeout(() => openCardExchangeModal(card.id), 160);
+            }
           });
         });
       }
@@ -10451,7 +10558,17 @@ Student draft: "${text}"`
           if (state.pendingStoryUnlocks.length > 0) {
             const nextSt = state.pendingStoryUnlocks.shift();
             setTimeout(() => showStoryModal(nextSt, true), 180);
+            return;
           }
+          const exCard = findFirstExchangeableCard();
+          if (exCard) {
+            setTimeout(() => openCardExchangeModal(exCard.id), 220);
+          }
+        });
+        if ($("btn-ex-confirm")) $("btn-ex-confirm").addEventListener("click", confirmCardExchange);
+        if ($("btn-ex-cancel")) $("btn-ex-cancel").addEventListener("click", () => {
+          pendingExchangeCardId = null;
+          $("card-exchange-modal")?.classList.remove("show");
         });
 
         // Clickable Hero Stats -> Linked Pages
