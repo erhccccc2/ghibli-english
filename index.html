@@ -3756,7 +3756,26 @@
       cursor: pointer;
       font-size: 0.82rem;
     }
+
+    /* V31: Writing history single-report selector & offline print PDF layout */
+    #history-report-selector {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(74, 124, 89, 0.35);
+      background: #FFFDF8;
+      color: var(--forest-dark);
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      cursor: pointer;
+    }
+    @media print {
+      body.ghibli-printing > *:not(#ghibli-pdf-print-host) { display: none !important; }
+      #ghibli-pdf-print-host { display: block !important; position: static !important; width: 100% !important; padding: 0 !important; background: #fff !important; }
+    }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
 <body>
 
@@ -4191,7 +4210,7 @@
           <div id="w-report-content"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:12px;">
             <button type="button" class="btn-ghost" data-wstep="3">⬅ 回 Step 3 修改</button>
-            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-ghost" id="btn-w-copy-report">📋 一鍵複製整份報告</button><button type="button" class="btn-sun" id="btn-bottom-new-topic" disabled>🔒 完成 Step 1–3 提交後解鎖換新題目</button></div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;"><button type="button" class="btn-primary" id="btn-w-download-pdf">📄 下載完整學習報告 PDF</button><button type="button" class="btn-sun" id="btn-bottom-new-topic" disabled>🔒 完成 Step 1–3 提交後解鎖換新題目</button></div>
           </div>
         </div>
 
@@ -4394,7 +4413,8 @@
         <h2 class="modal-title" id="writing-history-title" style="margin:0;">📚 歷史整合報告庫</h2>
         <button type="button" class="btn-ghost" id="btn-close-writing-history" style="padding:5px 10px;font-size:0.8rem;">關閉</button>
       </div>
-      <p class="section-desc" style="margin-bottom:10px;">依日期完整保存你每一次（第 1 次 / 第 2 次）的作文挑戰整合報告。</p>
+      <p class="section-desc" style="margin-bottom:8px;">僅收錄經 AI 老師正式批改完成之報告。請選擇場次查看單一完整報告：</p>
+      <select id="history-report-selector" aria-label="選擇場次日期報告"></select>
       <div id="writing-history-list"></div>
     </div>
   </div>
@@ -8738,42 +8758,244 @@ Return ONLY valid JSON:
         `;
       }
 
-      function renderWritingHistoryModal() {
-        const list = $("writing-history-list");
-        if (!list) return;
-        const reports = state.writingReports || [];
-        if (!reports.length) {
-          list.innerHTML = `<div class="w-history-card" style="text-align:center;color:var(--ink-muted);">目前尚未有已存檔的整合報告，完成一次 4 頁作文挑戰就會自動永久記錄在這裡喔！</div>`;
+      function isValidGradedReport(rep) {
+        if (!rep || typeof rep !== "object") return false;
+        const s3 = rep.step3 || {};
+        const rawStr = JSON.stringify(rep);
+        if (rawStr.includes("已暫存作答草稿") || rawStr.includes("已暫存你的作答草稿")) return false;
+        const corr3 = String(s3.correctedSentence || s3.corrected || "").trim();
+        if (!corr3 || corr3 === "—") return false;
+        if (s3.aiGraded === false) return false;
+        return !!(s3.aiGraded || s3.praise || s3.nativePolish || s3.upgradedSentence || (Array.isArray(s3.errorPoints) && s3.errorPoints.length));
+      }
+
+      function buildCurrentWritingReportObj() {
+        const w = state.writing;
+        if (!w) return null;
+        return {
+          id: `${state.today}_r${w.round || 1}_live`,
+          date: state.today,
+          round: w.round || 1,
+          topic: w.topic || "",
+          mode: w.step3?.mode || "A",
+          candies: 0,
+          todayVocab: (state.lesson?.vocab || []).map(v => `${v.word}（${v.meaning_zh || ""}）`),
+          step1: (w.step1 || []).map(q => ({ word: q.word, userText: q.userText || "", praise: q.praise || "", corrected: q.corrected || "", correctedSentence: q.correctedSentence || q.corrected || "", correctedZh: q.correctedZh || "", upgradedSentence: q.upgradedSentence || "", upgradedZh: q.upgradedZh || "", errorPoints: q.errorPoints || [], aiGraded: !!q.aiGraded })),
+          step2: { prompt: w.step2?.prompt || "", userText: w.step2?.userText || "", praise: w.step2?.praise || "", corrected: w.step2?.corrected || "", correctedSentence: w.step2?.correctedSentence || w.step2?.corrected || "", correctedZh: w.step2?.correctedZh || "", upgradedSentence: w.step2?.upgradedSentence || "", upgradedZh: w.step2?.upgradedZh || "", errorPoints: w.step2?.errorPoints || [], aiGraded: !!w.step2?.aiGraded },
+          step3: {
+            original: w.step3?.original || w.step3?.userText || "",
+            praise: w.step3?.praise || "",
+            corrected: w.step3?.corrected || "",
+            correctedSentence: w.step3?.correctedSentence || w.step3?.corrected || "",
+            correctedZh: w.step3?.correctedZh || "",
+            nativePolish: w.step3?.nativePolish || "",
+            upgradedSentence: w.step3?.upgradedSentence || w.step3?.nativePolish || "",
+            upgradedZh: w.step3?.upgradedZh || "",
+            errorPoints: w.step3?.errorPoints || [],
+            highlights: w.step3?.highlights || [],
+            nextTip: w.step3?.nextTip || "",
+            aiGraded: !!w.step3?.aiGraded
+          }
+        };
+      }
+
+      function renderPdfErrorPointsHtml(points) {
+        if (!Array.isArray(points) || !points.length) return `<div style="color:#2E6B47;font-size:12px;margin-top:4px;">🌟 零文法錯誤！用字自然！</div>`;
+        return `<ul style="margin:6px 0 0;padding-left:18px;font-size:12px;line-height:1.55;">` + points.map(pt => {
+          if (typeof pt === "string") return `<li>${escapeHtml(pt)}</li>`;
+          return `<li style="margin-bottom:4px;">${pt.issue ? `<div><b>❌ 問題：</b>${escapeHtml(pt.issue)}</div>` : ""}${pt.reason ? `<div><b>💡 原因：</b>${escapeHtml(pt.reason)}</div>` : ""}${pt.fix ? `<div><b>✅ 改法：</b>${escapeHtml(pt.fix)}</div>` : ""}</li>`;
+        }).join("") + `</ul>`;
+      }
+
+      function buildReportPdfHtml(rep) {
+        const vList = Array.isArray(rep.todayVocab) && rep.todayVocab.length
+          ? rep.todayVocab.join("、")
+          : (state.lesson?.vocab || []).map(v => `${v.word}（${v.meaning_zh || ""}）`).join("、");
+        const s1Html = (rep.step1 || []).map((q, i) => `
+          <div style="border:1px solid #DFD5C5;border-radius:8px;padding:10px 12px;margin-bottom:8px;background:#FFFDF8;">
+            <div style="font-weight:700;color:#2E523A;margin-bottom:4px;">第 ${i + 1} 題（指定生字：${escapeHtml(q.word || "")}）</div>
+            <div style="font-size:12px;"><b>學生作答：</b>${escapeHtml(q.userText || "—")}</div>
+            <div style="font-size:12px;color:#2E523A;margin-top:3px;"><b>✅ 正確修正句：</b>${escapeHtml(q.correctedSentence || q.corrected || "—")}${q.correctedZh ? `（${escapeHtml(q.correctedZh)}）` : ""}</div>
+            ${q.praise ? `<div style="font-size:12px;margin-top:3px;"><b>老師總評：</b>${escapeHtml(q.praise)}</div>` : ""}
+            ${renderPdfErrorPointsHtml(q.errorPoints)}
+          </div>
+        `).join("");
+        const s2 = rep.step2 || {};
+        const s3 = rep.step3 || {};
+        return `
+          <div style="font-family:'Noto Sans TC','Quicksand',sans-serif;color:#2D342E;padding:18px;max-width:740px;margin:0 auto;">
+            <div style="border-bottom:2px solid #4A7C59;padding-bottom:10px;margin-bottom:14px;">
+              <div style="font-size:20px;font-weight:800;color:#2E523A;">🌿 Ghibli English Studio 學習報告</div>
+              <div style="font-size:12px;color:#667068;margin-top:4px;">日期：${escapeHtml(rep.date || state.today)} ｜ 回合：第 ${rep.round || 1} 次 ｜ 難度：選項 ${escapeHtml(rep.mode || "A")}</div>
+              <div style="font-size:13px;font-weight:700;color:#2E523A;margin-top:6px;">本週主題：${escapeHtml(rep.topic || "—")}</div>
+              <div style="font-size:12px;margin-top:4px;"><b>今日 6 生字：</b>${escapeHtml(vList || "—")}</div>
+            </div>
+            <h3 style="font-size:14px;color:#2E523A;margin:12px 0 6px;">Step 1：照樣造句</h3>
+            ${s1Html || "<div style='font-size:12px;'>—</div>"}
+            <h3 style="font-size:14px;color:#2E523A;margin:12px 0 6px;">Step 2：生活創作短句</h3>
+            <div style="border:1px solid #DFD5C5;border-radius:8px;padding:10px 12px;background:#FFFDF8;font-size:12px;line-height:1.55;">
+              <div><b>題目：</b>${escapeHtml(s2.prompt || "—")}</div>
+              <div><b>學生作答：</b>${escapeHtml(s2.userText || "—")}</div>
+              <div style="color:#2E523A;"><b>✅ 正確修正句：</b>${escapeHtml(s2.correctedSentence || s2.corrected || "—")}${s2.correctedZh ? `（${escapeHtml(s2.correctedZh)}）` : ""}</div>
+              ${s2.praise ? `<div><b>老師總評：</b>${escapeHtml(s2.praise)}</div>` : ""}
+              ${renderPdfErrorPointsHtml(s2.errorPoints)}
+            </div>
+            <h3 style="font-size:14px;color:#2E523A;margin:12px 0 6px;">Step 3：自由微寫作（選項 ${escapeHtml(rep.mode || "A")}）</h3>
+            <div style="border:1px solid #DFD5C5;border-radius:8px;padding:10px 12px;background:#FFFDF8;font-size:12px;line-height:1.6;">
+              <div><b>學生全文：</b>${escapeHtml(s3.original || "—")}</div>
+              <div style="color:#2E523A;margin-top:4px;"><b>✅ 自然修正句：</b>${escapeHtml(s3.correctedSentence || s3.corrected || "—")}${s3.correctedZh ? `（${escapeHtml(s3.correctedZh)}）` : ""}</div>
+              <div style="color:#854d0e;margin-top:4px;"><b>✨ 地道加分句：</b>${escapeHtml(s3.upgradedSentence || s3.nativePolish || "—")}${s3.upgradedZh ? `（${escapeHtml(s3.upgradedZh)}）` : ""}</div>
+              ${renderPdfErrorPointsHtml(s3.errorPoints)}
+            </div>
+            <h3 style="font-size:14px;color:#2E523A;margin:12px 0 6px;">💌 廣東話老師總評與小貼士</h3>
+            <div style="border:1px solid #C8A96A;border-radius:8px;padding:10px 12px;background:#FBF7EC;font-size:12px;line-height:1.6;">
+              <div><b>老師總評：</b>${escapeHtml(s3.praise || "做得好好，繼續保持每日輕鬆寫英語嘅習慣！")}</div>
+              ${Array.isArray(s3.highlights) && s3.highlights.length ? `<div style="margin-top:4px;"><b>亮點：</b>${escapeHtml(s3.highlights.join("；"))}</div>` : ""}
+              ${s3.nextTip ? `<div style="margin-top:4px;"><b>下次小貼士：</b>${escapeHtml(s3.nextTip)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }
+
+      function downloadWritingReportPdf(rep) {
+        if (!rep) {
+          showToast("⚠️ 找不到可匯出的報告內容！");
           return;
         }
-        const overLimitNote = reports.length >= 100 ? `<div class="w-history-card" style="background:#FFF6D8;border-color:#D49B27;color:#6B4D0C;font-size:0.78rem;font-weight:700;">💡 歷史報告已累積 ${reports.length} 篇！建議到右上角「⚙️ 設定 → 匯出學習進度」備份保存，以節省瀏覽器空間。</div>` : "";
-        list.innerHTML = overLimitNote + reports.map(rep => `
+        const safeDate = String(rep.date || state.today).replace(/[^0-9-]/g, "");
+        const roundNum = rep.round || 1;
+        const filename = `Ghibli_English_Report_${safeDate}_第${roundNum}次.pdf`;
+        const htmlStr = buildReportPdfHtml(rep);
+
+        let host = $("ghibli-pdf-print-host");
+        if (!host) {
+          host = document.createElement("div");
+          host.id = "ghibli-pdf-print-host";
+          host.style.display = "none";
+          document.body.appendChild(host);
+        }
+        host.innerHTML = htmlStr;
+
+        if (typeof window.html2pdf === "function") {
+          showToast("📄 正在生成學習報告 PDF...");
+          host.style.display = "block";
+          window.html2pdf().set({
+            margin: [10, 10, 10, 10],
+            filename,
+            image: { type: "jpeg", quality: 0.96 },
+            html2canvas: { scale: 2, useCORS: true, logging: false },
+            jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+          }).from(host).save().then(() => {
+            host.style.display = "none";
+            showToast(`✅ 已下載：${filename}`);
+          }).catch(() => {
+            host.style.display = "block";
+            document.body.classList.add("ghibli-printing");
+            window.print();
+            setTimeout(() => {
+              document.body.classList.remove("ghibli-printing");
+              host.style.display = "none";
+            }, 600);
+          });
+        } else {
+          // Pure offline fallback via browser print-to-PDF (zero VPN needed!)
+          showToast("📄 離線模式：請在列印視窗選擇「儲存為 PDF」即可下載！");
+          host.style.display = "block";
+          document.body.classList.add("ghibli-printing");
+          setTimeout(() => {
+            window.print();
+            setTimeout(() => {
+              document.body.classList.remove("ghibli-printing");
+              host.style.display = "none";
+            }, 600);
+          }, 120);
+        }
+      }
+      window.downloadWritingReportPdf = downloadWritingReportPdf;
+
+      function renderSelectedHistoryReport(rep) {
+        const list = $("writing-history-list");
+        if (!list) return;
+        if (!rep) {
+          list.innerHTML = `<div class="w-history-card" style="text-align:center;color:var(--ink-muted);">目前尚未有經 AI 老師正式批改完成的整合報告，開 VPN 批改一次就會永久記錄在這裡！</div>`;
+          return;
+        }
+        const s2 = rep.step2 || {};
+        const s3 = rep.step3 || {};
+        list.innerHTML = `
           <div class="w-history-card">
             <div class="w-history-meta">
               <span>📅 ${escapeHtml(rep.date)} · 第 ${rep.round || 1} 次挑戰（選項 ${escapeHtml(rep.mode || "A")}）</span>
               <span class="story-reward-pill">🍬 +${rep.candies || 0} 顆</span>
             </div>
-            <div style="font-weight:700;color:var(--forest-dark);font-size:0.94rem;">主題：${escapeHtml(rep.topic || "")}</div>
+            <div style="font-weight:700;color:var(--forest-dark);font-size:0.94rem;margin-bottom:8px;">主題：${escapeHtml(rep.topic || "")}</div>
             <div class="w-history-sec">
-              <div><strong>Step 1：</strong>${(rep.step1 || []).map(q => escapeHtml(q.correctedSentence || q.corrected || q.userText || "")).filter(Boolean).join(" / ") || "—"}</div>
-              ${(rep.step1 || []).map(q => renderErrorPointsHtml(q.errorPoints, false)).join("")}
-              <div style="margin-top:5px;"><strong>Step 2：</strong>${escapeHtml(rep.step2?.correctedSentence || rep.step2?.corrected || rep.step2?.userText || "—")}</div>
-              ${renderErrorPointsHtml(rep.step2?.errorPoints, false)}
+              <div style="margin-bottom:8px;"><strong>Step 1 照樣造句：</strong>
+                ${(rep.step1 || []).map((q, i) => `
+                  <div style="margin-top:4px;padding:6px 8px;background:#F9F6F0;border-radius:8px;font-size:0.82rem;">
+                    <div><strong>第 ${i + 1} 題（${escapeHtml(q.word || "")}）：</strong>${escapeHtml(q.userText || "—")}</div>
+                    <div style="color:var(--forest-dark);">✅ ${escapeHtml(q.correctedSentence || q.corrected || "—")}</div>
+                    ${renderErrorPointsHtml(q.errorPoints, !!q.aiGraded)}
+                  </div>
+                `).join("")}
+              </div>
+              <div style="margin-bottom:8px;"><strong>Step 2 生活短句：</strong>
+                <div style="margin-top:4px;padding:6px 8px;background:#F9F6F0;border-radius:8px;font-size:0.82rem;">
+                  <div>題目：${escapeHtml(s2.prompt || "—")}</div>
+                  <div>作答：${escapeHtml(s2.userText || "—")}</div>
+                  <div style="color:var(--forest-dark);">✅ ${escapeHtml(s2.correctedSentence || s2.corrected || "—")}</div>
+                  ${renderErrorPointsHtml(s2.errorPoints, !!s2.aiGraded)}
+                </div>
+              </div>
+              <div><strong>Step 3 自由微寫作：</strong>
+                <div style="margin-top:4px;padding:6px 8px;background:#F9F6F0;border-radius:8px;font-size:0.82rem;line-height:1.55;">
+                  <div><strong>原文：</strong>${escapeHtml(s3.original || "—")}</div>
+                  <div style="color:var(--forest-dark);"><strong>✅ 自然修正句：</strong>${escapeHtml(s3.correctedSentence || s3.corrected || "—")}</div>
+                  <div style="color:#854d0e;"><strong>✨ 地道加分句：</strong>${escapeHtml(s3.upgradedSentence || s3.nativePolish || "—")}</div>
+                  ${s3.praise ? `<div style="margin-top:4px;"><strong>老師總評：</strong>${escapeHtml(s3.praise)}</div>` : ""}
+                  ${renderErrorPointsHtml(s3.errorPoints, !!s3.aiGraded)}
+                  ${s3.nextTip ? `<div style="margin-top:4px;"><strong>下次小貼士：</strong>${escapeHtml(s3.nextTip)}</div>` : ""}
+                </div>
+              </div>
             </div>
-            <div class="w-history-sec">
-              ${rep.step3?.praise ? `<div style="margin-bottom:4px;"><strong>💬 親切總評：</strong>${escapeHtml(rep.step3.praise)}</div>` : ""}
-              <div><strong>原文：</strong>${escapeHtml(rep.step3?.original || "—")}</div>
-              <div style="margin-top:4px;"><strong>✅ 自然修正句：</strong>${escapeHtml(rep.step3?.correctedSentence || rep.step3?.corrected || "—")}</div>
-              ${rep.step3?.correctedZh ? `<div class="w-sent-zh">${escapeHtml(rep.step3.correctedZh)}</div>` : ""}
-              <div style="margin-top:4px;"><strong>🌟 加分進階句：</strong>${escapeHtml(rep.step3?.upgradedSentence || rep.step3?.nativePolish || "—")}</div>
-              ${rep.step3?.upgradedZh ? `<div class="w-sent-zh">${escapeHtml(rep.step3.upgradedZh)}</div>` : ""}
-            </div>
-            ${renderErrorPointsHtml(rep.step3?.errorPoints, false)}
-            <div style="font-size:0.78rem;color:var(--ink-muted);margin-top:6px;">
-              💡 ${escapeHtml((rep.step3?.highlights || []).join(" · "))} ${rep.step3?.nextTip ? `｜小貼士：${escapeHtml(rep.step3.nextTip)}` : ""}
+            <div style="display:flex;justify-content:center;margin-top:12px;">
+              <button type="button" class="btn-primary" id="btn-hist-download-pdf">📄 下載此份報告 PDF</button>
             </div>
           </div>
-        `).join("");
+        `;
+        if ($("btn-hist-download-pdf")) {
+          $("btn-hist-download-pdf").addEventListener("click", () => downloadWritingReportPdf(rep));
+        }
+      }
+
+      function renderWritingHistoryModal() {
+        const sel = $("history-report-selector");
+        // Auto-clean legacy ungraded / draft reports
+        const rawReports = Array.isArray(state.writingReports) ? state.writingReports : [];
+        const cleanReports = rawReports.filter(isValidGradedReport);
+        if (cleanReports.length !== rawReports.length) {
+          state.writingReports = cleanReports;
+          storageSet(STORAGE_KEYS.WRITING_REPORTS, JSON.stringify(cleanReports.slice(0, 120)));
+        }
+        if (sel) {
+          if (!cleanReports.length) {
+            sel.innerHTML = `<option value="">（暫無已批改報告）</option>`;
+            sel.disabled = true;
+            renderSelectedHistoryReport(null);
+            return;
+          }
+          sel.disabled = false;
+          sel.innerHTML = cleanReports.map((rep, idx) =>
+            `<option value="${idx}">${escapeHtml(rep.date)}（第 ${rep.round || 1} 次）</option>`
+          ).join("");
+          sel.onchange = () => {
+            const picked = cleanReports[parseInt(sel.value, 10) || 0];
+            renderSelectedHistoryReport(picked);
+          };
+          renderSelectedHistoryReport(cleanReports[0]);
+        } else {
+          renderSelectedHistoryReport(cleanReports[0] || null);
+        }
       }
 
       async function checkWritingStep1() { return await checkStep1(); }
@@ -9362,7 +9584,8 @@ Student draft: "${text}"`
           if (w.step2.prompt && !w.usedExclusions.step2Topics.includes(w.step2.prompt)) w.usedExclusions.step2Topics.push(w.step2.prompt);
           (w.step2.words || []).forEach(v => { if (v.word && !w.usedExclusions.step2Words.includes(v.word)) w.usedExclusions.step2Words.push(v.word); });
 
-          if (!w.savedReportForRound) {
+          const _canSaveOfficialReport = !!(w.step3 && w.step3.aiGraded && String(w.step3.correctedSentence || w.step3.corrected || "").trim() && String(w.step3.correctedSentence || w.step3.corrected || "").trim() !== "—");
+          if (!w.savedReportForRound && _canSaveOfficialReport) {
             w.completedRoundsToday = Math.max(w.completedRoundsToday, w.round);
             w.savedReportForRound = true;
             const totalRoundCandies = (isRewardedRound ? (10 + 10 + targetReward) : 0);
@@ -10537,7 +10760,7 @@ Student draft: "${text}"`
           });
         }
         if ($("btn-w-copy-report")) {
-          $("btn-w-copy-report").addEventListener("click", copyCurrentWritingReport);
+          if ($("btn-w-download-pdf")) $("btn-w-download-pdf").addEventListener("click", () => downloadWritingReportPdf(buildCurrentWritingReportObj()));
         }
         if ($("btn-close-writing-history")) {
           $("btn-close-writing-history").addEventListener("click", () => $("writing-history-modal").classList.remove("show"));
