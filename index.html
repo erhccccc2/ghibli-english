@@ -3757,6 +3757,250 @@
       font-size: 0.82rem;
     }
 
+
+    /* === V39: Grammar Core Bullets & 3-Step Ladder === */
+    .tense-focus-banner.v39-expanded {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .tense-focus-head-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      width: 100%;
+    }
+    .tense-focus-guide {
+      width: 100%;
+      margin-top: 2px;
+      padding: 8px 12px;
+      background: rgba(255, 253, 248, 0.78);
+      border: 1px solid rgba(74, 124, 89, 0.16);
+      border-radius: 10px;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    .tense-focus-guide-concept {
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 4px;
+    }
+    .tense-focus-guide-list {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 2px;
+    }
+    .grammar-ladder {
+      display: grid;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .grammar-step-row {
+      background: #F8F5EC;
+      border-left: 3px solid var(--forest);
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .grammar-step-row.step-2 {
+      border-left-color: #C89B3C;
+      background: #FDF9EC;
+    }
+    .grammar-step-row.step-3 {
+      border-left-color: #7B61A6;
+      background: #F5F1FA;
+    }
+    .grammar-step-badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      background: rgba(74, 124, 89, 0.11);
+      padding: 1px 7px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+    .grammar-step-row.step-2 .grammar-step-badge {
+      color: #7A540E;
+      background: rgba(200, 155, 60, 0.16);
+    }
+    .grammar-step-row.step-3 .grammar-step-badge {
+      color: #523B78;
+      background: rgba(123, 97, 166, 0.15);
+    }
+
+    /* === V39: Lavender Advanced Words (Story 2 B2-C1) === */
+    .rd-word.adv-hl strong {
+      font-weight: 700;
+      background: #F1ECFA;
+      color: #4D3573;
+      padding: 1px 5px;
+      border-radius: 5px;
+      border-bottom: 1.5px dashed rgba(82, 59, 120, 0.35);
+    }
+    .adv-words-panel {
+      margin-top: 12px;
+      background: #F7F4FC;
+      border: 1px solid rgba(123, 97, 166, 0.22);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .adv-words-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: #4D3573;
+      margin-bottom: 7px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .adv-words-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 7px;
+    }
+    .adv-word-chip {
+      background: #FFFFFF;
+      border: 1px solid rgba(123, 97, 166, 0.18);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.8rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .adv-word-chip strong {
+      color: #4D3573;
+      font-weight: 800;
+    }
+    .adv-word-pos {
+      font-size: 0.72rem;
+      color: #7B61A6;
+      font-weight: 700;
+      margin-left: 4px;
+    }
+
+    /* === V39: Minimal Inline Quote Translation Toggle === */
+    .connector-quote-box.v39-merged {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0;
+    }
+    .connector-quote-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      width: 100%;
+    }
+    .connector-quote-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+    .connector-zh-btn {
+      border: 1px solid rgba(74, 124, 89, 0.28);
+      background: #FFFDF8;
+      color: var(--forest-dark);
+      border-radius: 8px;
+      height: 28px;
+      min-width: 28px;
+      padding: 0 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.78rem;
+      font-weight: 800;
+      transition: background 0.15s, color 0.15s;
+    }
+    .connector-zh-btn.active {
+      background: var(--forest);
+      color: #FFFDF8;
+      border-color: var(--forest);
+    }
+    .connector-quote-zh-inline {
+      margin-top: 7px;
+      padding-top: 6px;
+      border-top: 1px dashed rgba(133, 100, 40, 0.28);
+      font-size: 0.82rem;
+      line-height: 1.48;
+      color: #4A5A4E;
+    }
+
+    /* === V39: Daily Diligence Free Draw Bar === */
+    .diligence-card {
+      background: linear-gradient(135deg, #FFF9EC 0%, #F1F7F1 100%);
+      border: 1.5px solid rgba(200, 155, 60, 0.34);
+      border-radius: 14px;
+      padding: 10px 13px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .diligence-left {
+      flex: 1;
+      min-width: 195px;
+    }
+    .diligence-title {
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: #5C4312;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .diligence-sub {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+    .diligence-progress-track {
+      margin-top: 6px;
+      height: 7px;
+      background: rgba(74, 124, 89, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .diligence-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #6EA37B, #E0B24C);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .diligence-claim-btn {
+      flex-shrink: 0;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: #E8E2D5;
+      color: #7A7264;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .diligence-claim-btn.ready {
+      background: linear-gradient(135deg, #F5C357, #E28F4A);
+      color: #3E2705;
+      box-shadow: 0 3px 10px rgba(226, 143, 74, 0.32);
+    }
+    .diligence-claim-btn.ready:hover {
+      transform: translateY(-1px);
+    }
+    .diligence-claim-btn.claimed {
+      background: #DFEFE2;
+      color: #215732;
+      cursor: default;
+    }
+
     /* === V32: Upgraded Reading Analysis + Collocations + Writing Linkage === */
     .connector-head-row {
       display: flex;
@@ -4735,6 +4979,7 @@
             <p class="section-desc" id="quiz-subtitle">作答前零中文、零音標、不自動播音；每次挑戰自動輪換題型 A／B／C。</p>
           </div>
         </div>
+        <div id="diligence-bar-quiz"></div>
         <div class="dual-track-btns" role="tablist" aria-label="雙軌獨立挑戰切換">
           <button type="button" class="dual-track-btn active" id="btn-mode-challenge1" onclick="window.switchQuizTrack('daily')">
             <span>🌱 挑戰 1：今日 6 新字專題挑戰（6 題）</span>
@@ -4808,9 +5053,12 @@
             <p class="section-desc">兩句短句採用完全相同的時態，並以粗體標出今日生字，幫你在真實句子中記住用法。</p>
           </div>
         </div>
-        <div class="tense-focus-banner" id="tense-focus-banner">
-          <span>🎯</span>
-          <span id="tense-focus-label">今日文法焦點：現在簡單式 Simple Present Tense</span>
+        <div class="tense-focus-banner v39-expanded" id="tense-focus-banner">
+          <div class="tense-focus-head-row">
+            <span>🎯</span>
+            <span id="tense-focus-label">今日文法焦點：現在簡單式 Simple Present Tense</span>
+          </div>
+          <div class="tense-focus-guide" id="tense-focus-guide"></div>
         </div>
         <div id="core-sentences-list"></div>
         <div class="next-stage-wrap">
@@ -4983,7 +5231,7 @@
 
         <!-- Step 1: 照樣造句 (2 題 · 每題 5 粒糖 = 共 10 粒) -->
         <div class="writing-page active" id="writing-page-1">
-          <div style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">根據本週學過的生字「照板煮碗」造 2 句短句（每題 5 粒糖，共 10 粒）。</div>
+          <div style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">運用今日生字與句型結構寫出 2 句連貫開場句子，替 Step 2–3 的小短文鋪好場景（每題 5 粒糖，共 10 粒）。</div>
           <div id="w-step1-list"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;">
             <button type="button" class="btn-primary" id="btn-w-check-step1">✨ 檢查並領取 10 粒糖</button>
@@ -5113,6 +5361,7 @@
         <button type="button" class="btn-ghost" data-back-home="vocab">⬅ 返回主頁</button>
       </div>
       <div class="section-card">
+        <div id="diligence-bar-gacha"></div>
         <div class="gacha-wallet">
           <div style="font-size:0.86rem;font-weight:700;color:var(--ink-muted);">我的金平糖錢包</div>
           <div class="wallet-count" id="gacha-wallet-count">🍬 0 顆</div>
@@ -5496,6 +5745,7 @@
         WRITING_REPORTS: "writing_reports_history",
         VOCAB_SLOT_CLAIMS: "ghibli_vocab_slot_claims",
         ARCHIVE_SLOT_CLAIMS: "archiveVocabSlotClaims",
+        DAILY_DILIGENCE_FREE_DRAW: "daily_diligence_free_draw",
         UNLOCKED_CARD_IDS: "ghibli_unlocked_card_ids",
         LAST_DAILY_SYNC: "lastDailySyncDate",
         WRITING_PRESETS_PREFIX: "ghibli_writing_presets_",
@@ -6819,6 +7069,7 @@ Constraints:
             showToast(`本時段累積挑戰（${pad2(info.slotHour)}:00 檔）已領取過糖果，下一個領糖時段為 ${pad2(info.nextSlotHour)}:00！`, 3800);
           }
           renderVocabSlotBar();
+          if (typeof renderDiligenceCard === "function") renderDiligenceCard();
           return;
         }
 
@@ -7476,8 +7727,8 @@ Return ONLY valid JSON:
   "round1": {
     "topic": "連貫生活故事主題1（繁中）",
     "step1": [
-      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
-      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）"},
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）"}
     ],
     "step2": {
       "prompt": "延續 Step 1 故事嘅日常情境問題（廣東話）",
@@ -7488,8 +7739,8 @@ Return ONLY valid JSON:
   "round2": {
     "topic": "完全不同的連貫故事主題2（繁中）",
     "step1": [
-      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"},
-      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "廣東話照板煮碗提示"}
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）"},
+      {"word": "word from today 6", "meaning": "繁中", "example": "Simple 6-9 word sentence.", "hint_yue": "對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）"}
     ],
     "step2": {
       "prompt": "延續 Round 2 故事嘅生活情境問題（廣東話）",
@@ -8445,6 +8696,13 @@ Return ONLY valid JSON:
               };
             })
           : (fallbackObj?.collocations || []);
+        const advanced_words = Array.isArray(raw.advanced_words)
+          ? raw.advanced_words.filter(x => x && (x.phrase || x.word)).map(x => ({
+              phrase: String(x.phrase || x.word).trim(),
+              pos: String(x.pos || "").trim(),
+              meaning_zh: String(x.meaning_zh || x.meaning || "").trim()
+            }))
+          : [];
         const useful_sentences = Array.isArray(raw.useful_sentences) && raw.useful_sentences.length
           ? raw.useful_sentences.filter(u => u && u.en).map(u => ({
               en: String(u.en).trim(),
@@ -8462,6 +8720,7 @@ Return ONLY valid JSON:
           chunks,
           connectors,
           collocations,
+          advanced_words,
           useful_sentences
         };
       }
@@ -8479,10 +8738,10 @@ Return ONLY valid JSON:
 
       async function generateSingleReadingStory(storyIndex, vocabStr) {
         const isFirst = storyIndex === 0;
-        const tag = isFirst ? "☕ 短文 1：日常生活 · CEFR A2–B1" : "🌿 短文 2：深度視野 · CEFR B1+–B2";
+        const tag = isFirst ? "☕ 短文 1：香港日常 · CEFR B1" : "🌿 短文 2：深度視野 · CEFR B2–C1";
         const levelPrompt = isFirst
-          ? `Write ONE warm, relaxed CEFR A2 junior-secondary slice-of-life story (80-110 English words, 8-12 words per sentence) using simple sentences and basic connectors (and, but, because, so). MANDATORY theme: "${getTodayHkTheme()}". Make it feel like a real, practical Hong Kong everyday scene (e.g. MTR, cha chaan teng, supermarket, humid weather, school/work life), NOT pastoral fantasy.`
-          : `Write ONE fluent, fascinating CEFR B1+-B2 short article (140-180 English words, 6-8 sentences). STRICTLY NO mundane everyday chores! Randomly pick ONE special theme from: (1) 自然與動物冷知識, (2) 世界文化與奇特節慶, (3) 未來科技與環保奇想, (4) 生活中的趣味心理學, (5) 歷史上的意外發明, or (6) 地球奇觀與氣象奧秘. Deliberately use relative clauses (which/who/that), participle clauses, and high-level transitions (Although, Despite, However, Instead of).`;
+          ? `Write ONE authentic, engaging CEFR B1 everyday narrative & viewpoint short story (110-145 English words, 6-8 natural sentences) with clear transitions (because, although, however, instead of, while). MANDATORY theme: "${getTodayHkTheme()}". Make it feel like a real, relatable Hong Kong daily scene (e.g. MTR, cha chaan teng, supermarket, humid weather, school/work life) with a small personal reflection, NOT pastoral fantasy.`
+          : `Write ONE intellectually engaging, fluent CEFR B2–C1 short article (155-200 English words, 6-8 well-crafted sentences). STRICTLY NO mundane everyday chores! Randomly pick ONE special theme from: (1) 自然與動物冷知識, (2) 世界文化與奇特節慶, (3) 未來科技與環保奇想, (4) 生活中的趣味心理學, (5) 歷史上的意外發明, or (6) 地球奇觀與氣象奧秘. Deliberately use relative clauses (which/who/that), participle clauses, and high-level transitions (Although, Despite, However, Instead of, Nevertheless). ALSO include 3-4 extra B2–C1 advanced words or phrases that naturally appear in THIS article inside "advanced_words" (each with "phrase", "pos", and "meaning_zh" in Traditional Chinese — these are for reading exposure only, NOT added to vocab quizzes).`;
         const data = await callGemini({
           contents: [{
             role: "user",
@@ -8514,6 +8773,7 @@ Return ONLY valid JSON:
   "chunks": [{"phrase": "...", "meaning": "...", "note": "..."}],
   "connectors": [{"word": "Instead of", "type": "轉折", "meaning_zh": "而不是／與其…", "quoteEn": "Exact sentence from story.", "quote_zh": "整句流暢繁體中文翻譯", "explanationZh": "說明此連接詞在本句的語意作用，並註明後面要接的詞性（例如：後接名詞或 V-ing）。"}],
   "collocations": [{"phrase": "turn ... into ...", "meaning_zh": "把…變成…", "structure": "turn + A + into + B", "quoteEn": "Exact sentence from story.", "quote_zh": "整句流暢繁體中文翻譯"}],
+  "advanced_words": [{"phrase": "exact B2-C1 word/phrase in story", "pos": "adj./v./n./phr.", "meaning_zh": "繁體中文簡明解釋"}],
   "useful_sentences": [{"en": "...", "formula": "可套用的黃金句型公式", "zh": "繁中意思", "tip": "極簡用法提示"}]
 }`
             }]
@@ -8654,13 +8914,15 @@ Return ONLY valid JSON:
 
       window.toggleAnalysisZh = function(btn) {
         if (!btn) return;
-        const row = btn.closest(".connector-zh-row");
-        if (!row) return;
-        const span = row.querySelector(".connector-zh-text");
-        if (!span) return;
-        const hidden = span.style.display === "none";
-        span.style.display = hidden ? "inline" : "none";
-        btn.textContent = hidden ? "隱藏中譯" : "顯示中譯";
+        const box = btn.closest(".connector-quote-box");
+        if (!box) return;
+        const zhDiv = box.querySelector(".connector-quote-zh-inline");
+        if (!zhDiv) return;
+        const isHidden = zhDiv.style.display === "none";
+        zhDiv.style.display = isHidden ? "block" : "none";
+        btn.classList.toggle("active", isHidden);
+        btn.setAttribute("aria-pressed", isHidden ? "true" : "false");
+        btn.title = isHidden ? "隱藏中譯" : "顯示中譯";
       };
 
       function highlightPhraseInHtml(sentence, phrase) {
@@ -8739,15 +9001,15 @@ Return ONLY valid JSON:
                     ${meaningZh ? `<span class="connector-meaning-zh">｜${escapeHtml(meaningZh)}</span>` : ""}
                   </div>
                   ${rawQuote ? `
-                    <div class="connector-quote-box">
-                      <span style="flex:1;min-width:0;">${quoteHtml}</span>
-                      <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀引用原句">🔊</button>
-                    </div>
-                  ` : ""}
-                  ${quoteZh ? `
-                    <div class="connector-zh-row">
-                      <span class="connector-zh-text"><strong>中譯：</strong>${escapeHtml(quoteZh)}</span>
-                      <button type="button" class="connector-zh-toggle" onclick="window.toggleAnalysisZh(this)">隱藏中譯</button>
+                    <div class="connector-quote-box v39-merged">
+                      <div class="connector-quote-top">
+                        <span style="flex:1;min-width:0;">${quoteHtml}</span>
+                        <div class="connector-quote-actions">
+                          ${quoteZh ? `<button type="button" class="connector-zh-btn" aria-pressed="false" onclick="window.toggleAnalysisZh(this)" title="顯示中譯">譯</button>` : ""}
+                          <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀引用原句">🔊</button>
+                        </div>
+                      </div>
+                      ${quoteZh ? `<div class="connector-quote-zh-inline" style="display:none;"><strong>中譯：</strong>${escapeHtml(quoteZh)}</div>` : ""}
                     </div>
                   ` : ""}
                   <div class="connector-usage-box">
@@ -8783,15 +9045,15 @@ Return ONLY valid JSON:
                     </div>
                     ${structure ? `<div class="collocation-struct-pill">🧩 搭配結構：${escapeHtml(structure)}</div>` : ""}
                     ${rawQuote ? `
-                      <div class="connector-quote-box">
-                        <span style="flex:1;min-width:0;">${quoteHtml}</span>
-                        <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀例句">🔊</button>
-                      </div>
-                    ` : ""}
-                    ${quoteZh ? `
-                      <div class="connector-zh-row">
-                        <span class="connector-zh-text"><strong>中譯：</strong>${escapeHtml(quoteZh)}</span>
-                        <button type="button" class="connector-zh-toggle" onclick="window.toggleAnalysisZh(this)">隱藏中譯</button>
+                      <div class="connector-quote-box v39-merged">
+                        <div class="connector-quote-top">
+                          <span style="flex:1;min-width:0;">${quoteHtml}</span>
+                          <div class="connector-quote-actions">
+                            ${quoteZh ? `<button type="button" class="connector-zh-btn" aria-pressed="false" onclick="window.toggleAnalysisZh(this)" title="顯示中譯">譯</button>` : ""}
+                            <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀例句">🔊</button>
+                          </div>
+                        </div>
+                        ${quoteZh ? `<div class="connector-quote-zh-inline" style="display:none;"><strong>中譯：</strong>${escapeHtml(quoteZh)}</div>` : ""}
                       </div>
                     ` : ""}
                     <div class="analysis-card-footer">
@@ -9003,6 +9265,14 @@ Return ONLY valid JSON:
             return false;
           });
         };
+        const advList = (idx === 1 && Array.isArray(story.advanced_words)) ? story.advanced_words : [];
+        const advTokenSet = new Set();
+        advList.forEach(aw => {
+          String(aw.phrase || "").split(/\s+/).forEach(tok => {
+            const ct = tok.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
+            if (ct.length >= 4) advTokenSet.add(ct);
+          });
+        });
         let globalIdx = 0;
         const spanTokens = [];
         (story.sentences || []).forEach((s, sidx) => {
@@ -9010,14 +9280,39 @@ Return ONLY valid JSON:
           words.forEach(w => {
             const clean = w.replace(/[^a-zA-Z'-]/g, "").toLowerCase();
             const isVocab = isTodayVocabMatch(clean);
+            const isAdv = !isVocab && advTokenSet.has(clean);
             const innerHtml = isVocab
               ? `<strong style="font-weight: 800; background: #fef08a; color: #854d0e; padding: 1px 5px; border-radius: 5px;">${escapeHtml(w)}</strong>`
-              : escapeHtml(w);
-            spanTokens.push(`<span class="rd-word ${isVocab ? "vocab-hl" : ""}" data-gidx="${globalIdx}" data-sidx="${sidx}" data-clean="${escapeHtml(clean)}">${innerHtml}</span>`);
+              : (isAdv ? `<strong>${escapeHtml(w)}</strong>` : escapeHtml(w));
+            spanTokens.push(`<span class="rd-word ${isVocab ? "vocab-hl" : ""} ${isAdv ? "adv-hl" : ""}" data-gidx="${globalIdx}" data-sidx="${sidx}" data-clean="${escapeHtml(clean)}">${innerHtml}</span>`);
             globalIdx++;
           });
         });
         box.innerHTML = spanTokens.join(" ");
+        let advPanel = $("rd-adv-words-panel");
+        if (advList.length > 0 && idx === 1) {
+          if (!advPanel) {
+            advPanel = document.createElement("div");
+            advPanel.id = "rd-adv-words-panel";
+            advPanel.className = "adv-words-panel";
+            box.insertAdjacentElement("afterend", advPanel);
+          }
+          advPanel.style.display = "block";
+          advPanel.innerHTML = `
+            <div class="adv-words-title">🪻 B2–C1 進階閱讀字彙（僅供閱讀擴充，不列入字卡測驗）</div>
+            <div class="adv-words-grid">
+              ${advList.map(aw => `
+                <div class="adv-word-chip">
+                  <strong>${escapeHtml(aw.phrase)}</strong>
+                  ${aw.pos ? `<span class="adv-word-pos">${escapeHtml(aw.pos)}</span>` : ""}
+                  <div style="color:var(--ink-muted);margin-top:2px;">${escapeHtml(aw.meaning_zh || "")}</div>
+                </div>
+              `).join("")}
+            </div>
+          `;
+        } else if (advPanel) {
+          advPanel.style.display = "none";
+        }
 
         // Update passage-zh so toggle button works seamlessly too
         if ($("passage-zh")) {
@@ -10060,6 +10355,24 @@ Return ONLY valid JSON:
         const focusLabel = `${tf.name_zh || rot.name_zh}（${tf.name_en || rot.name_en}）`.trim();
         $("tense-focus-label").textContent = `今日文法焦點：${focusLabel}`;
         $("deep-grammar-title").textContent = `📚 文法講解：${focusLabel}`;
+        const guideEl = $("tense-focus-guide");
+        if (guideEl) {
+          const forms0 = tf.forms || DEFAULT_LESSON.tense_focus.forms || {};
+          const rawConcept = String(tf.core_concept || "用來表達習慣、規律或客觀事實。").trim();
+          const tips = Array.isArray(tf.quick_tips) && tf.quick_tips.length >= 3
+            ? tf.quick_tips.slice(0, 3)
+            : [
+                `使用時機：${rawConcept}`,
+                `肯定句公式：${forms0.affirmative?.formula || "主詞 + 動詞變化"}（留意第三人稱單數與時間詞搭配）`,
+                `否定／疑問公式：否定用 ${forms0.negative?.formula || "助動詞 + not + 原形動詞"}；疑問用 ${forms0.question?.formula || "助動詞 + 主詞 + 原形動詞？"}`
+              ];
+          guideEl.innerHTML = `
+            <div class="tense-focus-guide-concept">💡 核心概念與 3 點精華口訣：</div>
+            <ul class="tense-focus-guide-list">
+              ${tips.map(t => `<li>${escapeHtml(String(t))}</li>`).join("")}
+            </ul>
+          `;
+        }
 
         const coreBox = $("core-sentences-list");
         const deepBox = $("grammar-deep-list");
@@ -10096,16 +10409,35 @@ Return ONLY valid JSON:
 
         items.forEach((g, idx) => {
           const deepExp = g.deep_explanation || g.explanation || g.short_note || "留意主語與動詞的時態對應關係。";
+          const plainSent = String(g.sentence || "").replace(/\*\*/g, "");
+          const boldMatches = Array.from(String(g.sentence || "").matchAll(/\*\*([^*]+)\*\*/g)).map(m => m[1].trim());
+          const vocabMatched = (state.lesson.vocab || []).filter(v =>
+            v && v.word && (
+              boldMatches.some(b => b.toLowerCase().includes(String(v.word).toLowerCase())) ||
+              plainSent.toLowerCase().includes(String(v.word).toLowerCase())
+            )
+          );
+          const step1Text = g.step1_structure || `主詞與時態採用「${tf.name_zh || "今日焦點文法"}」規則：${deepExp}`;
+          const step2Text = g.step2_vocab || (
+            vocabMatched.length
+              ? vocabMatched.map(v => `「${v.word}」(${v.pos || "詞彙"}：${v.meaning_zh || ""})`).join("、") + " — 可留意它在句中的詞性位置與常見固定搭配片語。"
+              : "拆解句中今日生字的詞性位置，以及動詞／形容詞後面接的介系詞搭配（例如 put A in B）。"
+          );
+          const step3Text = g.step3_usage || `${g.zh ? `整句語意：「${g.zh}」。` : ""}熟悉句型骨架後，可試著替換主詞或同義詞，寫成你的日常句子。`;
           const sCard = document.createElement("div");
           sCard.className = "deep-sentence-card";
           sCard.innerHTML = `
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
               <span style="font-size:0.78rem;font-weight:700;color:var(--forest-dark);background:var(--sun-soft);padding:3px 10px;border-radius:999px;">Sentence #${idx + 1}</span>
-              <button type="button" class="audio-chip small" data-speak="${escapeHtml(String(g.sentence || "").replace(/\*\*/g, ""))}">🔊 朗讀原句</button>
+              <button type="button" class="audio-chip small" data-speak="${escapeHtml(plainSent)}">🔊 朗讀原句</button>
             </div>
             <div class="core-en" style="font-size:1.06rem;">${highlightVocabInSentence(g.sentence)}</div>
             <div class="core-zh" style="font-size:0.88rem;">${escapeHtml(g.zh || "")}</div>
-            <div class="grammar-note"><strong>為什麼用「${escapeHtml(tf.name_zh || "這個時態")}」？</strong>${escapeHtml(deepExp)}</div>
+            <div class="grammar-ladder">
+              <div class="grammar-step-row step-1"><span class="grammar-step-badge">Step 1｜主詞與時態結構</span>${escapeHtml(step1Text)}</div>
+              <div class="grammar-step-row step-2"><span class="grammar-step-badge">Step 2｜今日生字與固定搭配</span>${escapeHtml(step2Text)}</div>
+              <div class="grammar-step-row step-3"><span class="grammar-step-badge">Step 3｜整句語意與實用替換</span>${escapeHtml(step3Text)}</div>
+            </div>
           `;
           deepBox.appendChild(sCard);
         });
@@ -10442,7 +10774,7 @@ Return ONLY valid JSON:
               word: w1.word,
               meaning: w1.meaning_zh || "實用生字",
               example: w1.example || `I like this ${w1.word} place.`,
-              hint_yue: `試下用「I like...」或者「This is...」照板煮碗寫一句包含「${w1.word}」嘅短句。`,
+              hint_yue: `參考例句結構，先交代時間或地點場景，並用「${w1.word}」寫出你當時見到或遇到咩事。`,
               userText: "",
               feedback: "",
               corrected: "",
@@ -10452,7 +10784,7 @@ Return ONLY valid JSON:
               word: w2.word,
               meaning: w2.meaning_zh || "實用生字",
               example: w2.example || `We often ${w2.word} together.`,
-              hint_yue: `照住上面句子結構，寫一句關於你平日或週末點樣用「${w2.word}」。`,
+              hint_yue: `承接上一句場景，用「${w2.word}」補充一個動作細節或心情反應，方便下一步連成完整小故事。`,
               userText: "",
               feedback: "",
               corrected: "",
@@ -10858,8 +11190,8 @@ Return ONLY valid JSON:
   "topic": "輕鬆生活小主題繁中標題",
   "storyGuideYue": "一句廣東話故事串連引導（教點將 Step 1–2 連成 Step 3 小短文）",
   "step1": [
-    { "word": "exact word", "meaning": "中文意思", "example": "simple A2 example", "hint_yue": "一句廣東話照板煮碗提示" },
-    { "word": "second word", "meaning": "中文意思", "example": "simple A2 example", "hint_yue": "一句廣東話照板煮碗提示" }
+    { "word": "exact word", "meaning": "中文意思", "example": "simple A2 example", "hint_yue": "一句對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）" },
+    { "word": "second word", "meaning": "中文意思", "example": "simple A2 example", "hint_yue": "一句對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）" }
   ],
   "step2_prompt": "延續 Step 1 畫面嘅輕鬆廣東話小題目"
 }`
@@ -11557,7 +11889,7 @@ Return ONLY valid JSON:
           topic: sc.topic,
           storyGuideYue: sc.guide,
           step1: [
-            { word: w1.word, meaning: w1.meaning_zh || "", example: w1.example || `It was very ${w1.word} today.`, hint_yue: `照板煮碗用「${w1.word}」講出故事開場一句`, userText: "", done: false, aiGraded: false, feedback: "", corrected: "" },
+            { word: w1.word, meaning: w1.meaning_zh || "", example: w1.example || `On my way home today, everything felt ${w1.word}.`, hint_yue: `用「${w1.word}」寫出故事嘅時間／地點背景，交代當時氣氛`, userText: "", done: false, aiGraded: false, feedback: "", corrected: "" },
             { word: w2.word, meaning: w2.meaning_zh || "", example: w2.example || `I noticed something ${w2.word} there.`, hint_yue: `用「${w2.word}」延續同一個故事畫面`, userText: "", done: false, aiGraded: false, feedback: "", corrected: "" }
           ],
           step2: {
@@ -11866,7 +12198,7 @@ Return ONLY valid JSON:
                   <div><strong>Step 1-${i + 1} 原句：</strong>${escapeHtml(q.userText || "（未填寫）")}</div>
                   ${q.aiGraded && (q.correctedSentence || q.corrected)
                     ? `<div style="color:var(--forest-dark);"><strong>✅ 自然修正句：</strong>${escapeHtml(q.correctedSentence || q.corrected)}</div>${q.correctedZh ? `<div class="w-sent-zh">${escapeHtml(q.correctedZh)}</div>` : ""}${q.upgradedSentence ? `<div style="color:#6B4D0C;margin-top:3px;"><strong>🌟 加分進階句：</strong>${escapeHtml(q.upgradedSentence)}</div>` : ""}${renderErrorPointsHtml(q.errorPoints, true)}`
-                    : `<div class="w-draft-notice" style="margin-top:4px;">${OFFLINE_DRAFT_MSG}</div>`}
+                    : `<div style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">尚未填寫（可返回 Step 1 / Step 2 完成後獲取即時檢討）</div>`}
                 </div>
                 ${q.corrected ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(q.corrected)}">🔊</button>` : ""}
               </div>
@@ -11876,7 +12208,7 @@ Return ONLY valid JSON:
                 <div><strong>Step 2 原句：</strong>${escapeHtml(w.step2.userText || "（未填寫）")}</div>
                 ${w.step2.aiGraded && (w.step2.correctedSentence || w.step2.corrected)
                   ? `<div style="color:var(--forest-dark);"><strong>✅ 自然修正句：</strong>${escapeHtml(w.step2.correctedSentence || w.step2.corrected)}</div>${w.step2.correctedZh ? `<div class="w-sent-zh">${escapeHtml(w.step2.correctedZh)}</div>` : ""}${w.step2.upgradedSentence ? `<div style="color:#6B4D0C;margin-top:3px;"><strong>🌟 加分進階句：</strong>${escapeHtml(w.step2.upgradedSentence)}</div>` : ""}${renderErrorPointsHtml(w.step2.errorPoints, true)}`
-                  : `<div class="w-draft-notice" style="margin-top:4px;">${OFFLINE_DRAFT_MSG}</div>`}
+                  : `<div style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">尚未填寫（可返回 Step 1 / Step 2 完成後獲取即時檢討）</div>`}
               </div>
               ${w.step2.aiGraded && (w.step2.correctedSentence || w.step2.corrected) ? `<button type="button" class="mini-speak-btn" data-wspeak="${escapeHtml(w.step2.correctedSentence || w.step2.corrected)}">🔊</button>` : ""}
             </div>
@@ -11889,7 +12221,7 @@ Return ONLY valid JSON:
             </div>
             <div class="compare-box"><div style="font-size:0.85rem;"><strong>你的原文 (Original)：</strong><br>${escapeHtml(w.step3.original || w.step3.userText || "（尚未提交）")}</div></div>
             ${w.step3.isDraft && !w.step3.aiGraded
-              ? `<div class="w-draft-notice">${OFFLINE_DRAFT_MSG}</div>`
+              ? `<div style="font-size:0.8rem;color:var(--ink-muted);margin-top:4px;">尚未填寫（可返回 Step 1 / Step 2 完成後獲取即時檢討）</div>`
               : `
                 ${w.step3.praise ? `<div style="font-size:0.84rem;margin:6px 0;"><strong>💬 親切總評：</strong>${escapeHtml(w.step3.praise)}</div>` : ""}
                 <div style="font-weight:700;font-size:0.83rem;color:var(--forest-dark);margin:8px 0 3px;">🔍 寫作錯誤原因拆解清單</div>
@@ -12664,6 +12996,65 @@ Student draft: "${text}"`
         if (exBtn) exBtn.disabled = state.dupCount < 5;
       }
 
+
+      function getDailyDiligenceState() {
+        const today = getTodayKey();
+        let saved = {};
+        try { saved = JSON.parse(storageGet(STORAGE_KEYS.DAILY_DILIGENCE_FREE_DRAW) || "{}") || {}; } catch (e) { saved = {}; }
+        const c1 = Array.isArray(state.vocabSlotClaims?.[today]) ? state.vocabSlotClaims[today].length : 0;
+        const c2 = Array.isArray(state.archiveVocabSlotClaims?.[today]) ? state.archiveVocabSlotClaims[today].length : 0;
+        const vocabSlots = c1 + c2;
+        const writingDone = Math.min(2, Number(state.writing?.completedRounds) || 0);
+        const claimed = !!saved[today];
+        const ready = (vocabSlots >= 5) && (writingDone >= 2) && !claimed;
+        return { today, vocabSlots, writingDone, claimed, ready, saved };
+      }
+
+      window.claimDailyDiligenceFreeDraw = function() {
+        const st = getDailyDiligenceState();
+        if (st.claimed) {
+          showToast("今日全能勤學免費 1 抽已經領取過了，明天繼續加油！");
+          return;
+        }
+        if (!st.ready) {
+          showToast(`還差一點！今日字卡挑戰時段 ${st.vocabSlots}/5 ＋ 作文回合 ${st.writingDone}/2`);
+          return;
+        }
+        st.saved[st.today] = true;
+        storageSet(STORAGE_KEYS.DAILY_DILIGENCE_FREE_DRAW, JSON.stringify(st.saved));
+        renderDiligenceCard();
+        showToast("🎁 恭喜解鎖今日全能勤學獎勵：免費抽卡 1 次！");
+        performGachaDraw(0, 1);
+      };
+
+      function renderDiligenceCard() {
+        const st = getDailyDiligenceState();
+        const vocabPct = Math.min(100, Math.round((Math.min(5, st.vocabSlots) / 5) * 100));
+        const writePct = Math.min(100, Math.round((Math.min(2, st.writingDone) / 2) * 100));
+        const totalPct = Math.round(vocabPct * 0.6 + writePct * 0.4);
+        const btnClass = st.claimed ? "claimed" : (st.ready ? "ready" : "");
+        const btnLabel = st.claimed
+          ? "✅ 今日免費抽已領取"
+          : (st.ready ? "🎁 領取今日免費 1 抽" : "未解鎖");
+        const html = `
+          <div class="diligence-card">
+            <div class="diligence-left">
+              <div class="diligence-title">🌟 今日全能勤學進度條 <span style="font-size:0.74rem;font-weight:700;color:var(--ink-muted);">（免費抽卡 1 次）</span></div>
+              <div class="diligence-sub">字卡挑戰時段 <strong>${Math.min(5, st.vocabSlots)}/5</strong>（雙軌合計）＋ 作文回合 <strong>${st.writingDone}/2</strong></div>
+              <div class="diligence-progress-track">
+                <div class="diligence-progress-fill" style="width:${totalPct}%;"></div>
+              </div>
+            </div>
+            <button type="button" class="diligence-claim-btn ${btnClass}" ${st.ready ? "" : "disabled"} onclick="window.claimDailyDiligenceFreeDraw()">${btnLabel}</button>
+          </div>
+        `;
+        const qEl = $("diligence-bar-quiz");
+        const gEl = $("diligence-bar-gacha");
+        if (qEl) qEl.innerHTML = html;
+        if (gEl) gEl.innerHTML = html;
+      }
+      window.renderDiligenceCard = renderDiligenceCard;
+
       function performGachaDraw(cost, count) {
         if ((state.growth.stars || 0) < cost) {
           showToast(`金平糖不足，還差 ${cost - (state.growth.stars || 0)} 顆喔！`);
@@ -12678,6 +13069,7 @@ Student draft: "${text}"`
         storageSet(STORAGE_KEYS.COLLECTED_CARDS, JSON.stringify(state.collectedCards));
         renderGrowthStrip();
         renderGachaGallery();
+        if (typeof renderDiligenceCard === "function") renderDiligenceCard();
 
         const grid = $("gacha-reveal-grid");
         grid.innerHTML = results.map((r, idx) => `
@@ -13319,6 +13711,7 @@ Student draft: "${text}"`
             claimedStreakRewards: state.claimedStreakRewards || [],
             claimedTotalDayRewards: state.claimedTotalDayRewards || [],
             vocab_slot_claims: state.vocabSlotClaims,
+            daily_diligence_free_draw: (() => { try { return JSON.parse(storageGet(STORAGE_KEYS.DAILY_DILIGENCE_FREE_DRAW) || "{}"); } catch { return {}; } })(),
             last_daily_sync_date: state.lastDailySyncDate,
             used_quiz_sentences: state.usedQuizSentencesByWord,
             today_writing_presets: state.writingPresets,
@@ -13430,6 +13823,10 @@ Student draft: "${text}"`
             if (d.vocab_slot_claims && typeof d.vocab_slot_claims === "object" && !Array.isArray(d.vocab_slot_claims)) {
               state.vocabSlotClaims = d.vocab_slot_claims;
               storageSet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS, JSON.stringify(state.vocabSlotClaims));
+            }
+            if (d.daily_diligence_free_draw && typeof d.daily_diligence_free_draw === "object" && !Array.isArray(d.daily_diligence_free_draw)) {
+              storageSet(STORAGE_KEYS.DAILY_DILIGENCE_FREE_DRAW, JSON.stringify(d.daily_diligence_free_draw));
+              if (typeof renderDiligenceCard === "function") renderDiligenceCard();
             }
             if (typeof d.last_daily_sync_date === "string") {
               state.lastDailySyncDate = d.last_daily_sync_date;
@@ -13574,7 +13971,8 @@ Student draft: "${text}"`
           renderStoryGallery();
         });
         renderVocabSlotBar();
-        setInterval(() => { renderVocabSlotBar(); updateHeaderSyncPill(); }, 60000);
+        if (typeof renderDiligenceCard === "function") renderDiligenceCard();
+        setInterval(() => { renderVocabSlotBar(); if (typeof renderDiligenceCard === "function") renderDiligenceCard(); updateHeaderSyncPill(); }, 60000);
         setTimeout(() => { ensureMultiSentencesForLesson(); }, 1200);
 
 
