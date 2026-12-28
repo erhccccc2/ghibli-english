@@ -4145,6 +4145,104 @@
       color: #9E341D;
     }
 
+    /* === V34: Writing AI Error Breakdown & Weakness Analysis Panel === */
+    .ep-cat-pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+      background: #EFEAF7;
+      color: #523B78;
+      border: 1px solid rgba(82, 59, 120, 0.18);
+    }
+    .ep-cat-pill.cat-tense { background: #FDEAE4; color: #9E341D; border-color: rgba(158,52,29,0.2); }
+    .ep-cat-pill.cat-pos { background: #FFF4D6; color: #7A5406; border-color: rgba(122,84,6,0.22); }
+    .ep-cat-pill.cat-chinglish { background: #EFEAF7; color: #523B78; border-color: rgba(82,59,120,0.22); }
+    .ep-cat-pill.cat-prep { background: #E6F1F8; color: #245B7A; border-color: rgba(36,91,122,0.22); }
+    .ep-cat-pill.cat-style { background: #E7F5EA; color: #2F5D3E; border-color: rgba(47,93,62,0.22); }
+    .writing-weakness-panel {
+      margin: 0 0 12px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #FFFDF7 0%, #F2F8F3 100%);
+      border: 1px solid rgba(74, 124, 89, 0.28);
+      box-shadow: 0 3px 12px rgba(74, 124, 89, 0.08);
+    }
+    .ww-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .ww-rank-item {
+      background: #FFFDF8;
+      border: 1px solid rgba(74, 124, 89, 0.16);
+      border-radius: 11px;
+      padding: 8px 10px;
+      margin-bottom: 7px;
+    }
+    .ww-rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      margin-bottom: 4px;
+    }
+    .ww-bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(74, 124, 89, 0.12);
+      overflow: hidden;
+      margin-bottom: 5px;
+    }
+    .ww-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D98E3A, #C95E32);
+    }
+    .ww-example {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+    .ww-checklist {
+      margin: 8px 0 0;
+      padding: 9px 11px;
+      border-radius: 10px;
+      background: #FFFAF0;
+      border: 1px dashed rgba(200, 169, 106, 0.5);
+      font-size: 0.8rem;
+      line-height: 1.6;
+      color: #4D4534;
+    }
+    .w-graded-lock-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest-dark);
+      background: #E8F4EB;
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      border-radius: 10px;
+      padding: 7px 11px;
+    }
+    .essay-score-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FFF3C4;
+      color: #7A5406;
+      font-size: 0.82rem;
+      font-weight: 800;
+      border: 1px solid rgba(212, 155, 39, 0.35);
+    }
+
     /* V31: Writing history single-report selector & offline print PDF layout */
     #history-report-selector {
       width: 100%;
@@ -4583,6 +4681,7 @@
             <div style="font-size:0.98rem;font-weight:700;color:var(--forest-dark);" id="writing-weekly-topic">載入主題中...</div>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+            <button type="button" class="btn-ghost" id="btn-toggle-writing-weakness" onclick="window.toggleWritingWeaknessPanel()" style="padding:6px 10px;font-size:0.75rem;font-weight:700;">📊 寫作弱點分析</button>
             <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
             <button type="button" class="btn-ghost" id="btn-mid-reroll" style="padding:6px 10px;font-size:0.75rem;">🔄 中途換題</button>
             <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3（需打開 VPN）</button>
@@ -4596,6 +4695,7 @@
           <button type="button" class="step-tab" data-wstep="4" id="wstep-btn-4">第 4 頁<br>整合報告</button>
         </div>
 
+        <div id="writing-weakness-panel" class="writing-weakness-panel" style="display:none;"></div>
         <div id="writing-bonus-phrases-bar" class="writing-bonus-bar" style="display:none;"></div>
 
         <!-- Step 1: 照樣造句 (2 題 · 每題 5 粒糖 = 共 10 粒) -->
@@ -5132,6 +5232,7 @@
         LEARNED_VOCAB: "learned_vocab",
         WEAK_VOCAB: "weak_vocab",
         VOCAB_ERROR_STATS: "vocab_error_stats",
+        ESSAY_ERROR_STATS: "essay_error_stats",
         WEAK_STREAKS: "weak_streaks",
         GROWTH: "ghibli_growth",
         CHECKIN_PREFIX: "ghibli_checkin_",
@@ -5562,6 +5663,12 @@
         const ves = JSON.parse(storageGet(STORAGE_KEYS.VOCAB_ERROR_STATS, "{}"));
         state.vocabErrorStats = (ves && typeof ves === "object") ? ves : {};
       } catch (e) { state.vocabErrorStats = {}; }
+      try {
+        const ees = JSON.parse(storageGet(STORAGE_KEYS.ESSAY_ERROR_STATS, "null"));
+        state.essayErrorStats = (ees && typeof ees === "object" && ees.counts)
+          ? ees
+          : { counts: {}, examples: {}, totalGraded: 0, lastUpdated: "" };
+      } catch (e) { state.essayErrorStats = { counts: {}, examples: {}, totalGraded: 0, lastUpdated: "" }; }
       try {
         const gr = JSON.parse(storageGet(STORAGE_KEYS.GROWTH, "null"));
         if (gr && typeof gr === "object") {
@@ -10358,14 +10465,192 @@ Return ONLY valid JSON:
         btn.textContent = cnt >= 3 ? "✅ 批改完成 3/3" : `📝 批改功課 ${cnt}/3（需打開 VPN）`;
       }
 
+      const ESSAY_ERROR_CATEGORIES = [
+        "時態／動詞變化",
+        "詞性／搭配錯誤",
+        "中式英文直譯",
+        "介系詞／冠詞遺漏",
+        "句型與連接詞單調"
+      ];
+
+      function normalizeEssayErrorCategory(rawCat, issue = "", reason = "") {
+        const combined = `${rawCat || ""} ${issue || ""} ${reason || ""}`;
+        if (ESSAY_ERROR_CATEGORIES.includes(String(rawCat || "").trim())) return String(rawCat).trim();
+        if (/時態|動詞變化|過去式|現在式|第三人稱|主詞動詞|tense|verb/i.test(combined)) return "時態／動詞變化";
+        if (/介系詞|冠詞|a\/an|the|preposition|article|遺漏/i.test(combined)) return "介系詞／冠詞遺漏";
+        if (/中式|直譯|不道地|chinglish|母語/i.test(combined)) return "中式英文直譯";
+        if (/連接詞|句型|單調|結構|重複|connector|sentence/i.test(combined)) return "句型與連接詞單調";
+        return "詞性／搭配錯誤";
+      }
+
+      function getEssayCatClass(cat) {
+        if (cat === "時態／動詞變化") return "cat-tense";
+        if (cat === "介系詞／冠詞遺漏") return "cat-prep";
+        if (cat === "中式英文直譯") return "cat-chinglish";
+        if (cat === "句型與連接詞單調") return "cat-style";
+        return "cat-pos";
+      }
+
+      function saveEssayErrorStats() {
+        try {
+          storageSet(STORAGE_KEYS.ESSAY_ERROR_STATS, JSON.stringify(state.essayErrorStats));
+        } catch {}
+      }
+
+      function recordEssayErrors(points, countAsEssay = false) {
+        if (!state.essayErrorStats || typeof state.essayErrorStats !== "object") {
+          state.essayErrorStats = { counts: {}, examples: {}, totalGraded: 0, lastUpdated: "" };
+        }
+        if (!state.essayErrorStats.counts) state.essayErrorStats.counts = {};
+        if (!state.essayErrorStats.examples) state.essayErrorStats.examples = {};
+        if (countAsEssay) {
+          state.essayErrorStats.totalGraded = (Number(state.essayErrorStats.totalGraded) || 0) + 1;
+        }
+        if (Array.isArray(points)) {
+          points.forEach(pt => {
+            if (!pt || typeof pt === "string") return;
+            const cat = normalizeEssayErrorCategory(pt.category || pt.type, pt.issue, pt.reason);
+            state.essayErrorStats.counts[cat] = (Number(state.essayErrorStats.counts[cat]) || 0) + 1;
+            if (!Array.isArray(state.essayErrorStats.examples[cat])) state.essayErrorStats.examples[cat] = [];
+            const exObj = {
+              issue: String(pt.issue || "").trim(),
+              fix: String(pt.fix || "").trim(),
+              date: getTodayKey()
+            };
+            if (exObj.issue && !state.essayErrorStats.examples[cat].some(e => e.issue === exObj.issue)) {
+              state.essayErrorStats.examples[cat].unshift(exObj);
+              state.essayErrorStats.examples[cat] = state.essayErrorStats.examples[cat].slice(0, 4);
+            }
+          });
+        }
+        state.essayErrorStats.lastUpdated = new Date().toISOString();
+        saveEssayErrorStats();
+      }
+
+      function renderWritingWeaknessPanel() {
+        const panel = $("writing-weakness-panel");
+        if (!panel) return;
+        const st = state.essayErrorStats || { counts: {}, examples: {}, totalGraded: 0 };
+        const counts = st.counts || {};
+        const ranked = ESSAY_ERROR_CATEGORIES
+          .map(cat => ({
+            cat,
+            count: Number(counts[cat]) || 0,
+            examples: Array.isArray(st.examples?.[cat]) ? st.examples[cat] : []
+          }))
+          .sort((a, b) => b.count - a.count);
+        const totalErr = ranked.reduce((s, r) => s + r.count, 0);
+        const topCat = ranked[0]?.count > 0 ? ranked[0].cat : "";
+
+        const checklistMap = {
+          "時態／動詞變化": "檢查整篇是否統一使用過去式／現在式，留意第三人稱單數加 -s/-es。",
+          "詞性／搭配錯誤": "檢查形容詞／副詞／動詞搭配是否正確（如 make/do、take a walk）。",
+          "中式英文直譯": "避開逐字翻成英文，先想「英文母語者日常會怎麼講這個畫面」。",
+          "介系詞／冠詞遺漏": "檢查可數單數名詞前有無漏掉 a/an/the，以及時間／地點介系詞 in/on/at。",
+          "句型與連接詞單調": "試著用 although / because / so that / instead of 取代重複的 and 或 but。"
+        };
+        const checklistItems = ranked.slice(0, 3).map(r => checklistMap[r.cat]);
+
+        panel.innerHTML = `
+          <div class="ww-head">
+            <div style="font-size:0.94rem;font-weight:800;color:var(--forest-dark);">📊 寫作弱點分析（累計批改 ${st.totalGraded || 0} 篇 · ${totalErr} 項錯誤紀錄）</div>
+            <button type="button" class="btn-ghost" onclick="window.toggleWritingWeaknessPanel()" style="padding:4px 9px;font-size:0.72rem;">收起 ✕</button>
+          </div>
+          ${totalErr === 0
+            ? `<div style="font-size:0.83rem;color:var(--ink-muted);line-height:1.55;">目前還沒有累計的寫作錯誤紀錄。完成作文批改後，這裡會自動幫你統計最常犯的錯誤排行榜與下筆前防錯檢查清單！</div>`
+            : `
+              <div style="margin-bottom:8px;">
+                ${ranked.filter(r => r.count > 0).map(r => {
+                  const pct = Math.round((r.count / totalErr) * 100);
+                  const ex = r.examples[0];
+                  return `
+                    <div class="ww-rank-item">
+                      <div class="ww-rank-top">
+                        <span><span class="ep-cat-pill ${getEssayCatClass(r.cat)}" style="margin-bottom:0;">${escapeHtml(r.cat)}</span></span>
+                        <span>${r.count} 次（${pct}%）</span>
+                      </div>
+                      <div class="ww-bar-track"><div class="ww-bar-fill" style="width:${pct}%"></div></div>
+                      ${ex ? `<div class="ww-example">典型錯句：「${escapeHtml(ex.issue)}」 → ${escapeHtml(ex.fix || "請參考修正句")}</div>` : ""}
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+              <div style="font-size:0.82rem;line-height:1.55;color:var(--ink);margin-bottom:6px;">
+                <strong>原因總結：</strong>你目前最常出現的問題是「<strong>${escapeHtml(topCat)}</strong>」，下筆前先留意下列防錯重點，就能明顯提升自然度：
+              </div>
+              <div class="ww-checklist">
+                <div style="font-weight:800;color:#7A5406;margin-bottom:3px;">✅ 下筆前防錯檢查清單：</div>
+                ${checklistItems.map(it => `<div>☐ ${escapeHtml(it)}</div>`).join("")}
+              </div>
+              <div style="display:flex;justify-content:flex-end;margin-top:9px;">
+                <button type="button" class="apply-writing-btn" id="btn-essay-ai-advice" onclick="window.generateEssayAiAdvice()">✨ 生成專屬寫作改善建議</button>
+              </div>
+              <div id="essay-ai-advice-box" style="display:none;margin-top:8px;padding:9px 11px;border-radius:10px;background:#FFFDF8;border:1px solid rgba(74,124,89,0.25);font-size:0.82rem;line-height:1.6;color:var(--ink);"></div>
+            `
+          }
+        `;
+      }
+      window.renderWritingWeaknessPanel = renderWritingWeaknessPanel;
+
+      window.toggleWritingWeaknessPanel = function() {
+        const panel = $("writing-weakness-panel");
+        if (!panel) return;
+        const showing = panel.style.display !== "none";
+        if (showing) {
+          panel.style.display = "none";
+        } else {
+          renderWritingWeaknessPanel();
+          panel.style.display = "block";
+        }
+      };
+
+      window.generateEssayAiAdvice = async function() {
+        const box = $("essay-ai-advice-box");
+        const btn = $("btn-essay-ai-advice");
+        if (!box) return;
+        const st = state.essayErrorStats || { counts: {}, examples: {} };
+        const summary = Object.entries(st.counts || {})
+          .filter(([, cnt]) => cnt > 0)
+          .sort((a, b) => b[1] - a[1])
+          .map(([cat, cnt]) => {
+            const ex = (st.examples?.[cat] || [])[0];
+            return `- ${cat}：${cnt} 次${ex ? `（例：${ex.issue} → ${ex.fix}）` : ""}`;
+          }).join("\n");
+        if (!summary) return;
+        if (btn) { btn.disabled = true; btn.textContent = "🌿 AI 正在分析弱點..."; }
+        box.style.display = "block";
+        box.textContent = "正在透過免 VPN 雲端通道為你生成專屬寫作改善建議...";
+        try {
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `你是一位溫柔親切的香港英語寫作老師。以下是學生歷次作文累計的錯誤類型統計：\n${summary}\n請用簡明繁體中文（條列 3 點、不超過 220 字），給出具體的「下筆前檢查技巧」與「1 句可直接套用的加分示範句」。不要輸出 Markdown 標題。`
+              }]
+            }],
+            generationConfig: { temperature: 0.6, maxOutputTokens: 1024 }
+          }, 18000);
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          box.innerHTML = txt
+            ? `<div style="font-weight:800;color:var(--forest-dark);margin-bottom:4px;">✨ 專屬寫作改善建議</div><div style="white-space:pre-wrap;">${escapeHtml(txt.trim())}</div>`
+            : "暫時未能取得 AI 回覆，請稍後再試。";
+        } catch (err) {
+          box.textContent = "⚠️ 無法連線取得 AI 建議（請確認已部署至 Vercel 並設定 GEMINI_API_KEY，或於設定填寫備用 Key）。";
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "✨ 生成專屬寫作改善建議"; }
+        }
+      };
+
       function renderErrorPointsHtml(points, isAiGraded = false) {
         if (Array.isArray(points) && points.length) {
           return `<ul class="error-points-list">${points.map(pt => {
             if (typeof pt === "string") return `<li class="error-point-item">💡 ${escapeHtml(pt)}</li>`;
+            const cat = normalizeEssayErrorCategory(pt.category || pt.type, pt.issue, pt.reason);
             return `<li class="error-point-item">
+              <span class="ep-cat-pill ${getEssayCatClass(cat)}">${escapeHtml(cat)}</span>
               ${pt.issue ? `<div class="ep-issue">❌ 原句問題點：${escapeHtml(pt.issue)}</div>` : ""}
-              ${pt.reason ? `<div class="ep-reason">💡 白話規則原因：${escapeHtml(pt.reason)}</div>` : ""}
-              ${pt.fix ? `<div class="ep-fix">✅ 正確改法：${escapeHtml(pt.fix)}</div>` : ""}
+              ${pt.fix ? `<div class="ep-fix">✅ 修改建議：${escapeHtml(pt.fix)}</div>` : ""}
+              ${pt.reason ? `<div class="ep-reason">💡 白話原因說明：${escapeHtml(pt.reason)}</div>` : ""}
             </li>`;
           }).join("")}</ul>`;
         }
@@ -10707,10 +10992,7 @@ Return ONLY valid JSON:
       window.gradeAllWritingDrafts = async function() {
         const w = state.writing;
         if (!w) return;
-        if (!state.apiKey) {
-          showToast("⚠️ 請先點右上角 ⚙️ 設定 Gemini API Key 再批改功課！", 3500);
-          return;
-        }
+        // Routes automatically through /api/gemini when custom API key is empty
         const btn = $("btn-grade-homework");
         if (btn) { btn.disabled = true; btn.textContent = "⏳ 連線 AI 進行中..."; }
         showGlobalAiBanner("running", "⏳ 正在連線 AI 進行中...（若長時間無回應，請確認是否已開啟 VPN）");
@@ -11054,12 +11336,22 @@ Return ONLY valid JSON:
         const _s3GradedOrRew = !!(w.step3Graded || w.step3Rewarded || isStep3AiGraded(w) || (rNow === 1 ? (state.dailyRewards.wR1_step3 || 0) > 0 : rNow === 2 ? (state.dailyRewards.wR2_step3 || 0) > 0 : false));
         const _s3Btn = $("btn-w-submit-step3");
         if (_s3Btn) {
+          let lockNote = $("w-step3-locked-note");
           if (_s3GradedOrRew) {
-            _s3Btn.disabled = true;
-            _s3Btn.textContent = rNow > 2 ? "✅ 已批改（純練習）" : "✅ 已批改並領取糖果";
+            _s3Btn.style.display = "none";
+            if (!lockNote) {
+              lockNote = document.createElement("span");
+              lockNote.id = "w-step3-locked-note";
+              lockNote.className = "w-graded-lock-note";
+              _s3Btn.parentNode.insertBefore(lockNote, _s3Btn.nextSibling);
+            }
+            lockNote.style.display = "inline-block";
+            lockNote.textContent = rNow > 2 ? "✅ 本回合已批改（純練習）· 可至第 4 頁查看報告" : "✅ 已批改出報告並領取糖果 · 可至第 4 頁查看錯誤拆解";
           } else {
+            _s3Btn.style.display = "";
             _s3Btn.disabled = false;
             _s3Btn.textContent = "🎉 完成微寫作並查看整合報告";
+            if (lockNote) lockNote.style.display = "none";
           }
         }
 
@@ -11098,12 +11390,16 @@ Return ONLY valid JSON:
           </div>
 
           <div class="w-card">
-            <div style="font-weight:700;color:var(--forest-dark);font-size:0.9rem;">✨ Step 3 微寫作精修對照</div>
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px;margin-bottom:4px;">
+              <div style="font-weight:700;color:var(--forest-dark);font-size:0.9rem;">✨ Step 3 微寫作精修對照</div>
+              ${w.step3.aiGraded && w.step3.score !== undefined ? `<span class="essay-score-badge">🏆 寫作評分：${escapeHtml(String(w.step3.score))} / 100</span>` : ""}
+            </div>
             <div class="compare-box"><div style="font-size:0.85rem;"><strong>你的原文 (Original)：</strong><br>${escapeHtml(w.step3.original || w.step3.userText || "（尚未提交）")}</div></div>
             ${w.step3.isDraft && !w.step3.aiGraded
               ? `<div class="w-draft-notice">${OFFLINE_DRAFT_MSG}</div>`
               : `
                 ${w.step3.praise ? `<div style="font-size:0.84rem;margin:6px 0;"><strong>💬 親切總評：</strong>${escapeHtml(w.step3.praise)}</div>` : ""}
+                <div style="font-weight:700;font-size:0.83rem;color:var(--forest-dark);margin:8px 0 3px;">🔍 寫作錯誤原因拆解清單</div>
                 ${renderErrorPointsHtml(w.step3.errorPoints, !!w.step3.aiGraded)}
                 <div class="compare-box">
                   <div style="font-size:0.85rem;"><strong>✅ 完整自然修正句：</strong><br>${escapeHtml(w.step3.correctedSentence || w.step3.corrected || "—")}${w.step3.correctedZh ? `<div class="w-sent-zh">${escapeHtml(w.step3.correctedZh)}</div>` : ""}</div>
@@ -11372,52 +11668,56 @@ Sentence: "${w.step2.userText}"`
         btn.disabled = true;
         btn.textContent = "整理報告中...";
         try {
-          if (state.apiKey) {
-            const data = await callGemini({
-              contents: [{
-                role: "user",
-                parts: [{
-                  text: `You are a warm Hong Kong English writing teacher reviewing a short CEFR A2-B1 diary paragraph (Mode ${w.step3.mode}). Use friendly Cantonese / Traditional Chinese plain explanations. Return ONLY valid JSON with the Golden 4-part format:
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `You are a warm Hong Kong English writing teacher reviewing a short CEFR A2-B1 diary paragraph (Mode ${w.step3.mode}). Use friendly Traditional Chinese plain explanations. Return ONLY valid JSON with this exact format:
 {
+  "score": 85,
   "praise": "一句輕鬆鼓勵的親切總評",
-  "errorPoints": [{"issue": "原句寫錯的片段", "reason": "白話規則原因", "fix": "正確改法"}],
+  "errorPoints": [
+    {
+      "issue": "原句錯誤片段",
+      "fix": "修改建議",
+      "category": "必須嚴格從以下 5 類擇一：時態／動詞變化 | 詞性／搭配錯誤 | 中式英文直譯 | 介系詞／冠詞遺漏 | 句型與連接詞單調",
+      "reason": "繁體中文白話原因說明（清楚解釋為什麼這樣寫不道地或文法不對）"
+    }
+  ],
   "correctedSentence": "最貼近原意、文法 100% 正確的自然英文段落",
   "correctedZh": "繁體中文翻譯",
   "upgradedSentence": "母語人士日常更生動自然的加分進階版（簡潔自然）",
   "upgradedZh": "繁體中文翻譯",
-  "highlights": ["寫得好的亮點1（廣東話）", "寫得好的亮點2（廣東話）"],
-  "nextTip": "1 個下次可以記住的小貼士（廣東話）"
+  "highlights": ["寫得好的亮點1（繁體中文）", "寫得好的亮點2（繁體中文）"],
+  "nextTip": "1 個下次可以記住的小貼士（繁體中文）"
 }
 If ZERO errors, set "errorPoints": [].
 Student draft: "${text}"`
-                }]
-              }],
-              generationConfig: { temperature: 0.5, responseMimeType: "application/json" }
-            });
-            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-            const parsed = safeParseJSON(raw);
-            w.step3.praise = parsed.praise || "寫得好用心！";
-            w.step3.correctedSentence = parsed.correctedSentence || parsed.corrected || text;
-            w.step3.corrected = w.step3.correctedSentence;
-            w.step3.correctedZh = parsed.correctedZh || "";
-            w.step3.upgradedSentence = parsed.upgradedSentence || parsed.nativePolish || w.step3.correctedSentence;
-            w.step3.nativePolish = w.step3.upgradedSentence;
-            w.step3.upgradedZh = parsed.upgradedZh || "";
-            w.step3.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 5) : [];
-            w.step3.highlights = Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 2) : ["勇敢嘗試串聯完整段落！", "用字貼近日常生活情境。"];
-            w.step3.nextTip = parsed.nextTip || "下次試下多加一個 because 或者 so，句子會更流暢。";
-            w.step3.aiGraded = true;
-            w.step3.isDraft = false;
-          } else {
-            w.step3.isDraft = true;
-            w.step3.aiGraded = false;
-            w.step3.corrected = "";
-            w.step3.correctedSentence = "";
-            w.step3.nativePolish = "";
-            w.step3.upgradedSentence = "";
-            w.step3.highlights = ["已暫存作答草稿，開啟 VPN 後點「📝 批改功課 0/3」即可取得 AI 老師詳細批改！"];
-            w.step3.nextTip = "記得連線後再讓 AI 幫你逐點拆解文法同升級表達。";
-          }
+              }]
+            }],
+            generationConfig: { temperature: 0.5, responseMimeType: "application/json" }
+          });
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = safeParseJSON(raw);
+          w.step3.score = (parsed.score !== undefined && !isNaN(Number(parsed.score))) ? Math.min(100, Math.max(0, Math.round(Number(parsed.score)))) : 82;
+          w.step3.praise = parsed.praise || "寫得好用心！";
+          w.step3.correctedSentence = parsed.correctedSentence || parsed.corrected || text;
+          w.step3.corrected = w.step3.correctedSentence;
+          w.step3.correctedZh = parsed.correctedZh || "";
+          w.step3.upgradedSentence = parsed.upgradedSentence || parsed.nativePolish || w.step3.correctedSentence;
+          w.step3.nativePolish = w.step3.upgradedSentence;
+          w.step3.upgradedZh = parsed.upgradedZh || "";
+          w.step3.errorPoints = Array.isArray(parsed.errorPoints)
+            ? parsed.errorPoints.slice(0, 6).map(pt => (pt && typeof pt === "object")
+                ? { ...pt, category: normalizeEssayErrorCategory(pt.category || pt.type, pt.issue, pt.reason) }
+                : pt)
+            : [];
+          w.step3.highlights = Array.isArray(parsed.highlights) ? parsed.highlights.slice(0, 2) : ["勇敢嘗試串聯完整段落！", "用字貼近日常生活情境。"];
+          w.step3.nextTip = parsed.nextTip || "下次試下多加一個 because 或者 so，句子會更流暢。";
+          w.step3.aiGraded = true;
+          w.step3.isDraft = false;
+          // Track cumulative essay weaknesses in localStorage
+          recordEssayErrors(w.step3.errorPoints, true);
           w.step3.done = true;
         } catch (err) {
           w.step3.isDraft = true;
@@ -12413,6 +12713,7 @@ Student draft: "${text}"`
             weak_vocab: state.weakVocab,
             weak_streaks: state.weakStreaks,
             vocab_error_stats: state.vocabErrorStats || {},
+            essay_error_stats: state.essayErrorStats || { counts: {}, examples: {}, totalGraded: 0, lastUpdated: "" },
             ghibli_growth: state.growth,
             challenge_history: state.challengeHistory,
             collected_cards: state.collectedCards,
@@ -12475,6 +12776,13 @@ Student draft: "${text}"`
               state.vocabErrorStats = d.vocab_error_stats;
               storageSet(STORAGE_KEYS.VOCAB_ERROR_STATS, JSON.stringify(state.vocabErrorStats));
               if (typeof window.updateErrorBankBadge === "function") window.updateErrorBankBadge();
+            }
+            if (d.essay_error_stats && typeof d.essay_error_stats === "object") {
+              state.essayErrorStats = d.essay_error_stats;
+              storageSet(STORAGE_KEYS.ESSAY_ERROR_STATS, JSON.stringify(state.essayErrorStats));
+              if (typeof window.renderWritingWeaknessPanel === "function" && $("writing-weakness-panel")?.style.display !== "none") {
+                window.renderWritingWeaknessPanel();
+              }
             }
             if (d.ghibli_growth && typeof d.ghibli_growth === "object") {
               state.growth = d.ghibli_growth;
