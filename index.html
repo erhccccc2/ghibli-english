@@ -3757,6 +3757,394 @@
       font-size: 0.82rem;
     }
 
+    /* === V32: Upgraded Reading Analysis + Collocations + Writing Linkage === */
+    .connector-head-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+    .connector-type.is-relative {
+      background: #EFEAF7;
+      color: #523B78;
+      border: 1px solid rgba(82, 59, 120, 0.18);
+    }
+    .connector-meaning-zh {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #5C4B28;
+    }
+    .connector-zh-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      background: #F4F8F4;
+      border: 1px dashed rgba(74, 124, 89, 0.24);
+      border-radius: 9px;
+      padding: 6px 10px;
+      margin: -2px 0 8px;
+      font-size: 0.81rem;
+      line-height: 1.48;
+      color: #3D5242;
+    }
+    .connector-zh-toggle {
+      flex-shrink: 0;
+      border: 1px solid rgba(74, 124, 89, 0.22);
+      background: #FFFDF8;
+      color: var(--forest-dark);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .connector-usage-box {
+      font-size: 0.83rem;
+      line-height: 1.56;
+      color: var(--ink);
+      background: #FFFAF0;
+      border-radius: 9px;
+      padding: 7px 10px;
+      border: 1px solid rgba(200, 169, 106, 0.25);
+    }
+    .connector-usage-label {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #8A6118;
+      margin-right: 4px;
+    }
+    .collocation-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(74, 124, 89, 0.2);
+      border-left: 4px solid var(--forest);
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(74, 124, 89, 0.06);
+    }
+    .collocation-head {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .collocation-phrase {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+    .collocation-meaning {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #6B5324;
+    }
+    .collocation-struct-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #FFF4D6;
+      border: 1px solid rgba(212, 155, 39, 0.35);
+      color: #7A5406;
+      font-size: 0.76rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .analysis-card-footer {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      margin-top: 9px;
+    }
+    .apply-writing-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 124, 89, 0.35);
+      background: linear-gradient(180deg, #FBF7EC 0%, #EDF5EE 100%);
+      color: var(--forest-dark);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 5px rgba(74, 124, 89, 0.08);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+    }
+    .apply-writing-btn:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(180deg, #FFFDF5 0%, #DFEEE2 100%);
+      box-shadow: 0 3px 8px rgba(74, 124, 89, 0.16);
+    }
+    .apply-writing-btn:active {
+      transform: translateY(0);
+    }
+    .writing-bonus-bar {
+      margin: 0 0 12px;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FFFDF6 0%, #F2F8F3 100%);
+      border: 1px solid rgba(74, 124, 89, 0.24);
+      box-shadow: 0 2px 8px rgba(74, 124, 89, 0.06);
+    }
+    .writing-bonus-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+    .writing-bonus-clear {
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .writing-bonus-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .bonus-phrase-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 8px 4px 10px;
+      border-radius: 999px;
+      background: #FFF9E6;
+      border: 1px solid rgba(212, 155, 39, 0.4);
+      color: #6B4D10;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .bonus-phrase-chip.is-used {
+      background: #E7F5EA;
+      border-color: rgba(74, 124, 89, 0.45);
+      color: var(--forest-dark);
+    }
+    .bonus-phrase-chip-zh {
+      font-weight: 600;
+      color: #6D6249;
+      font-size: 0.72rem;
+    }
+    .bonus-phrase-mini-btn {
+      border: none;
+      background: rgba(255, 255, 255, 0.75);
+      color: var(--forest-dark);
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.68rem;
+      line-height: 1;
+    }
+
+    /* === V33: Error Bank, Unified Lookup & Diagnostic Board === */
+    .error-bank-entry-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 7px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border-radius: 12px;
+      border: 1px solid rgba(192, 86, 58, 0.35);
+      background: linear-gradient(180deg, #FFF7F2 0%, #FFEAE0 100%);
+      color: #8E3722;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(142, 55, 34, 0.08);
+    }
+    .error-bank-entry-btn:hover {
+      background: linear-gradient(180deg, #FFFBF8 0%, #FFE0D1 100%);
+    }
+    .error-bank-badge {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: #C94A32;
+      color: #FFFDF8;
+      font-size: 0.68rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 5px rgba(201, 74, 50, 0.35);
+      border: 1.5px solid #FFFDF8;
+    }
+    .quiz-error-detail {
+      line-height: 1.58;
+    }
+    .quiz-error-pair {
+      font-size: 0.86rem;
+      color: #7E2F1E;
+      font-weight: 600;
+    }
+    .quiz-error-sub {
+      margin-top: 4px;
+      font-size: 0.8rem;
+      color: #4A5A4E;
+    }
+    .quiz-error-tip {
+      margin-top: 3px;
+      font-size: 0.78rem;
+      color: #6B5324;
+      background: #FFF8E6;
+      padding: 4px 8px;
+      border-radius: 8px;
+      border-left: 3px solid #D49B27;
+    }
+    .diag-board {
+      background: linear-gradient(135deg, #FFFBF3 0%, #F4F9F5 100%);
+      border: 1px solid rgba(74, 124, 89, 0.22);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 3px 10px rgba(74, 124, 89, 0.06);
+    }
+    .diag-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .diag-metric {
+      margin-bottom: 8px;
+    }
+    .diag-metric-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+    .diag-track {
+      height: 8px;
+      background: rgba(74, 124, 89, 0.12);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .diag-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .diag-fill.pos { background: linear-gradient(90deg, #D98E3A, #C95E32); }
+    .diag-fill.sim { background: linear-gradient(90deg, #7A63B5, #5B4794); }
+    .diag-fill.old { background: linear-gradient(90deg, #5B9A6E, #3E734E); }
+    .diag-advice {
+      margin-top: 10px;
+      padding: 8px 11px;
+      border-radius: 10px;
+      background: #FFFDF8;
+      border: 1px dashed rgba(200, 169, 106, 0.55);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: #4A4435;
+    }
+    .error-word-card {
+      background: #FFFDF8;
+      border: 1px solid rgba(201, 74, 50, 0.22);
+      border-left: 4px solid #C94A32;
+      border-radius: 14px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(142, 55, 34, 0.05);
+    }
+    .error-word-card.is-resolved {
+      border-color: rgba(74, 124, 89, 0.25);
+      border-left-color: var(--forest);
+      opacity: 0.85;
+    }
+    .error-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .error-word-main {
+      display: inline-flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .error-word-en {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+    .error-word-pos {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: #EBF4EE;
+      color: var(--forest-dark);
+    }
+    .error-count-pill {
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: #FDEAE4;
+      color: #9E341D;
+    }
+    .error-count-pill.resolved {
+      background: #E6F4EA;
+      color: var(--forest-dark);
+    }
+    .error-confused-box {
+      margin-top: 7px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: #FAF5EB;
+      font-size: 0.81rem;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+    .error-confused-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(180, 155, 110, 0.25);
+    }
+    .error-confused-item:last-child {
+      border-bottom: none;
+    }
+    .quiz-tag.drill {
+      background: #FDEAE4;
+      color: #9E341D;
+    }
+
     /* V31: Writing history single-report selector & offline print PDF layout */
     #history-report-selector {
       width: 100%;
@@ -3958,6 +4346,10 @@
             <p class="section-desc">點擊卡片即可 3D 翻轉，查看完整詞態變化與例句。按喇叭隨時聆聽發音。</p>
           </div>
           <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <button type="button" class="error-bank-entry-btn" id="btn-open-error-bank" onclick="window.openErrorBank()">
+              🔥 常錯關聯字庫
+              <span class="error-bank-badge" id="error-bank-badge" style="display:none;">0</span>
+            </button>
             <button class="btn-sun" id="btn-play-all-vocab" style="padding:7px 12px;font-size:0.8rem;">🎧 連播生字</button>
             <button class="btn-ghost" id="btn-flip-all">🔄 全部翻面</button>
           </div>
@@ -4004,6 +4396,24 @@
           </div>
           <button class="btn-primary" id="btn-retry-quiz">再挑戰一次</button>
         </div>
+      </div>
+    </section>
+
+    <!-- SYSTEM 1C: Dedicated Frequent Error Bank Sub-page (not in top nav) -->
+    <section class="tab-panel" id="panel-error-bank" role="tabpanel" style="padding-bottom:100px;">
+      <div class="back-bar">
+        <button type="button" class="btn-ghost" onclick="switchTab('vocab', true)">⬅ 返回生字卡</button>
+      </div>
+      <div class="section-card">
+        <div class="section-head" style="align-items:flex-start;gap:10px;flex-wrap:wrap;">
+          <div>
+            <h2 class="section-title">🔥 常錯關聯字庫</h2>
+            <p class="section-desc">自動彙整「新加舊字挑戰」與「累積舊字挑戰」的錯誤紀錄，幫你抓出最容易搞混的單字配對。</p>
+          </div>
+          <button type="button" class="btn-primary" id="btn-start-error-drill" onclick="window.startErrorDrill()" style="padding:8px 14px;font-size:0.82rem;">🎯 專屬錯題特訓</button>
+        </div>
+        <div id="error-diag-board"></div>
+        <div id="error-bank-list"></div>
       </div>
     </section>
 
@@ -4155,7 +4565,10 @@
         <h3 style="font-size:0.96rem;color:var(--forest-dark);margin:6px 0 8px;">🔗 常用連接詞邏輯拆解</h3>
         <div id="an-connectors-box"></div>
 
-        <h3 style="font-size:0.96rem;color:var(--forest-dark);margin:16px 0 8px;">✨ 值得學習的實用短句（2–3 句）</h3>
+        <h3 style="font-size:0.96rem;color:var(--forest-dark);margin:18px 0 8px;">🤝 文中黃金固定搭配（必背詞組）</h3>
+        <div id="an-collocations-box"></div>
+
+        <h3 style="font-size:0.96rem;color:var(--forest-dark);margin:18px 0 8px;">✨ 值得學習的實用短句（2–3 句）</h3>
         <div id="an-sentences-box"></div>
       </div>
     </section>
@@ -4182,6 +4595,8 @@
           <button type="button" class="step-tab" data-wstep="3" id="wstep-btn-3">Step 3<br>自由微寫作</button>
           <button type="button" class="step-tab" data-wstep="4" id="wstep-btn-4">第 4 頁<br>整合報告</button>
         </div>
+
+        <div id="writing-bonus-phrases-bar" class="writing-bonus-bar" style="display:none;"></div>
 
         <!-- Step 1: 照樣造句 (2 題 · 每題 5 粒糖 = 共 10 粒) -->
         <div class="writing-page active" id="writing-page-1">
@@ -4716,6 +5131,7 @@
         API_KEY: "gemini_api_key",
         LEARNED_VOCAB: "learned_vocab",
         WEAK_VOCAB: "weak_vocab",
+        VOCAB_ERROR_STATS: "vocab_error_stats",
         WEAK_STREAKS: "weak_streaks",
         GROWTH: "ghibli_growth",
         CHECKIN_PREFIX: "ghibli_checkin_",
@@ -4734,6 +5150,7 @@
         WRITING_PRESETS_PREFIX: "ghibli_writing_presets_",
         USED_QUIZ_SENTENCES: "ghibli_used_quiz_sentences",
         READING_STORIES_PREFIX: "reading_stories_v2_",
+        WRITING_BONUS_PHRASES: "ghibli_writing_bonus_phrases",
         WRITING_PREFIX: "ghibli_writing_",
         LESSON_PREFIX: "ghibli_lesson_",
         CHAT_PREFIX: "ghibli_chat_v2_",
@@ -5055,6 +5472,18 @@
       }
 
       function getTodayKey() {
+        try {
+          const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Hong_Kong",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).formatToParts(new Date());
+          const y = parts.find(p => p.type === "year")?.value;
+          const m = parts.find(p => p.type === "month")?.value;
+          const day = parts.find(p => p.type === "day")?.value;
+          if (y && m && day) return `${y}-${m}-${day}`;
+        } catch (_) {}
         const d = new Date();
         const y = d.getFullYear();
         const m = String(d.getMonth() + 1).padStart(2, "0");
@@ -5129,6 +5558,10 @@
         const ws = JSON.parse(storageGet(STORAGE_KEYS.WEAK_STREAKS, "{}"));
         if (ws && typeof ws === "object") state.weakStreaks = ws;
       } catch (e) { state.weakStreaks = {}; }
+      try {
+        const ves = JSON.parse(storageGet(STORAGE_KEYS.VOCAB_ERROR_STATS, "{}"));
+        state.vocabErrorStats = (ves && typeof ves === "object") ? ves : {};
+      } catch (e) { state.vocabErrorStats = {}; }
       try {
         const gr = JSON.parse(storageGet(STORAGE_KEYS.GROWTH, "null"));
         if (gr && typeof gr === "object") {
@@ -5373,18 +5806,24 @@
       }
 
       async function _callGeminiOnce(modelName, savedApiKey, payloadObj, timeoutMs) {
-        const isLegacyKey = savedApiKey.startsWith("AIza");
+        const useProxy = !savedApiKey;
+        const isLegacyKey = !useProxy && savedApiKey.startsWith("AIza");
         const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
-        const url = isLegacyKey ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}` : baseUrl;
+        const url = useProxy
+          ? "/api/gemini"
+          : (isLegacyKey ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}` : baseUrl);
         const headers = { "Content-Type": "application/json" };
-        if (!isLegacyKey) headers["x-goog-api-key"] = savedApiKey;
+        if (!useProxy && !isLegacyKey) headers["x-goog-api-key"] = savedApiKey;
+        const reqBody = useProxy
+          ? JSON.stringify({ model: modelName, payload: payloadObj })
+          : JSON.stringify(payloadObj);
         const controller = new AbortController();
         const timer = setTimeout(() => controller.abort(), timeoutMs);
         try {
           const res = await fetch(url, {
             method: "POST",
             headers,
-            body: JSON.stringify(payloadObj),
+            body: reqBody,
             signal: controller.signal
           });
           if (!res.ok) {
@@ -5410,9 +5849,9 @@
         }
       }
 
-      async function callGemini(body, timeoutMs = 12000) {
+      async function callGemini(body, timeoutMs = 18000) {
         const savedApiKey = String(state.apiKey || "").trim();
-        if (!savedApiKey) throw new Error("NO_API_KEY");
+        // If savedApiKey is empty, automatically use Vercel serverless proxy /api/gemini
         const models = ["gemini-3.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
         const retryDelays = [1500, 3000, 5000];
         let lastErr = null;
@@ -5472,13 +5911,7 @@
 
       async function generateDailyLesson(isManualReroll = false, opts = {}) {
         const silentModal = !!(opts && opts.silentModal);
-        if (!state.apiKey) {
-          if (isManualReroll) {
-            openApiModal();
-            showToast("請先設定 Gemini API Key 才能自動生成新主題！");
-          }
-          return false;
-        }
+        // Empty custom API key routes automatically through Vercel /api/gemini proxy
 
         const pickedTheme = LESSON_THEMES[Math.floor(Math.random() * LESSON_THEMES.length)];
         const pickedAdultScenario = ADULT_SCENARIOS[Math.floor(Math.random() * ADULT_SCENARIOS.length)];
@@ -5856,7 +6289,20 @@ Constraints:
       function pad2(n) { return String(n).padStart(2, "0"); }
 
       function formatLocalDate(d) {
-        return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`;
+        const dt = d || new Date();
+        try {
+          const parts = new Intl.DateTimeFormat("en-CA", {
+            timeZone: "Asia/Hong_Kong",
+            year: "numeric",
+            month: "2-digit",
+            day: "2-digit"
+          }).formatToParts(dt);
+          const y = parts.find(p => p.type === "year")?.value;
+          const m = parts.find(p => p.type === "month")?.value;
+          const day = parts.find(p => p.type === "day")?.value;
+          if (y && m && day) return `${y}-${m}-${day}`;
+        } catch (_) {}
+        return `${dt.getFullYear()}-${pad2(dt.getMonth() + 1)}-${pad2(dt.getDate())}`;
       }
 
       function getCurrentVocabSlot(now = new Date()) {
@@ -7458,10 +7904,16 @@ Return ONLY valid JSON:
             { phrase: "sweet memory", meaning: "甜蜜的回憶", note: "收尾總結旅行感想很好用。" }
           ],
           connectors: [
-            { word: "because", type: "因果", quoteEn: "On Saturday morning, my friend and I took the subway because it is so convenient.", explanationZh: "前面講「搭地鐵出門」（結果），後面用 because 引出「這樣非常方便」（原因），因果關係一眼就懂。" },
-            { word: "before", type: "時間", quoteEn: "We wanted to explore a small food market near the harbor before lunchtime.", explanationZh: "交代行程先後順序：趁午飯時間「之前」先去逛港口附近的美食市集。" },
-            { word: "and", type: "並列", quoteEn: "By noon, the narrow street became really crowded, and the smell of soup filled the air.", explanationZh: "把兩個同時出現的畫面（街道變擁擠＋熱湯香氣瀰漫）自然串連在一起，令場景更有畫面感。" },
-            { word: "After", type: "時間", quoteEn: "After eating, we walked to a peaceful bench by the sea with warm milk tea.", explanationZh: "承接上一段「吃完牛肉麵」，順暢帶出下一個動作「去海邊長椅飲熱奶茶休息」。" }
+            { word: "because", type: "因果", meaning_zh: "因為", quoteEn: "On Saturday morning, my friend and I took the subway because it is so convenient.", quote_zh: "星期六早上，我和朋友搭地鐵出門，因為這樣非常方便。", explanationZh: "前面先講「搭地鐵出門」（結果），後面用 because 引出原因「這樣非常方便」；文法上 because 後面要接完整子句（主詞 + 動詞）。" },
+            { word: "before", type: "時間", meaning_zh: "在…之前", quoteEn: "We wanted to explore a small food market near the harbor before lunchtime.", quote_zh: "我們想趁午飯前去探索港口附近一個小小美食市集。", explanationZh: "用來交代行程先後順序，強調是在午飯「之前」去逛市集；此處 before 作介系詞，後面直接接名詞（lunchtime），也可接 V-ing 或完整子句。" },
+            { word: "and", type: "並列", meaning_zh: "和／而且", quoteEn: "By noon, the narrow street became really crowded, and the smell of soup filled the air.", quote_zh: "到了中午，窄窄的街道變得很擁擠，空氣中瀰漫著熱湯的香氣。", explanationZh: "把兩個同時出現的畫面（街道變擁擠＋熱湯香氣瀰漫）自然串連在一起；這裡連接兩個對等的完整句子，逗號後接 and 令節奏更順。" },
+            { word: "After", type: "時間", meaning_zh: "在…之後", quoteEn: "After eating, we walked to a peaceful bench by the sea with warm milk tea.", quote_zh: "吃完後，我們拿著熱奶茶走到海邊一張寧靜的長椅休息。", explanationZh: "承接前一句「吃完牛肉麵」，順暢帶出下一個動作「走到海邊長椅休息」；這裡 After 後面直接接動名詞（V-ing：eating），表達更精簡自然。" }
+          ],
+          collocations: [
+            { phrase: "take the subway", meaning_zh: "搭地鐵", structure: "take the + 交通工具（bus / train / subway）", quoteEn: "On Saturday morning, my friend and I took the subway because it is so convenient.", quote_zh: "星期六早上，我和朋友搭地鐵出門，因為這樣非常方便。" },
+            { phrase: "fill the air", meaning_zh: "瀰漫在空氣中", structure: "the smell / sound of + 名詞 + fill the air", quoteEn: "By noon, the narrow street became really crowded, and the smell of soup filled the air.", quote_zh: "到了中午，窄窄的街道變得很擁擠，空氣中瀰漫著熱湯的香氣。" },
+            { phrase: "by the sea", meaning_zh: "在海邊／緊鄰大海", structure: "by + the + 自然景觀（sea / lake / river）", quoteEn: "After eating, we walked to a peaceful bench by the sea with warm milk tea.", quote_zh: "吃完後，我們拿著熱奶茶走到海邊一張寧靜的長椅休息。" },
+            { phrase: "turn ... into ...", meaning_zh: "把…變成…", structure: "turn + A（原本事物）+ into + B（新結果）", quoteEn: "Sitting together and laughing like that turned a simple afternoon into a sweet memory.", quote_zh: "就這樣並肩坐著聊天大笑，讓一個平凡的午後變成甜蜜的回憶。" }
           ],
           useful_sentences: [
             { en: "We took the subway because it is so convenient.", formula: "主詞 + take the [交通工具] + because + 原因", zh: "我們搭地鐵出門，因為這樣非常方便。", tip: "日常約見面、聊出遊行程最萬用的原因句型。" },
@@ -7499,10 +7951,18 @@ Return ONLY valid JSON:
             { phrase: "a truly lasting memory", meaning: "真正難忘的回憶", note: "比 good memory 更有層次。" }
           ],
           connectors: [
-            { word: "Although", type: "轉折", quoteEn: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", explanationZh: "先讓步承認「尖峰時段依然擠擁」，再用後句帶出「但城市已限制私家車令步行更方便」，令論述更客觀平衡。" },
-            { word: "so that", type: "因果", quoteEn: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", explanationZh: "說明措施的明確目的：限制私家車進入，是「為了讓」步行體驗大幅提升。" },
-            { word: "while", type: "並列", quoteEn: "Smart streetlamps even dim automatically late at night, creating a remarkably peaceful atmosphere while cutting electricity waste.", explanationZh: "展示智慧街燈「一舉兩得」的同時效果：一邊營造寧靜氣氛，一邊減少電力浪費。" },
-            { word: "Because", type: "因果", quoteEn: "Because these subtle upgrades improve daily life quietly, the trip stayed in my mind as a truly lasting memory.", explanationZh: "收尾總結原因：正因為這些低調的升級改善了日常體驗，這趟旅行才成為深刻回憶。" }
+            { word: "who", type: "關係子句（補充說明）", meaning_zh: "…的（指人）", quoteEn: "In recent years, travelers who explore historic European neighborhoods have noticed a surprising shift in everyday design.", quote_zh: "近年來，走訪歐洲歷史街區的旅客都注意到日常城市設計出現了令人驚喜的轉變。", explanationZh: "用來補充說明前面的名詞「travelers（旅客）」，說明是「會去走訪歐洲歷史街區的」那群旅客；who 代替人，後面直接接動詞（explore）。" },
+            { word: "Although", type: "轉折", meaning_zh: "雖然／儘管", quoteEn: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", quote_zh: "雖然熱門廣場在尖峰時段依然有些擁擠，但許多城市如今限制私家車進入，讓步行變得更加方便。", explanationZh: "先讓步承認「尖峰時段依然擠擁」，再帶出後句「但城市已限制私家車令步行更方便」；Although 後面要接完整子句，且英文不可同時再加 but。" },
+            { word: "Instead of", type: "轉折", meaning_zh: "而不是／與其…", quoteEn: "Instead of hearing constant traffic, visitors hear bicycles rolling past open-air cafés that serve delicious local pastries.", quote_zh: "遊客不再聽到連綿不斷的車聲，而是聽見單車輕快掠過供應美味地道糕點的露天咖啡座。", explanationZh: "用來對比「原本會出現的情況（車聲不斷）」與「實際發生的景象（單車聲）」；Instead of 是介系詞片語，後面必須接名詞或動名詞（V-ing：hearing）。" },
+            { word: "that", type: "關係子句（補充說明）", meaning_zh: "…的（指事物）", quoteEn: "Instead of hearing constant traffic, visitors hear bicycles rolling past open-air cafés that serve delicious local pastries.", quote_zh: "遊客不再聽到連綿不斷的車聲，而是聽見單車輕快掠過供應美味地道糕點的露天咖啡座。", explanationZh: "補充說明前面的名詞「open-air cafés（露天咖啡座）」，告訴讀者是「供應美味地道糕點的」咖啡座；這裡 that 作關係代名詞指事物，後面直接接動詞（serve）。" },
+            { word: "while", type: "並列", meaning_zh: "同時／一邊…一邊…", quoteEn: "Smart streetlamps even dim automatically late at night, creating a remarkably peaceful atmosphere while cutting electricity waste.", quote_zh: "智慧街燈甚至會在深夜自動調暗，既減少電力浪費，又營造出格外寧靜的氛圍。", explanationZh: "呈現智慧街燈「一舉兩得」的同步效果：一邊營造寧靜氣氛，一邊減少電力浪費；主詞相同時 while 後面可直接接 V-ing（cutting），句型更俐落。" }
+          ],
+          collocations: [
+            { phrase: "keep ... out", meaning_zh: "禁止…進入／將…擋在外面", structure: "keep + 對象 + out（of + 地點）", quoteEn: "Although popular squares can still feel crowded during peak hours, many cities now keep private cars out so that walking becomes far more convenient.", quote_zh: "雖然熱門廣場在尖峰時段依然有些擁擠，但許多城市如今限制私家車進入，讓步行變得更加方便。" },
+            { phrase: "roll past", meaning_zh: "輕快地滾過／掠過（車輪或單車）", structure: "roll past + 地點／人物", quoteEn: "Instead of hearing constant traffic, visitors hear bicycles rolling past open-air cafés that serve delicious local pastries.", quote_zh: "遊客不再聽到連綿不斷的車聲，而是聽見單車輕快掠過供應美味地道糕點的露天咖啡座。" },
+            { phrase: "cut electricity waste", meaning_zh: "減少電力浪費", structure: "cut + 資源／成本名詞（waste / cost / emission）", quoteEn: "Smart streetlamps even dim automatically late at night, creating a remarkably peaceful atmosphere while cutting electricity waste.", quote_zh: "智慧街燈甚至會在深夜自動調暗，既減少電力浪費，又營造出格外寧靜的氛圍。" },
+            { phrase: "draw attention to", meaning_zh: "吸引注意力到…／引人注目", structure: "draw attention to + 名詞／反身代名詞（itself）", quoteEn: "When I spent an evening chatting with a local bookshop owner in Copenhagen, I realized good technology rarely draws attention to itself.", quote_zh: "當我在哥本哈根與一間獨立書店店主聊了一整個傍晚後，我領悟到真正好的科技往往不會喧賓奪主。" },
+            { phrase: "improve daily life", meaning_zh: "改善日常生活", structure: "improve + daily life（+ 副詞，如 quietly）", quoteEn: "Because these subtle upgrades improve daily life quietly, the trip stayed in my mind as a truly lasting memory.", quote_zh: "正因為這些細微的升級默默改善了日常生活，這趟旅程成了我心中一段特別深刻的回憶。" }
           ],
           useful_sentences: [
             { en: "Although popular squares can still feel crowded, walking has become far more convenient.", formula: "Although + 讓步事實, 主詞 + has become far more + [形容詞].", zh: "雖然熱門廣場依然擁擠，但步行已經方便得多。", tip: "成人討論優缺點時，用 Although 先承認小缺點再講好處，非常有說服力。" },
@@ -7537,13 +7997,62 @@ Return ONLY valid JSON:
               note: String(c.note || "").trim()
             }))
           : [];
+        const RELATIVE_PRONOUNS = new Set(["that", "which", "who", "whom", "whose"]);
+        const findSentenceZh = (enText) => {
+          const target = String(enText || "").trim().toLowerCase();
+          if (!target) return "";
+          const exact = sentences.find(s => String(s.en || "").trim().toLowerCase() === target);
+          if (exact?.zh) return exact.zh;
+          const partial = sentences.find(s => {
+            const se = String(s.en || "").trim().toLowerCase();
+            return se && (se.includes(target.slice(0, 28)) || target.includes(se.slice(0, 28)));
+          });
+          return partial?.zh || "";
+        };
+        const fixConnectorType = (word, rawType) => {
+          const wLow = String(word || "").trim().toLowerCase();
+          const tStr = String(rawType || "邏輯").trim();
+          if (RELATIVE_PRONOUNS.has(wLow) && (!tStr || tStr.includes("並列") || tStr === "邏輯")) {
+            return "關係子句（補充說明）";
+          }
+          if (RELATIVE_PRONOUNS.has(wLow) && tStr.includes("關係") && !tStr.includes("補充說明")) {
+            return "關係子句（補充說明）";
+          }
+          return tStr || "邏輯";
+        };
         const connectors = Array.isArray(raw.connectors) && raw.connectors.length
-          ? raw.connectors.filter(c => c && (c.word || c.connector)).map(c => ({
-              word: String(c.word || c.connector).trim(),
-              type: String(c.type || "邏輯").trim(),
-              logic: String(c.logic || c.explanation || "").trim()
-            }))
+          ? raw.connectors.filter(c => c && (c.word || c.connector)).map(c => {
+              const word = String(c.word || c.connector).trim();
+              const quoteEn = String(c.quoteEn || c.quote || "").trim() || ((sentences.find(s => word && String(s.en || "").toLowerCase().includes(word.toLowerCase()))?.en) || "");
+              const quote_zh = String(c.quote_zh || c.quoteZh || "").trim() || findSentenceZh(quoteEn);
+              return {
+                word,
+                type: fixConnectorType(word, c.type),
+                meaning_zh: String(c.meaning_zh || c.meaningZh || c.meaning || "").trim(),
+                quoteEn,
+                quote_zh,
+                explanationZh: String(c.explanationZh || c.usage_zh || c.logic || c.explanation || "").trim()
+              };
+            })
           : (fallbackObj?.connectors || []);
+        const collocations = Array.isArray(raw.collocations) && raw.collocations.length
+          ? raw.collocations.filter(co => co && (co.phrase || co.collocation)).map(co => {
+              const phrase = String(co.phrase || co.collocation).trim();
+              const coreWords = phrase.replace(/\.\.\./g, " ").split(/\s+/).filter(w => w.length > 2);
+              const quoteEn = String(co.quoteEn || co.quote || "").trim() || ((sentences.find(s => {
+                const low = String(s.en || "").toLowerCase();
+                return low.includes(phrase.toLowerCase()) || (coreWords.length > 0 && coreWords.every(w => low.includes(w.toLowerCase())));
+              })?.en) || "");
+              const quote_zh = String(co.quote_zh || co.quoteZh || "").trim() || findSentenceZh(quoteEn);
+              return {
+                phrase,
+                meaning_zh: String(co.meaning_zh || co.meaningZh || co.meaning || "").trim(),
+                structure: String(co.structure || co.pattern || co.hint || "").trim(),
+                quoteEn,
+                quote_zh
+              };
+            })
+          : (fallbackObj?.collocations || []);
         const useful_sentences = Array.isArray(raw.useful_sentences) && raw.useful_sentences.length
           ? raw.useful_sentences.filter(u => u && u.en).map(u => ({
               en: String(u.en).trim(),
@@ -7560,6 +8069,7 @@ Return ONLY valid JSON:
           sentences,
           chunks,
           connectors,
+          collocations,
           useful_sentences
         };
       }
@@ -7589,11 +8099,19 @@ Return ONLY valid JSON:
 MANDATORY: You MUST naturally include ALL 6 of today's vocabulary words inside this story (natural tense, plural, or word-form inflections are allowed, e.g. explore -> explored): ${vocabStr}.
 Also include:
 - "chunks": 12-15 useful 2-5 word phrases from the story with Traditional Chinese meaning & short tip.
-- "connectors": 3-4 connecting words that ACTUALLY appear in the story (e.g. because, so that, although, while, yet, before, after, instead of, and) with:
+- "connectors": 3-5 connecting words or relative pronouns that ACTUALLY appear in the story (e.g. because, so that, although, while, yet, before, after, instead of, and, who, which, that) with:
   - "word": exact connector word/phrase
-  - "type": 因果 / 時間 / 轉折 / 並列
+  - "type": MUST accurately classify as one of: 因果 / 時間 / 轉折 / 並列 / 關係子句（補充說明）. IMPORTANT: Relative pronouns ("that", "which", "who", "whom", "whose") MUST be labeled "關係子句（補充說明）" and NEVER "並列".
+  - "meaning_zh": concise Traditional Chinese meaning of the connector itself (e.g. "而不是／與其…", "因為", "…的（指人）")
   - "quoteEn": the EXACT full English sentence copied verbatim from the story where this connector appears
-  - "explanationZh": plain Traditional Chinese explanation grounded in the context of quoteEn explaining how the connector links the two parts
+  - "quote_zh": natural Traditional Chinese translation of the full quoteEn sentence
+  - "explanationZh": concise Traditional Chinese semantic & grammar explanation describing its role in THIS sentence AND what part of speech/structure follows it (e.g. 後接完整子句 / 後接 V-ing / 後接動詞)
+- "collocations": 3-5 fixed phrases or high-value collocations that ACTUALLY appear in the story (e.g. scroll through, tidy up, transform into, signal ... to ...) with:
+  - "phrase": exact English collocation/fixed phrase
+  - "meaning_zh": concise Traditional Chinese meaning
+  - "structure": short reusable structure hint (e.g. "tidy up + 物品", "turn A into B")
+  - "quoteEn": the EXACT full English sentence copied verbatim from the story containing this collocation
+  - "quote_zh": natural Traditional Chinese translation of quoteEn
 - "useful_sentences": 2-3 most natural everyday sentences copied from the story, with reusable "formula", Traditional Chinese "zh", and short usage "tip".
 Return ONLY valid JSON:
 {
@@ -7602,7 +8120,8 @@ Return ONLY valid JSON:
   "title_zh": "繁體中文標題",
   "sentences": [{"en": "sentence 1.", "zh": "流暢繁中翻譯"}],
   "chunks": [{"phrase": "...", "meaning": "...", "note": "..."}],
-  "connectors": [{"word": "because", "type": "因果", "quoteEn": "Exact sentence from story.", "explanationZh": "結合這句引文的白話中文說明"}],
+  "connectors": [{"word": "Instead of", "type": "轉折", "meaning_zh": "而不是／與其…", "quoteEn": "Exact sentence from story.", "quote_zh": "整句流暢繁體中文翻譯", "explanationZh": "說明此連接詞在本句的語意作用，並註明後面要接的詞性（例如：後接名詞或 V-ing）。"}],
+  "collocations": [{"phrase": "turn ... into ...", "meaning_zh": "把…變成…", "structure": "turn + A + into + B", "quoteEn": "Exact sentence from story.", "quote_zh": "整句流暢繁體中文翻譯"}],
   "useful_sentences": [{"en": "...", "formula": "可套用的黃金句型公式", "zh": "繁中意思", "tip": "極簡用法提示"}]
 }`
             }]
@@ -7658,8 +8177,120 @@ Return ONLY valid JSON:
         setTimeout(() => { state.accent = prevAccent; }, 400);
       };
 
+      function loadWritingBonusPhrases() {
+        try {
+          const arr = JSON.parse(storageGet(STORAGE_KEYS.WRITING_BONUS_PHRASES) || "[]");
+          return Array.isArray(arr) ? arr.filter(x => x && x.phrase) : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function saveWritingBonusPhrases(list) {
+        try {
+          storageSet(STORAGE_KEYS.WRITING_BONUS_PHRASES, JSON.stringify(Array.isArray(list) ? list : []));
+        } catch {}
+      }
+
+      function renderWritingBonusBar() {
+        const bar = $("writing-bonus-phrases-bar");
+        if (!bar) return;
+        const list = loadWritingBonusPhrases();
+        if (!list.length) {
+          bar.style.display = "none";
+          bar.innerHTML = "";
+          return;
+        }
+        const combinedInput = [
+          $("w-step2-input")?.value || "",
+          $("w-step3-input")?.value || ""
+        ].join(" ").toLowerCase();
+        bar.style.display = "block";
+        bar.innerHTML = `
+          <div class="writing-bonus-head">
+            <span>🎯 本題加分挑戰詞彙提示（來自閱讀精讀，鼓勵試著用出來！）</span>
+            <button type="button" class="writing-bonus-clear" onclick="window.clearBonusPhrases()">清空提示</button>
+          </div>
+          <div class="writing-bonus-list">
+            ${list.map((item, idx) => {
+              const pLow = String(item.phrase || "").toLowerCase();
+              const tokens = pLow.replace(/\.\.\./g, " ").split(/\s+/).filter(w => w.length > 2);
+              const isUsed = combinedInput.trim() && (combinedInput.includes(pLow) || (tokens.length > 1 && tokens.every(t => combinedInput.includes(t))));
+              const encP = encodeURIComponent(item.phrase || "");
+              return `
+                <span class="bonus-phrase-chip ${isUsed ? "is-used" : ""}">
+                  <span>${isUsed ? "✓ " : ""}${escapeHtml(item.phrase)}</span>
+                  ${item.meaning_zh ? `<span class="bonus-phrase-chip-zh">（${escapeHtml(item.meaning_zh)}）</span>` : ""}
+                  <button type="button" class="bonus-phrase-mini-btn" onclick="window.speakAnalysisSentence('${encP}', state.accent || 'en-GB')" title="聽發音">🔊</button>
+                  <button type="button" class="bonus-phrase-mini-btn" onclick="window.removeBonusPhrase(${idx})" title="移除">✕</button>
+                </span>
+              `;
+            }).join("")}
+          </div>
+        `;
+      }
+      window.renderWritingBonusBar = renderWritingBonusBar;
+
+      window.addBonusPhraseToWriting = function(encodedPhrase, encodedMeaning, kind) {
+        const phrase = decodeURIComponent(encodedPhrase || "").trim();
+        const meaning_zh = decodeURIComponent(encodedMeaning || "").trim();
+        if (!phrase) return;
+        const list = loadWritingBonusPhrases();
+        const exists = list.some(x => String(x.phrase || "").toLowerCase() === phrase.toLowerCase());
+        if (!exists) {
+          list.push({ phrase, meaning_zh, kind: kind || "phrase" });
+          saveWritingBonusPhrases(list.slice(-8));
+        }
+        switchTab("chat", true);
+        renderWritingBonusBar();
+        if (typeof showToast === "function") {
+          showToast(exists ? `「${phrase}」已在作文站挑戰提示中！` : `已加入「${phrase}」到作文站本題加分挑戰！`);
+        }
+      };
+
+      window.removeBonusPhrase = function(idx) {
+        const list = loadWritingBonusPhrases();
+        list.splice(idx, 1);
+        saveWritingBonusPhrases(list);
+        renderWritingBonusBar();
+      };
+
+      window.clearBonusPhrases = function() {
+        saveWritingBonusPhrases([]);
+        renderWritingBonusBar();
+      };
+
+      window.toggleAnalysisZh = function(btn) {
+        if (!btn) return;
+        const row = btn.closest(".connector-zh-row");
+        if (!row) return;
+        const span = row.querySelector(".connector-zh-text");
+        if (!span) return;
+        const hidden = span.style.display === "none";
+        span.style.display = hidden ? "inline" : "none";
+        btn.textContent = hidden ? "隱藏中譯" : "顯示中譯";
+      };
+
+      function highlightPhraseInHtml(sentence, phrase) {
+        const safeSentence = escapeHtml(sentence || "");
+        const rawPhrase = String(phrase || "").trim();
+        if (!rawPhrase || !sentence) return safeSentence;
+        if (rawPhrase.includes("...")) {
+          const parts = rawPhrase.split(/\.\.\./).map(p => p.trim()).filter(Boolean);
+          let out = safeSentence;
+          parts.forEach(pt => {
+            const esc = pt.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            out = out.replace(new RegExp(`\\b(${esc})\\b`, "ig"), "<strong>$1</strong>");
+          });
+          return out;
+        }
+        const esc = rawPhrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        return safeSentence.replace(new RegExp(`\\b(${esc})\\b`, "ig"), "<strong>$1</strong>");
+      }
+
       function renderReadingAnalysis() {
         const cBox = $("an-connectors-box");
+        const coBox = $("an-collocations-box");
         const sBox = $("an-sentences-box");
         if (!cBox || !sBox) return;
         const stories = getActiveReadingStories();
@@ -7678,22 +8309,42 @@ Return ONLY valid JSON:
           $("an-story-title-bar").textContent = `${story.tag || "📖"} ${story.title_en}｜${story.title_zh}`;
         }
 
+        const findMatchedSentence = (term) => {
+          const tLow = String(term || "").trim().toLowerCase();
+          if (!tLow) return null;
+          const exact = (story.sentences || []).find(s => String(s.en || "").toLowerCase().includes(tLow));
+          if (exact) return exact;
+          const tokens = tLow.replace(/\.\.\./g, " ").split(/\s+/).filter(w => w.length > 2);
+          if (tokens.length > 1) {
+            return (story.sentences || []).find(s => {
+              const sLow = String(s.en || "").toLowerCase();
+              return tokens.every(tk => sLow.includes(tk));
+            }) || null;
+          }
+          return null;
+        };
+
         const connectors = Array.isArray(story.connectors) ? story.connectors : [];
         cBox.innerHTML = connectors.length
           ? connectors.map(c => {
               const cw = String(c.word || "").trim();
-              const rawQuote = c.quoteEn || ((story.sentences || []).find(s => cw && String(s.en || "").toLowerCase().includes(cw.toLowerCase()))?.en) || "";
+              const typeLabel = String(c.type || "邏輯連接").trim();
+              const isRelative = typeLabel.includes("關係子句");
+              const meaningZh = String(c.meaning_zh || "").trim();
+              const matched = findMatchedSentence(cw);
+              const rawQuote = c.quoteEn || matched?.en || "";
+              const quoteZh = c.quote_zh || ((story.sentences || []).find(s => rawQuote && String(s.en || "").trim().toLowerCase() === rawQuote.trim().toLowerCase())?.zh) || matched?.zh || "";
               const encQuote = encodeURIComponent(rawQuote);
-              const safeCw = cw.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-              const quoteHtml = rawQuote
-                ? (cw ? escapeHtml(rawQuote).replace(new RegExp(`\\b(${safeCw})\\b`, "ig"), "<strong>$1</strong>") : escapeHtml(rawQuote))
-                : "";
+              const encWord = encodeURIComponent(cw);
+              const encMeaning = encodeURIComponent(meaningZh);
+              const quoteHtml = highlightPhraseInHtml(rawQuote, cw);
               const explText = c.explanationZh || c.logic || "";
               return `
                 <div class="analysis-card">
-                  <div style="margin-bottom:4px;">
+                  <div class="connector-head-row">
                     <span class="connector-badge">${escapeHtml(cw)}</span>
-                    <span class="connector-type">${escapeHtml(c.type || "邏輯連接")}</span>
+                    <span class="connector-type ${isRelative ? "is-relative" : ""}">${escapeHtml(typeLabel)}</span>
+                    ${meaningZh ? `<span class="connector-meaning-zh">｜${escapeHtml(meaningZh)}</span>` : ""}
                   </div>
                   ${rawQuote ? `
                     <div class="connector-quote-box">
@@ -7701,11 +8352,64 @@ Return ONLY valid JSON:
                       <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀引用原句">🔊</button>
                     </div>
                   ` : ""}
-                  <div style="font-size:0.85rem;line-height:1.55;color:var(--ink);">${escapeHtml(explText)}</div>
+                  ${quoteZh ? `
+                    <div class="connector-zh-row">
+                      <span class="connector-zh-text"><strong>中譯：</strong>${escapeHtml(quoteZh)}</span>
+                      <button type="button" class="connector-zh-toggle" onclick="window.toggleAnalysisZh(this)">隱藏中譯</button>
+                    </div>
+                  ` : ""}
+                  <div class="connector-usage-box">
+                    <span class="connector-usage-label">📝 中文語意與用法解析：</span>${escapeHtml(explText)}
+                  </div>
+                  <div class="analysis-card-footer">
+                    <button type="button" class="apply-writing-btn" onclick="window.addBonusPhraseToWriting('${encWord}', '${encMeaning}', 'connector')">✍️ 用這組造句</button>
+                  </div>
                 </div>
               `;
             }).join("")
           : `<div class="analysis-card" style="color:var(--ink-muted);">此篇短文尚未快取連接詞拆解，請透過右上角「⚙️ 設定 → 同步 AI 素材」更新。</div>`;
+
+        if (coBox) {
+          const collocations = Array.isArray(story.collocations) ? story.collocations : [];
+          coBox.innerHTML = collocations.length
+            ? collocations.map(co => {
+                const phrase = String(co.phrase || "").trim();
+                const meaningZh = String(co.meaning_zh || "").trim();
+                const structure = String(co.structure || "").trim();
+                const matched = findMatchedSentence(phrase);
+                const rawQuote = co.quoteEn || matched?.en || "";
+                const quoteZh = co.quote_zh || ((story.sentences || []).find(s => rawQuote && String(s.en || "").trim().toLowerCase() === rawQuote.trim().toLowerCase())?.zh) || matched?.zh || "";
+                const encQuote = encodeURIComponent(rawQuote);
+                const encPhrase = encodeURIComponent(phrase);
+                const encMeaning = encodeURIComponent(meaningZh);
+                const quoteHtml = highlightPhraseInHtml(rawQuote, phrase);
+                return `
+                  <div class="collocation-card">
+                    <div class="collocation-head">
+                      <span class="collocation-phrase">${escapeHtml(phrase)}</span>
+                      ${meaningZh ? `<span class="collocation-meaning">｜${escapeHtml(meaningZh)}</span>` : ""}
+                    </div>
+                    ${structure ? `<div class="collocation-struct-pill">🧩 搭配結構：${escapeHtml(structure)}</div>` : ""}
+                    ${rawQuote ? `
+                      <div class="connector-quote-box">
+                        <span style="flex:1;min-width:0;">${quoteHtml}</span>
+                        <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encQuote}', state.accent || 'en-GB')" title="朗讀例句">🔊</button>
+                      </div>
+                    ` : ""}
+                    ${quoteZh ? `
+                      <div class="connector-zh-row">
+                        <span class="connector-zh-text"><strong>中譯：</strong>${escapeHtml(quoteZh)}</span>
+                        <button type="button" class="connector-zh-toggle" onclick="window.toggleAnalysisZh(this)">隱藏中譯</button>
+                      </div>
+                    ` : ""}
+                    <div class="analysis-card-footer">
+                      <button type="button" class="apply-writing-btn" onclick="window.addBonusPhraseToWriting('${encPhrase}', '${encMeaning}', 'collocation')">✍️ 用這組造句</button>
+                    </div>
+                  </div>
+                `;
+              }).join("")
+            : `<div class="analysis-card" style="color:var(--ink-muted);">此篇短文尚未快取固定搭配詞組，請透過右上角「⚙️ 設定 → 同步 AI 素材」更新。</div>`;
+        }
 
         const useful = Array.isArray(story.useful_sentences) ? story.useful_sentences : [];
         sBox.innerHTML = useful.length
@@ -8114,18 +8818,402 @@ Return ONLY valid JSON:
         });
       }
 
-      // Build Mixed Quiz (4 today + 2 review prioritizing weak_vocab)
+      // === V33: Unified Vocab Lookup + Error Tracking + Diagnostic Board ===
+      const QUIZ_FALLBACK_DICT = {
+        calm: { word: "calm", pos: "adj.", meaning_zh: "平靜的" },
+        journey: { word: "journey", pos: "n.", meaning_zh: "旅程" },
+        memory: { word: "memory", pos: "n.", meaning_zh: "回憶／記憶" },
+        gentle: { word: "gentle", pos: "adj.", meaning_zh: "溫柔的" },
+        wonder: { word: "wonder", pos: "v./n.", meaning_zh: "好奇／奇蹟" },
+        breeze: { word: "breeze", pos: "n.", meaning_zh: "微風" }
+      };
+
+      function normalizePosShort(posStr) {
+        const p = String(posStr || "").trim().toLowerCase();
+        if (!p) return "詞彙";
+        if (p.includes("adj")) return "adj.";
+        if (p.includes("adv")) return "adv.";
+        if (p.includes("verb") || p === "v" || p === "v." || p.startsWith("v.") || p.startsWith("v/")) return "v.";
+        if (p.includes("noun") || p === "n" || p === "n." || p.startsWith("n.") || p.startsWith("n/")) return "n.";
+        if (p.includes("prep")) return "prep.";
+        if (p.includes("conj")) return "conj.";
+        return String(posStr || "").trim();
+      }
+
+      function inferPosFromMeaning(meaning) {
+        const m = String(meaning || "").trim();
+        if (!m) return "詞彙";
+        if (m.endsWith("的") || m.endsWith("地")) return "adj.";
+        return "詞彙";
+      }
+
+      function buildUnifiedVocabMap() {
+        const map = new Map();
+        const todaySet = new Set((state.lesson?.vocab || []).map(v => String(v?.word || "").trim().toLowerCase()).filter(Boolean));
+        // 1. Fallback filler words first
+        Object.values(QUIZ_FALLBACK_DICT).forEach(v => {
+          map.set(v.word.toLowerCase(), { ...v, source: "fallback" });
+        });
+        // 2. Default lesson words
+        (DEFAULT_LESSON?.vocab || []).forEach(v => {
+          const k = String(v?.word || "").trim().toLowerCase();
+          if (k) map.set(k, { ...v, pos: v.pos || inferPosFromMeaning(v.meaning_zh), source: "default" });
+        });
+        // 3. All historical learned words (old vocab)
+        (state.learnedVocab || []).forEach(v => {
+          const k = String(v?.word || "").trim().toLowerCase();
+          if (k) map.set(k, { ...v, pos: v.pos || inferPosFromMeaning(v.meaning_zh), source: todaySet.has(k) ? "new" : "old" });
+        });
+        // 4. Today's 6 new words (highest priority)
+        (state.lesson?.vocab || []).forEach(v => {
+          const k = String(v?.word || "").trim().toLowerCase();
+          if (k) map.set(k, { ...v, pos: v.pos || inferPosFromMeaning(v.meaning_zh), source: "new" });
+        });
+        return map;
+      }
+
+      function findVocabEntry(word) {
+        const raw = String(word || "").trim();
+        const key = raw.toLowerCase();
+        if (!key) return { word: "", pos: "詞彙", meaning_zh: "暫無中文解釋", source: "unknown" };
+        const map = buildUnifiedVocabMap();
+        const hit = map.get(key);
+        if (hit) {
+          return {
+            ...hit,
+            word: hit.word || raw,
+            pos: hit.pos || inferPosFromMeaning(hit.meaning_zh),
+            meaning_zh: hit.meaning_zh || hit.meaning || "暫無中文解釋"
+          };
+        }
+        return { word: raw, pos: "詞彙", meaning_zh: "暫無收錄解釋", source: "unknown" };
+      }
+      window.findVocabEntry = findVocabEntry;
+
+      function getShortGrammarTip(entry, sentence) {
+        const pos = normalizePosShort(entry?.pos);
+        const s = String(sentence || "");
+        if (pos === "adj.") return "此格修飾名詞或接在 be 動詞後，需選形容詞（adj.）。";
+        if (pos === "adv.") return "此格修飾動詞或整句語氣，需選副詞（adv.）。";
+        if (pos === "v.") {
+          if (/\bto\s+________/i.test(s)) return "to 後面需接原形動詞（v.）。";
+          return "此格表示動作，需搭配主詞與時態選動詞（v.）。";
+        }
+        if (pos === "n.") return "此格位於冠詞、所有格或介系詞後，需選名詞（n.）。";
+        if (entry?.note) return String(entry.note).trim();
+        return "可根據空格前後的詞性與整句語意再核對一次。";
+      }
+
+      function saveVocabErrorStats() {
+        try {
+          storageSet(STORAGE_KEYS.VOCAB_ERROR_STATS, JSON.stringify(state.vocabErrorStats || {}));
+        } catch {}
+      }
+
+      function getActiveErrorBankWords() {
+        const stats = state.vocabErrorStats || {};
+        return Object.values(stats)
+          .filter(item => item && item.word && Number(item.totalErrors) >= 3 && !item.resolved)
+          .sort((a, b) => (Number(b.totalErrors) || 0) - (Number(a.totalErrors) || 0));
+      }
+
+      function updateErrorBankBadge() {
+        const badge = $("error-bank-badge");
+        if (!badge) return;
+        const count = getActiveErrorBankWords().length;
+        badge.textContent = String(count);
+        badge.style.display = count > 0 ? "inline-flex" : "none";
+      }
+      window.updateErrorBankBadge = updateErrorBankBadge;
+
+      function recordVocabError(targetWord, chosenWord, isOldWord) {
+        const target = findVocabEntry(targetWord);
+        const chosen = findVocabEntry(chosenWord);
+        const tKey = String(target.word || targetWord).trim().toLowerCase();
+        const cKey = String(chosen.word || chosenWord).trim().toLowerCase();
+        if (!tKey || !cKey || tKey === cKey) return;
+
+        if (!state.vocabErrorStats || typeof state.vocabErrorStats !== "object") {
+          state.vocabErrorStats = {};
+        }
+        const prev = state.vocabErrorStats[tKey] || {
+          word: target.word || targetWord,
+          pos: target.pos || "詞彙",
+          meaning_zh: target.meaning_zh || "",
+          totalErrors: 0,
+          drillStreak: 0,
+          resolved: false,
+          isOld: !!isOldWord,
+          lastWrongAt: "",
+          confusedWith: {}
+        };
+        prev.word = target.word || prev.word;
+        prev.pos = target.pos || prev.pos;
+        prev.meaning_zh = target.meaning_zh || prev.meaning_zh;
+        prev.totalErrors = (Number(prev.totalErrors) || 0) + 1;
+        prev.count = prev.totalErrors;
+        prev.drillStreak = 0;
+        prev.resolved = false;
+        prev.isOld = prev.isOld || !!isOldWord || target.source === "old";
+        prev.lastWrongDate = getTodayKey();
+        prev.lastWrongAt = new Date().toISOString();
+        if (!prev.confusedWith || typeof prev.confusedWith !== "object") prev.confusedWith = {};
+        const prevConf = prev.confusedWith[cKey] || {
+          word: chosen.word || chosenWord,
+          pos: chosen.pos || "詞彙",
+          meaning_zh: chosen.meaning_zh || "",
+          count: 0
+        };
+        prevConf.word = chosen.word || prevConf.word;
+        prevConf.pos = chosen.pos || prevConf.pos;
+        prevConf.meaning_zh = chosen.meaning_zh || prevConf.meaning_zh;
+        prevConf.count = (Number(prevConf.count) || 0) + 1;
+        prev.confusedWith[cKey] = prevConf;
+
+        state.vocabErrorStats[tKey] = prev;
+        saveVocabErrorStats();
+        updateErrorBankBadge();
+      }
+
+      function isSimilarSpelling(w1, w2) {
+        const a = String(w1 || "").toLowerCase();
+        const b = String(w2 || "").toLowerCase();
+        if (!a || !b || a === b) return false;
+        if (a.length >= 3 && b.length >= 3 && a.slice(0, 2) === b.slice(0, 2)) return true;
+        // Levenshtein distance <= 2 for shorter words
+        if (Math.abs(a.length - b.length) <= 2) {
+          const dp = Array.from({ length: a.length + 1 }, () => Array(b.length + 1).fill(0));
+          for (let i = 0; i <= a.length; i++) dp[i][0] = i;
+          for (let j = 0; j <= b.length; j++) dp[0][j] = j;
+          for (let i = 1; i <= a.length; i++) {
+            for (let j = 1; j <= b.length; j++) {
+              const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+              dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+            }
+          }
+          if (dp[a.length][b.length] <= 2) return true;
+        }
+        return false;
+      }
+
+      function analyzeVocabErrorCauses(statsObj) {
+        const entries = Object.values(statsObj || {}).filter(e => e && Number(e.totalErrors) > 0);
+        let totalPairs = 0;
+        let posMismatch = 0;
+        let similarForm = 0;
+        let oldWordMiss = 0;
+        const todaySet = new Set((state.lesson?.vocab || []).map(v => String(v?.word || "").trim().toLowerCase()));
+
+        entries.forEach(item => {
+          const tPos = normalizePosShort(item.pos);
+          const isOld = item.isOld || !todaySet.has(String(item.word || "").toLowerCase());
+          const confused = Object.values(item.confusedWith || {});
+          if (!confused.length) {
+            const cnt = Number(item.totalErrors) || 0;
+            totalPairs += cnt;
+            if (isOld) oldWordMiss += cnt;
+            return;
+          }
+          confused.forEach(cf => {
+            const cnt = Number(cf.count) || 1;
+            totalPairs += cnt;
+            const cPos = normalizePosShort(cf.pos);
+            if (tPos !== "詞彙" && cPos !== "詞彙" && tPos !== cPos) posMismatch += cnt;
+            if (isSimilarSpelling(item.word, cf.word)) similarForm += cnt;
+            if (isOld) oldWordMiss += cnt;
+          });
+        });
+
+        const pct = (n) => (totalPairs > 0 ? Math.round((n / totalPairs) * 100) : 0);
+        return {
+          totalPairs,
+          posMismatchPct: pct(posMismatch),
+          similarFormPct: pct(similarForm),
+          oldWordPct: pct(oldWordMiss)
+        };
+      }
+
+      function renderErrorBank() {
+        const diagBox = $("error-diag-board");
+        const listBox = $("error-bank-list");
+        const drillBtn = $("btn-start-error-drill");
+        if (!diagBox || !listBox) return;
+
+        const stats = state.vocabErrorStats || {};
+        const allThreePlus = Object.values(stats)
+          .filter(item => item && item.word && Number(item.totalErrors) >= 3)
+          .sort((a, b) => {
+            if (!!a.resolved !== !!b.resolved) return a.resolved ? 1 : -1;
+            return (Number(b.totalErrors) || 0) - (Number(a.totalErrors) || 0);
+          });
+        const activeCount = allThreePlus.filter(x => !x.resolved).length;
+        if (drillBtn) {
+          drillBtn.textContent = activeCount > 0 ? `🎯 專屬錯題特訓（${activeCount} 字）` : "🎯 專屬錯題特訓";
+          drillBtn.disabled = activeCount === 0;
+          drillBtn.style.opacity = activeCount === 0 ? "0.55" : "1";
+        }
+
+        const diag = analyzeVocabErrorCauses(stats);
+        if (diag.totalPairs === 0) {
+          diagBox.innerHTML = `
+            <div class="diag-board">
+              <div class="diag-title"><span>🔍 錯誤原因自動分析</span><span style="font-size:0.74rem;color:var(--ink-muted);">尚無錯誤紀錄</span></div>
+              <div style="font-size:0.83rem;color:var(--ink-muted);line-height:1.55;">目前還沒有在「新加舊字挑戰」或「累積舊字挑戰」答錯的紀錄！繼續保持，一旦有誤選紀錄，這裡就會自動幫你診斷失分主因。</div>
+            </div>
+          `;
+        } else {
+          let mainAdvice = "整體表現不錯，建議每天睡前花 2 分鐘重看錯題卡片並跟著發音唸一遍。";
+          if (diag.posMismatchPct >= diag.similarFormPct && diag.posMismatchPct >= diag.oldWordPct && diag.posMismatchPct >= 30) {
+            mainAdvice = "📌 主要失分點在「詞性判斷」：作答前先觀察空格前後（例如冠詞/介系詞後接名詞、be 動詞後常接形容詞），就能大幅減少誤選。";
+          } else if (diag.similarFormPct >= diag.posMismatchPct && diag.similarFormPct >= 25) {
+            mainAdvice = "📌 主要失分點在「形近字／字首相同混淆」：建議把混淆配對並列唸出重音與拼寫差異，用「聲音＋例句畫面」分開記憶。";
+          } else if (diag.oldWordPct >= 40) {
+            mainAdvice = "📌 主要失分點在「舊字遺忘／字義不熟」：建議多切換到「累積舊字挑戰」搭配下方的專屬錯題特訓，把舊字拉回長期記憶！";
+          }
+          diagBox.innerHTML = `
+            <div class="diag-board">
+              <div class="diag-title">
+                <span>🔍 錯誤原因自動分析</span>
+                <span style="font-size:0.74rem;color:var(--ink-muted);">累計分析 ${diag.totalPairs} 次誤選</span>
+              </div>
+              <div class="diag-metric">
+                <div class="diag-metric-row"><span>詞性判斷錯誤（正解與誤選詞性不同）</span><span>${diag.posMismatchPct}%</span></div>
+                <div class="diag-track"><div class="diag-fill pos" style="width:${diag.posMismatchPct}%"></div></div>
+              </div>
+              <div class="diag-metric">
+                <div class="diag-metric-row"><span>形近字／字首相同混淆</span><span>${diag.similarFormPct}%</span></div>
+                <div class="diag-track"><div class="diag-fill sim" style="width:${diag.similarFormPct}%"></div></div>
+              </div>
+              <div class="diag-metric">
+                <div class="diag-metric-row"><span>舊字遺忘／字義不熟</span><span>${diag.oldWordPct}%</span></div>
+                <div class="diag-track"><div class="diag-fill old" style="width:${diag.oldWordPct}%"></div></div>
+              </div>
+              <div class="diag-advice">${mainAdvice}</div>
+              <div style="display:flex;justify-content:flex-end;margin-top:9px;">
+                <button type="button" class="apply-writing-btn" id="btn-error-ai-tips" onclick="window.generateErrorAiTips()">✨ 取得個人化 AI 記憶口訣</button>
+              </div>
+              <div id="error-ai-tips-box" style="display:none;margin-top:8px;padding:9px 11px;border-radius:10px;background:#FFFDF8;border:1px solid rgba(74,124,89,0.25);font-size:0.82rem;line-height:1.6;color:var(--ink);"></div>
+            </div>
+          `;
+        }
+
+        if (!allThreePlus.length) {
+          listBox.innerHTML = `
+            <div class="analysis-card" style="text-align:center;color:var(--ink-muted);padding:22px 16px;">
+              🎉 目前沒有累計錯誤達 3 次以上的單字！<br>
+              <span style="font-size:0.8rem;">當某個單字在挑戰中累計答錯滿 3 次，就會自動出現在這裡供你重點特訓。</span>
+            </div>
+          `;
+          return;
+        }
+
+        listBox.innerHTML = allThreePlus.map(item => {
+          const entry = findVocabEntry(item.word);
+          const encW = encodeURIComponent(entry.word || item.word);
+          const confusedList = Object.values(item.confusedWith || {})
+            .sort((a, b) => (Number(b.count) || 0) - (Number(a.count) || 0));
+          const streak = Number(item.drillStreak) || 0;
+          return `
+            <div class="error-word-card ${item.resolved ? "is-resolved" : ""}">
+              <div class="error-card-head">
+                <div class="error-word-main">
+                  <span class="error-word-en">${escapeHtml(entry.word || item.word)}</span>
+                  <span class="error-word-pos">${escapeHtml(entry.pos || item.pos || "詞彙")}</span>
+                  <span style="font-size:0.88rem;font-weight:700;color:#5C4B28;">${escapeHtml(entry.meaning_zh || item.meaning_zh || "")}</span>
+                  <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${encW}', state.accent || 'en-GB')" title="聽發音">🔊</button>
+                </div>
+                <span class="error-count-pill ${item.resolved ? "resolved" : ""}">
+                  ${item.resolved ? "✅ 已解除警告" : `累計錯 ${item.totalErrors} 次 · 特訓 ${streak}/2`}
+                </span>
+              </div>
+              <div class="error-confused-box">
+                <div style="font-weight:700;color:#7A5406;margin-bottom:3px;">你過去最常把它跟這些字搞混：</div>
+                ${confusedList.length
+                  ? confusedList.map(cf => {
+                      const cfInfo = findVocabEntry(cf.word);
+                      return `
+                        <div class="error-confused-item">
+                          <span>• <strong>${escapeHtml(cfInfo.word || cf.word)}</strong>（${escapeHtml(cfInfo.pos || cf.pos || "詞彙")}：${escapeHtml(cfInfo.meaning_zh || cf.meaning_zh || "")}）</span>
+                          <span style="font-size:0.75rem;font-weight:800;color:#9E341D;">誤選 ${cf.count} 次</span>
+                        </div>
+                      `;
+                    }).join("")
+                  : `<div style="color:var(--ink-muted);">暫無關聯誤選明細。</div>`
+                }
+              </div>
+            </div>
+          `;
+        }).join("");
+        updateErrorBankBadge();
+      }
+      window.renderErrorBank = renderErrorBank;
+
+      window.generateErrorAiTips = async function() {
+        const box = $("error-ai-tips-box");
+        const btn = $("btn-error-ai-tips");
+        if (!box) return;
+        const stats = Object.values(state.vocabErrorStats || {})
+          .filter(x => x && Number(x.totalErrors) > 0)
+          .sort((a, b) => (Number(b.totalErrors) || 0) - (Number(a.totalErrors) || 0))
+          .slice(0, 6);
+        if (!stats.length) {
+          box.style.display = "block";
+          box.textContent = "目前尚無足夠的錯題紀錄，完成幾題挑戰後再來產生個人化記憶口訣吧！";
+          return;
+        }
+        const summaryLines = stats.map(item => {
+          const cfTop = Object.values(item.confusedWith || {}).sort((a, b) => (b.count || 0) - (a.count || 0)).slice(0, 2);
+          const cfTxt = cfTop.map(c => `${c.word}(${c.pos}:${c.meaning_zh},誤選${c.count}次)`).join("、") || "無";
+          return `- 正解 ${item.word}（${item.pos}：${item.meaning_zh}，錯${item.totalErrors}次），常誤選：${cfTxt}`;
+        }).join("\n");
+        if (btn) { btn.disabled = true; btn.textContent = "🌿 AI 正在編寫記憶口訣..."; }
+        box.style.display = "block";
+        box.textContent = "正在透過免 VPN 雲端通道為你分析錯題配對...";
+        try {
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `你是一位溫柔親切的香港英語老師。以下是學生在字卡挑戰中最常搞混的單字紀錄：\n${summaryLines}\n請用簡明自然的繁體中文（條列式、不超過 220 字），為這些混淆配對提供好記的「生活畫面記憶口訣」與「一秒判斷詞性／拼寫的小撇步」。不要輸出 Markdown 標題。`
+              }]
+            }],
+            generationConfig: { temperature: 0.65, maxOutputTokens: 1024 }
+          }, 18000);
+          const txt = data?.candidates?.[0]?.content?.parts?.[0]?.text || "";
+          box.innerHTML = txt
+            ? `<div style="font-weight:800;color:var(--forest-dark);margin-bottom:4px;">✨ 個人化 AI 記憶口訣</div><div style="white-space:pre-wrap;">${escapeHtml(txt.trim())}</div>`
+            : "暫時未能取得 AI 回覆，請稍後再試。";
+        } catch (err) {
+          box.textContent = "⚠️ 無法連線取得 AI 記憶口訣（請確認已部署至 Vercel 並設定 GEMINI_API_KEY，或於設定填寫備用 Key）。";
+        } finally {
+          if (btn) { btn.disabled = false; btn.textContent = "✨ 取得個人化 AI 記憶口訣"; }
+        }
+      };
+
+      window.openErrorBank = function() {
+        switchTab("error-bank", true);
+        renderErrorBank();
+      };
+
+      window.startErrorDrill = function() {
+        const active = getActiveErrorBankWords();
+        if (!active.length) {
+          showToast("目前沒有需要特訓的常錯單字囉！", 2600);
+          return;
+        }
+        state.quizMode = "error_drill";
+        switchTab("quiz", true);
+        buildMixedQuiz();
+      };
+
+      // Build Mixed Quiz (4 today + 2 review prioritizing weak_vocab), Archive Quiz, or Error Drill
       function buildMixedQuiz() {
         state.quizRewardedToday = false;
         const todayWords = (state.lesson.vocab || []).map(v => ({ ...v, sourceType: "new" }));
         const todaySet = new Set(todayWords.map(v => v.word.toLowerCase()));
         const weakSet = new Set(state.weakVocab);
 
-        // Build weak pool (excluding today's words first so they count as review; if needed, also allow today's weak words)
-        const lookupAll = new Map();
-        [...state.learnedVocab, ...(state.lesson.vocab || [])].forEach(v => {
-          if (v && v.word && v.example) lookupAll.set(v.word.toLowerCase(), v);
-        });
+        const lookupAll = buildUnifiedVocabMap();
 
         const weakOldCandidates = state.weakVocab
           .filter(w => !todaySet.has(w) && lookupAll.has(w))
@@ -8136,11 +9224,18 @@ Return ONLY valid JSON:
           .map(v => ({ ...v, sourceType: "review" }));
 
         const isArchiveMode = state.quizMode === "archive";
+        const isDrillMode = state.quizMode === "error_drill";
         let pickedWeak = [];
         let pickedGeneralOld = [];
         let pickedNew = [];
         let selected = [];
-        if (isArchiveMode) {
+        if (isDrillMode) {
+          const drillTargets = getActiveErrorBankWords().slice(0, 6);
+          selected = drillTargets.map(item => {
+            const full = findVocabEntry(item.word);
+            return { ...full, word: full.word || item.word, sourceType: "drill" };
+          });
+        } else if (isArchiveMode) {
           const archPool = [];
           const seenArch = new Set();
           [...(state.learnedVocab || []), ...todayWords, ...(DEFAULT_LESSON.vocab || [])].forEach(v => {
@@ -8175,8 +9270,9 @@ Return ONLY valid JSON:
           if (!targetWord || usedTargetWords.has(lowTarget)) return;
           usedTargetWords.add(lowTarget);
 
+          const fullInfo = findVocabEntry(targetWord);
           const regex = new RegExp(`\\b${targetWord.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:s|es|ed|ing|er|est)?\\b`, "i");
-          const exPool = getVocabSentences(item);
+          const exPool = getVocabSentences(item.example ? item : fullInfo);
           const prevUsed = new Set(Array.isArray(state.usedQuizSentencesByWord[lowTarget]) ? state.usedQuizSentencesByWord[lowTarget] : []);
           const matchingEx = exPool.filter(s => s.en && regex.test(s.en));
           const unseenMatching = matchingEx.filter(s => !prevUsed.has(s.en));
@@ -8190,11 +9286,11 @@ Return ONLY valid JSON:
               break;
             }
           }
-          if (!pickedEx) pickedEx = candidateList[0] || { en: item.example || "", zh: item.example_zh || "" };
+          if (!pickedEx) pickedEx = candidateList[0] || { en: item.example || fullInfo.example || "", zh: item.example_zh || fullInfo.example_zh || "" };
 
           const blankSentence = pickedEx.en && regex.test(pickedEx.en)
             ? pickedEx.en.replace(regex, "________")
-            : `選出符合「${item.meaning_zh}」的單字：________`;
+            : `選出符合「${item.meaning_zh || fullInfo.meaning_zh}」的單字：________`;
           usedQuestionTexts.add(blankSentence.toLowerCase());
 
           // Persist cross-attempt history (reset once all sentences for this word have been tested)
@@ -8214,29 +9310,42 @@ Return ONLY valid JSON:
           state.quizItems.push({
             id: `q_${idx}_${targetWord}`,
             word: targetWord,
-            meaning_zh: item.meaning_zh,
+            pos: item.pos || fullInfo.pos || "詞彙",
+            meaning_zh: item.meaning_zh || fullInfo.meaning_zh || "",
             sentence: blankSentence,
-            sentence_zh: pickedEx.zh || item.example_zh || "",
+            sentence_zh: pickedEx.zh || item.example_zh || fullInfo.example_zh || "",
+            grammar_tip: getShortGrammarTip(fullInfo, blankSentence),
             options,
-            sourceType: item.sourceType
+            sourceType: item.sourceType,
+            isOld: !todaySet.has(lowTarget)
           });
         });
         storageSet(STORAGE_KEYS.USED_QUIZ_SENTENCES, JSON.stringify(state.usedQuizSentencesByWord));
 
         state.quizAnswers = {};
         if ($("quiz-main-title")) {
-          $("quiz-main-title").textContent = isArchiveMode ? "📚 累積已學生字隨機挑戰（選字填空）" : "🎯 每日混合小挑戰（選字填空）";
+          $("quiz-main-title").textContent = isDrillMode
+            ? "🎯 專屬錯題特訓（連續答對 2 次解除警告）"
+            : isArchiveMode
+              ? "📚 累積已學生字隨機挑戰（選字填空）"
+              : "🎯 每日混合小挑戰（選字填空）";
         }
         if ($("btn-toggle-archive-quiz")) {
-          $("btn-toggle-archive-quiz").textContent = isArchiveMode ? "🎯 返回今日混合小挑戰" : "📚 累積已學生字隨機挑戰（6 題）";
+          $("btn-toggle-archive-quiz").textContent = isDrillMode
+            ? "🔥 返回常錯關聯字庫"
+            : isArchiveMode
+              ? "🎯 返回今日混合小挑戰"
+              : "📚 累積已學生字隨機挑戰（6 題）";
         }
-        $("quiz-subtitle").textContent = isArchiveMode
-          ? `從歷史已學生字庫隨機抽選 6 個不重複單字，例句自動輪換；每答對 1 題得 +5 顆糖，6/6 滿分加送免費 1 抽！`
-          : pickedWeak.length > 0
-            ? `本回智能配題：${pickedNew.length} 題今日新字 + ${pickedWeak.length} 題 ⭐不熟弱點複習` + (pickedGeneralOld.length ? ` + ${pickedGeneralOld.length} 題舊字。` : "。")
-            : pickedGeneralOld.length > 0
-              ? `本回已自動混合：${pickedNew.length} 題今日新字 + ${pickedGeneralOld.length} 題過去已學舊字複習。`
-              : `目前尚無過去舊字，本回 6 題全數來自今日新字。`;
+        $("quiz-subtitle").textContent = isDrillMode
+          ? `針對累計錯誤 ≥ 3 次的常錯單字加強練習：同一單字連續答對 2 次即可解除警告並獎勵 2 顆糖果！`
+          : isArchiveMode
+            ? `從歷史已學生字庫隨機抽選 6 個不重複單字，例句自動輪換；每答對 1 題得 +5 顆糖，6/6 滿分加送免費 1 抽！`
+            : pickedWeak.length > 0
+              ? `本回智能配題：${pickedNew.length} 題今日新字 + ${pickedWeak.length} 題 ⭐不熟弱點複習` + (pickedGeneralOld.length ? ` + ${pickedGeneralOld.length} 題舊字。` : "。")
+              : pickedGeneralOld.length > 0
+                ? `本回已自動混合：${pickedNew.length} 題今日新字 + ${pickedGeneralOld.length} 題過去已學舊字複習。`
+                : `目前尚無過去舊字，本回 6 題全數來自今日新字。`;
         renderVocabSlotBar();
         renderQuiz();
       }
@@ -8255,12 +9364,17 @@ Return ONLY valid JSON:
           if (isAnswered) answered++;
           if (isCorrect) correct++;
 
+          const correctEntry = findVocabEntry(q.word);
+          const wrongEntry = isAnswered && !isCorrect ? findVocabEntry(userAns) : null;
+          const tagCls = q.sourceType === "drill" ? "drill" : q.sourceType === "weak" ? "weak" : q.sourceType === "review" ? "review" : "new";
+          const tagText = q.sourceType === "drill" ? "🔥 錯題特訓" : q.sourceType === "weak" ? "⭐ 弱點複習" : q.sourceType === "review" ? "🕰 舊字複習" : "🌱 今日新字";
+
           const div = document.createElement("div");
           div.className = "quiz-item";
           div.innerHTML = `
             <div class="quiz-meta">
               <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">第 ${idx + 1} 題</span>
-              <span class="quiz-tag ${q.sourceType === "weak" ? "weak" : q.sourceType === "review" ? "review" : "new"}">${q.sourceType === "weak" ? "⭐ 弱點複習" : q.sourceType === "review" ? "🕰 舊字複習" : "🌱 今日新字"}</span>
+              <span class="quiz-tag ${tagCls}">${tagText}</span>
             </div>
             <div class="quiz-q">${escapeHtml(q.sentence)}</div>
             <div class="quiz-options">
@@ -8274,9 +9388,13 @@ Return ONLY valid JSON:
               }).join("")}
             </div>
             ${isAnswered ? `
-              <div class="quiz-feedback">
-                ${isCorrect ? "✅ 答對了！" : `❌ 正確答案是 <strong>${escapeHtml(q.word)}</strong>。`}
-                （${escapeHtml(q.meaning_zh)}）${q.sentence_zh ? ` · ${escapeHtml(q.sentence_zh)}` : ""}
+              <div class="quiz-feedback quiz-error-detail">
+                ${isCorrect
+                  ? `<div>✅ 答對了！<strong>${escapeHtml(correctEntry.word)}</strong>（${escapeHtml(correctEntry.pos)}：${escapeHtml(correctEntry.meaning_zh)}）</div>`
+                  : `<div class="quiz-error-pair">❌ 你選的是 <strong>${escapeHtml(wrongEntry.word)}</strong>（${escapeHtml(wrongEntry.pos)}：${escapeHtml(wrongEntry.meaning_zh)}）；正確答案是 <strong>${escapeHtml(correctEntry.word)}</strong>（${escapeHtml(correctEntry.pos)}：${escapeHtml(correctEntry.meaning_zh)}）。</div>`
+                }
+                ${q.sentence_zh ? `<div class="quiz-error-sub">📖 整句中譯：${escapeHtml(q.sentence_zh)}</div>` : ""}
+                ${!isCorrect && q.grammar_tip ? `<div class="quiz-error-tip">💡 文法提示：${escapeHtml(q.grammar_tip)}</div>` : ""}
               </div>
             ` : ""}
           `;
@@ -8303,7 +9421,26 @@ Return ONLY valid JSON:
                   storageSet(STORAGE_KEYS.WEAK_VOCAB, JSON.stringify(state.weakVocab));
                   storageSet(STORAGE_KEYS.WEAK_STREAKS, JSON.stringify(state.weakStreaks));
                 }
+                // Error Bank drill streak tracking
+                if (state.quizMode === "error_drill" && state.vocabErrorStats && state.vocabErrorStats[low] && !state.vocabErrorStats[low].resolved) {
+                  state.vocabErrorStats[low].drillStreak = (Number(state.vocabErrorStats[low].drillStreak) || 0) + 1;
+                  if (state.vocabErrorStats[low].drillStreak >= 2) {
+                    state.vocabErrorStats[low].resolved = true;
+                    saveVocabErrorStats();
+                    updateErrorBankBadge();
+                    if (typeof awardCandies === "function") {
+                      awardCandies(2, `🎉 專屬錯題特訓通關！「${item.word}」連續答對 2 次解除警告！`);
+                    } else {
+                      showToast(`🎉 「${item.word}」連續答對 2 次解除警告，獎勵 +2 顆糖果！`, 3200);
+                    }
+                  } else {
+                    saveVocabErrorStats();
+                    showToast(`💪 「${item.word}」特訓進度 ${state.vocabErrorStats[low].drillStreak}/2，再對一次就解除警告！`, 2600);
+                  }
+                }
               } else {
+                // Unified error tracking across BOTH modes (daily & archive) and error_drill
+                recordVocabError(item.word, opt, item.isOld);
                 if (!state.weakVocab.includes(low)) {
                   state.weakVocab.push(low);
                   showToast(`已將「${item.word}」自動加入 ⭐ 不熟生字本`, 2800);
@@ -8324,7 +9461,7 @@ Return ONLY valid JSON:
 
         const summary = $("quiz-summary");
         if (answered === total && total > 0) {
-          if (!state.quizRewardedToday) {
+          if (!state.quizRewardedToday && state.quizMode !== "error_drill") {
             state.quizRewardedToday = true;
             const wrongWords = state.quizItems
               .filter(q => (state.quizAnswers[q.id] || "").toLowerCase() !== q.word.toLowerCase())
@@ -8338,14 +9475,20 @@ Return ONLY valid JSON:
             });
             storageSet(STORAGE_KEYS.CHALLENGE_HISTORY, JSON.stringify(state.challengeHistory));
             recordDailyQuizCompletion(correct);
+          } else if (state.quizMode === "error_drill" && !state.quizRewardedToday) {
+            state.quizRewardedToday = true;
           }
           summary.style.display = "flex";
-          $("quiz-summary-title").textContent = correct === total
-            ? `🌟 滿分 ${correct} / ${total}！森林小精靈為你拍手！`
-            : `🎯 完成挑戰！得分 ${correct} / ${total}`;
-          $("quiz-summary-desc").textContent = correct >= 5
-            ? "記憶力非常棒，可以試著去「夥伴聊天」把這些字用出來！"
-            : "再翻一次上方的生字卡，多聽兩次發音就會更熟悉囉。";
+          $("quiz-summary-title").textContent = state.quizMode === "error_drill"
+            ? `🔥 完成專屬錯題特訓！答對 ${correct} / ${total}`
+            : correct === total
+              ? `🌟 滿分 ${correct} / ${total}！森林小精靈為你拍手！`
+              : `🎯 完成挑戰！得分 ${correct} / ${total}`;
+          $("quiz-summary-desc").textContent = state.quizMode === "error_drill"
+            ? "同一單字連續答對 2 次就會自動解除警告並獎勵 +2 顆糖果！"
+            : correct >= 5
+              ? "記憶力非常棒，可以試著去「夥伴聊天」把這些字用出來！"
+              : "再翻一次上方的生字卡，多聽兩次發音就會更熟悉囉。";
         } else {
           summary.style.display = "none";
         }
@@ -11099,7 +12242,7 @@ Student draft: "${text}"`
       function switchTab(tab, scrollTop = false) {
         const homeEl = $("home-dashboard-view");
         if (homeEl) homeEl.classList.add("is-hidden");
-        const navOwner = tab === "quiz"
+        const navOwner = (tab === "quiz" || tab === "error-bank")
           ? "vocab"
           : (tab === "grammar-deep" || tab === "time-markers")
             ? "grammar"
@@ -11119,7 +12262,7 @@ Student draft: "${text}"`
         // Show floating wooden audio bar ONLY on vocab, grammar, reading & analysis pages
         const tabsBar = $("learning-tabs-bar");
         if (tabsBar) {
-          const isLearningPage = ["vocab", "quiz", "grammar", "grammar-deep", "time-markers", "reading", "reading-analysis", "chat", "chat-notes"].includes(tab);
+          const isLearningPage = ["vocab", "quiz", "error-bank", "grammar", "grammar-deep", "time-markers", "reading", "reading-analysis", "chat", "chat-notes"].includes(tab);
           tabsBar.classList.toggle("is-visible", isLearningPage);
         }
         const woodBar = document.querySelector(".wood-player");
@@ -11130,6 +12273,9 @@ Student draft: "${text}"`
         // Trigger check-in lamps automatically according to rules
         if (tab === "grammar-deep") markCheckin("grammar");
         if (tab === "reading" || tab === "reading-adult") { markCheckin("reading"); renderReadingArticle(); }
+        if (tab === "chat" && typeof window.renderWritingBonusBar === "function") { window.renderWritingBonusBar(); }
+        if (tab === "error-bank" && typeof window.renderErrorBank === "function") { window.renderErrorBank(); }
+        if (tab === "vocab" && typeof window.updateErrorBankBadge === "function") { window.updateErrorBankBadge(); }
         if (scrollTop) {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -11137,6 +12283,13 @@ Student draft: "${text}"`
 
       // Bind Global Events
       function bindEvents() {
+        // Live highlight bonus phrases when typing in Writing Station
+        ["w-step2-input", "w-step3-input"].forEach(id => {
+          const el = $(id);
+          if (el) el.addEventListener("input", () => { if (typeof window.renderWritingBonusBar === "function") window.renderWritingBonusBar(); });
+        });
+        if (typeof window.renderWritingBonusBar === "function") window.renderWritingBonusBar();
+
         // 4 Main Tabs
         document.querySelectorAll(".tab-btn").forEach(btn => {
           btn.addEventListener("click", () => {
@@ -11215,10 +12368,15 @@ Student draft: "${text}"`
         // Quiz buttons
         if ($("btn-toggle-archive-quiz")) {
           $("btn-toggle-archive-quiz").addEventListener("click", () => {
+            if (state.quizMode === "error_drill") {
+              window.openErrorBank();
+              return;
+            }
             state.quizMode = state.quizMode === "archive" ? "daily" : "archive";
             buildMixedQuiz();
           });
         }
+        if (typeof window.updateErrorBankBadge === "function") window.updateErrorBankBadge();
         $("btn-retry-quiz").addEventListener("click", buildMixedQuiz);
 
         // Reading buttons (Main + Adult Social sub-page)
@@ -11254,6 +12412,7 @@ Student draft: "${text}"`
             learned_vocab: state.learnedVocab,
             weak_vocab: state.weakVocab,
             weak_streaks: state.weakStreaks,
+            vocab_error_stats: state.vocabErrorStats || {},
             ghibli_growth: state.growth,
             challenge_history: state.challengeHistory,
             collected_cards: state.collectedCards,
@@ -11311,6 +12470,11 @@ Student draft: "${text}"`
             if (d.weak_streaks && typeof d.weak_streaks === "object") {
               state.weakStreaks = d.weak_streaks;
               storageSet(STORAGE_KEYS.WEAK_STREAKS, JSON.stringify(state.weakStreaks));
+            }
+            if (d.vocab_error_stats && typeof d.vocab_error_stats === "object") {
+              state.vocabErrorStats = d.vocab_error_stats;
+              storageSet(STORAGE_KEYS.VOCAB_ERROR_STATS, JSON.stringify(state.vocabErrorStats));
+              if (typeof window.updateErrorBankBadge === "function") window.updateErrorBankBadge();
             }
             if (d.ghibli_growth && typeof d.ghibli_growth === "object") {
               state.growth = d.ghibli_growth;
@@ -11629,11 +12793,13 @@ Student draft: "${text}"`
         renderHistoryDropdown();
         renderAll(true);
 
-        // First-time setup or daily auto-generation
-        if (!state.apiKey) {
-          openApiModal();
-        } else if (!state.lessonIsAI) {
-          await generateDailyLesson(false);
+        // First-time setup or daily auto-generation (uses /api/gemini proxy when custom API key is empty)
+        if (!state.lessonIsAI) {
+          try {
+            await generateDailyLesson(false, { silentModal: true });
+          } catch (e) {
+            console.warn("Auto daily generation skipped/failed:", e);
+          }
         }
       }
 
