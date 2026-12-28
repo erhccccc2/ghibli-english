@@ -5546,9 +5546,9 @@
     <div class="modal-card">
       <h2 class="modal-title" id="api-modal-title">🌿 歡迎來到 Ghibli English Studio</h2>
       <p class="modal-text">
-        貼上你的免費 <strong>Google Gemini API Key</strong>，小屋就會每天自動為你生成全新的 A2–B1 英語課程、插畫與即時對話夥伴。金鑰只會安全儲存在你自己的瀏覽器（<code>localStorage</code>）中。
+        ✅ 已內建免 VPN 雲端 AI 通道（可直接按『儲存並開始』使用；若需使用個人專屬金鑰亦可於下方選填）
       </p>
-      <input type="password" class="api-input" id="api-key-input" placeholder="貼上 AQ. 或 AIzaSy... 開頭的 Gemini API Key" autocomplete="off">
+      <input type="password" class="api-input" id="api-key-input" placeholder="（選填）貼上個人 AQ. 或 AIzaSy... 開頭的 Gemini API Key" autocomplete="off">
       <p style="font-size:0.78rem;color:var(--ink-muted);line-height:1.55;">
         還沒有金鑰？前往
         <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer" style="font-weight:700;">Google AI Studio 免費申請</a>
@@ -6425,9 +6425,16 @@
       async function _callGeminiOnce(modelName, savedApiKey, payloadObj, timeoutMs) {
         const useProxy = !savedApiKey;
         const isLegacyKey = !useProxy && savedApiKey.startsWith("AIza");
+        const hasHttpOrigin = (typeof window !== "undefined" && window.location && /^https?:\/\//i.test(window.location.origin || ""));
+        if (useProxy && !hasHttpOrigin) {
+          const e = new Error("目前為本機/預覽環境，請部署並從 Vercel 網址開啟以使用 /api/gemini，或於右上角 ⚙️ 選填個人 API Key。");
+          e.httpStatus = 400;
+          throw e;
+        }
+        const proxyUrl = hasHttpOrigin ? `${window.location.origin}/api/gemini` : "/api/gemini";
         const baseUrl = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent`;
         const url = useProxy
-          ? "/api/gemini"
+          ? proxyUrl
           : (isLegacyKey ? `${baseUrl}?key=${encodeURIComponent(savedApiKey)}` : baseUrl);
         const headers = { "Content-Type": "application/json" };
         if (!useProxy && !isLegacyKey) headers["x-goog-api-key"] = savedApiKey;
@@ -8027,21 +8034,24 @@ Return ONLY valid JSON:
       window.saveApiKeyAndStart = function() {
         const inputEl = $("api-key-input");
         const val = inputEl ? inputEl.value.trim() : "";
-        if (!val) {
-          setLiveSyncBanner("error", "⚠️ 請先貼上有效的 Gemini API Key，或點「先體驗預設課程」。");
-          showToast("請先貼上有效的 Gemini API Key，或點「先體驗預設課程」。");
-          return;
-        }
         state.apiKey = val;
         storageSet(STORAGE_KEYS.API_KEY, val);
         if ($("chat-api-hint")) $("chat-api-hint").style.display = "none";
         if ($("api-modal")) $("api-modal").classList.remove("show");
-        showToast("API Key 已永久儲存於此裝置 🔑");
+        if (val) {
+          showToast("已儲存個人 API Key，正在準備今日 AI 課程 🔑");
+        } else {
+          showToast("✅ 已啟用免 VPN 雲端通道（/api/gemini），正在背景自動生成今日課程...");
+        }
         updateHeaderSyncPill();
         if (!getDailyReadinessStatus().allReady) {
-          updateDailySyncModalProgress();
-          if ($("vpn-sync-modal")) $("vpn-sync-modal").classList.add("show");
-          startSyncHeartbeat();
+          setTimeout(() => {
+            try {
+              if (typeof window.startUnifiedSync === "function") window.startUnifiedSync(false);
+            } catch (e) {
+              console.error("Background auto sync error:", e);
+            }
+          }, 120);
         } else {
           updateSettingsSyncButton();
         }
@@ -8056,13 +8066,7 @@ Return ONLY valid JSON:
           storageSet(STORAGE_KEYS.API_KEY, trimmedKey);
           if ($("chat-api-hint")) $("chat-api-hint").style.display = "none";
         }
-        if (!state.apiKey) {
-          const noKeyMsg = "⚠️ 尚未填寫 Gemini API Key，請先點右上角 ⚙️ 貼上金鑰後再按一次更新！";
-          setLiveSyncBanner("error", noKeyMsg);
-          renderSettingsSyncBox("err", noKeyMsg);
-          showToast(noKeyMsg, 3600);
-          return false;
-        }
+        // Empty API key automatically routes through Vercel /api/gemini cloud proxy.
         // Immediate 0.01s visual feedback on buttons + live banner
         const mainBtn = $("btn-run-daily-sync");
         const cfgBtn = $("btn-settings-resync");
@@ -11041,11 +11045,64 @@ Return ONLY valid JSON:
         return getWritingGradedCount() >= 3;
       }
 
+      function getTodaySixVocabPool() {
+        const raw = (state.lesson && Array.isArray(state.lesson.vocab) && state.lesson.vocab.length >= 2)
+          ? state.lesson.vocab
+          : DEFAULT_LESSON.vocab;
+        return raw.slice(0, 6).filter(v => v && v.word);
+      }
+
+      function buildDynamicTodayVocabTopic(excludeTopic = "") {
+        const six = getTodaySixVocabPool();
+        const scenarios = [
+          { topic: "放學後港鐵與茶餐廳小故事", prompt: "接住剛才嘅場景，用今日生字寫出接下來發生咩事或你嘅感受。", guide: "用 First / Then / Because 將 Step 1 同 Step 2 串成一個自然嘅香港生活小短文。" },
+          { topic: "週末超市與家居日常片段", prompt: "延續剛才嘅情節，補充一個小插曲或決定（只用今日 6 個新生字）。", guide: "按時間順序連接開場場景、中間變化同最後心情小結。" },
+          { topic: "雨天通勤與手機科技日常", prompt: "接住上一句畫面，形容你點樣處理當時情況或者學到啲乜。", guide: "試下用 while / when 交代背景，再用 because 講原因。" },
+          { topic: "校園與工作間的輕鬆小插曲", prompt: "延續呢個生活故事，寫出你嘅反應或者之後嘅安排。", guide: "將 Step 1 兩句合併做開場，Step 2 寫轉折，最後補一句感想。" }
+        ];
+        const filtered = scenarios.filter(s => s.topic !== excludeTopic);
+        const sc = filtered[Math.floor(Math.random() * filtered.length)] || scenarios[0];
+        const shuffled = [...six].sort(() => Math.random() - 0.5);
+        const n = Math.max(1, shuffled.length);
+        const w1 = shuffled[0];
+        const w2 = shuffled[1 % n];
+        const s2Words = [shuffled[2 % n], shuffled[3 % n], shuffled[4 % n]].filter(Boolean).map(v => ({
+          word: v.word, meaning: v.meaning_zh || ""
+        }));
+        return {
+          topic: sc.topic,
+          storyGuideYue: sc.guide,
+          step1: [
+            {
+              word: w1.word,
+              meaning: w1.meaning_zh || "",
+              example: w1.example || `I used "${w1.word}" during my routine today.`,
+              hint_yue: `參考例句結構，先交代時間或地點，並用今日生字「${w1.word}」寫出故事開場一句。`,
+              userText: "", done: false, aiGraded: false, feedback: "", corrected: ""
+            },
+            {
+              word: w2.word,
+              meaning: w2.meaning_zh || "",
+              example: w2.example || `Then I noticed "${w2.word}" right away.`,
+              hint_yue: `承接上一句畫面，用今日生字「${w2.word}」寫出人物動作細節或心情反應。`,
+              userText: "", done: false, aiGraded: false, feedback: "", corrected: ""
+            }
+          ],
+          step2: {
+            prompt: sc.prompt,
+            words: s2Words,
+            userText: "", done: false, aiGraded: false, feedback: "", corrected: ""
+          },
+          step3: {
+            mode: "A", original: "", userText: "", done: false, aiGraded: false,
+            corrected: "", correctedSentence: "", nativePolish: "", upgradedSentence: "",
+            praise: "", errorPoints: [], highlights: [], nextTip: ""
+          }
+        };
+      }
+
       function pickDifferentOfflineEssayTopic(excludeTopic = "") {
-        const pool = OFFLINE_ESSAY_POOL.filter(item => item.topic !== excludeTopic);
-        const candidates = pool.length ? pool : OFFLINE_ESSAY_POOL;
-        const idx = Math.floor(Math.random() * candidates.length);
-        return cloneWritingTopicData(candidates[idx]);
+        return buildDynamicTodayVocabTopic(excludeTopic);
       }
 
       // Atomic swap helper: ONLY clears inputs & resets step flags AFTER new topic is validated!
@@ -11173,62 +11230,101 @@ Return ONLY valid JSON:
           } catch (e) {}
         }
 
-        // 2. If online/VPN + API key, attempt AI generation with timeout protection
-        if (state.apiKey && forceAI !== false) {
-          const weekWords = (state.learnedVocab.length >= 2 ? state.learnedVocab.slice(-12) : state.lesson.vocab || [])
-            .map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
-          const todayWords = (state.lesson.vocab || DEFAULT_LESSON.vocab).slice(0, 6)
-            .map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
+        // 2. Always attempt AI generation via /api/gemini (gemini-2.5-flash) using ONLY today's 6 new vocab words
+        let lastAiError = "";
+        if (forceAI !== false) {
+          const todaySix = getTodaySixVocabPool();
+          const todayWordSet = new Set(todaySix.map(v => String(v.word || "").toLowerCase()));
+          const todayWords = todaySix.map(v => `${v.word} (${v.meaning_zh || ""})`).join(", ");
+          const pickStrictTodayWord = (candidate, fallbackIdx) => {
+            const c = String(candidate || "").trim().toLowerCase();
+            if (todayWordSet.has(c)) {
+              const match = todaySix.find(v => String(v.word || "").toLowerCase() === c);
+              if (match) return match;
+            }
+            return todaySix[fallbackIdx % todaySix.length];
+          };
           try {
             const data = await callGemini({
               contents: [{
                 role: "user",
                 parts: [{
-                  text: `You are a gentle Hong Kong English writing coach (CEFR A2-B1). Generate a fun, coherent everyday writing challenge (Step 1, Step 2, Step 3 must tell ONE connected mini-story). Avoid repeating topic "${curTopic}". Use these weekly words: [${weekWords}] and today's words: [${todayWords}].
+                  text: `You are a gentle Hong Kong English writing coach (CEFR A2-B1). Generate a fun, coherent Hong Kong everyday writing challenge (Step 1, Step 2, Step 3 must tell ONE connected mini-story). Avoid repeating topic "${curTopic}".
+STRICT MANDATORY RULE: Step 1's 2 target words AND Step 2's 3 target words MUST ALL come 100% EXCLUSIVELY from TODAY'S 6 NEW VOCAB WORDS below: [${todayWords}].
+STRICTLY FORBIDDEN: Do NOT use unrelated or hardcoded words such as "crowded", "messy", "peaceful", or any word outside those 6 words as target words.
 Return ONLY valid JSON:
 {
   "topic": "輕鬆生活小主題繁中標題",
   "storyGuideYue": "一句廣東話故事串連引導（教點將 Step 1–2 連成 Step 3 小短文）",
   "step1": [
-    { "word": "exact word", "meaning": "中文意思", "example": "simple A2 example", "hint_yue": "一句對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）" },
-    { "word": "second word", "meaning": "中文意思", "example": "simple A2 example", "hint_yue": "一句對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）" }
+    { "word": "exact word from today 6", "meaning": "中文意思", "example": "simple natural example using this word", "hint_yue": "一句對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）" },
+    { "word": "second exact word from today 6", "meaning": "中文意思", "example": "simple natural example using this word", "hint_yue": "一句對應 example 句型結構的具體寫作提示（講清楚點樣延伸場景背景或人物感受，唔好寫「I like...」）" }
   ],
-  "step2_prompt": "延續 Step 1 畫面嘅輕鬆廣東話小題目"
+  "step2_prompt": "延續 Step 1 畫面嘅輕鬆廣東話小題目",
+  "step2_words": [
+    { "word": "exact word from today 6", "meaning": "中文意思" },
+    { "word": "exact word from today 6", "meaning": "中文意思" },
+    { "word": "exact word from today 6", "meaning": "中文意思" }
+  ]
 }`
                 }]
               }],
               generationConfig: { temperature: 0.85, responseMimeType: "application/json" }
-            }, 12000);
+            }, 16000);
             const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
             const parsed = safeParseJSON(raw);
             if (parsed && parsed.topic && Array.isArray(parsed.step1) && parsed.step1.length >= 2) {
+              const s1Fixed = parsed.step1.slice(0, 2).map((item, idx) => {
+                const strictV = pickStrictTodayWord(item.word, idx);
+                return {
+                  word: strictV.word,
+                  meaning: strictV.meaning_zh || item.meaning || "",
+                  example: item.example || strictV.example || `I noticed ${strictV.word} today.`,
+                  hint_yue: item.hint_yue || `參考例句結構，用今日生字「${strictV.word}」寫出故事畫面細節。`
+                };
+              });
+              const s1Used = new Set(s1Fixed.map(x => String(x.word).toLowerCase()));
+              const remPool = todaySix.filter(v => !s1Used.has(String(v.word).toLowerCase()));
+              const s2Source = Array.isArray(parsed.step2_words) && parsed.step2_words.length >= 3
+                ? parsed.step2_words.slice(0, 3).map((w, i) => {
+                    const strictV = pickStrictTodayWord(w.word, i + 2);
+                    return { word: strictV.word, meaning: strictV.meaning_zh || w.meaning || "" };
+                  })
+                : (remPool.length >= 3 ? remPool : todaySix).slice(0, 3).map(v => ({ word: v.word, meaning: v.meaning_zh || "" }));
               const aiTopic = {
                 topic: parsed.topic,
                 storyGuideYue: parsed.storyGuideYue || "",
-                step1: parsed.step1.slice(0, 2),
+                step1: s1Fixed,
                 step2: {
                   prompt: parsed.step2_prompt || "接住剛才嘅情節，用 1–2 句寫出接下來發生咩事。",
-                  words: (state.lesson.vocab || DEFAULT_LESSON.vocab).slice(0, 3).map(v => ({ word: v.word, meaning: v.meaning_zh || "" }))
+                  words: s2Source
                 }
               };
               const ok = commitNewWritingTopic(aiTopic, _targetRound, { preserveRewardFlags: !!opts.preserveRewardFlags });
               if (ok) {
-                showToast("已換上全新連貫作文題組 ✨");
+                showToast("✨ 已透過 AI 換上綁定今日 6 新字的全新題組");
                 updateBottomNewTopicButton();
                 return true;
               }
+            } else {
+              lastAiError = "AI 回傳題組格式不完整";
             }
           } catch (err) {
-            // Fall through silently to OFFLINE_ESSAY_POOL fallback
+            lastAiError = err?.message || String(err || "未知連線錯誤");
+            console.error("generateNewWritingTopic /api/gemini error:", err);
           }
         }
 
-        // 3. Seamless Offline Fallback from OFFLINE_ESSAY_POOL
-        const offlinePicked = pickDifferentOfflineEssayTopic(curTopic);
-        const ok = commitNewWritingTopic(offlinePicked, _targetRound, { preserveRewardFlags: !!opts.preserveRewardFlags });
+        // 3. Dynamic Fallback strictly using TODAY'S 6 new vocab words (never hardcoded unrelated words)
+        const dynamicPicked = buildDynamicTodayVocabTopic(curTopic);
+        const ok = commitNewWritingTopic(dynamicPicked, _targetRound, { preserveRewardFlags: !!opts.preserveRewardFlags });
         updateBottomNewTopicButton();
         if (ok) {
-          showToast("已為你切換離線精選題組 ✨");
+          if (lastAiError) {
+            showToast(`⚠️ AI 換題連線異常（${lastAiError.slice(0, 140)}），已先用「今日 6 新字」動態重組備用題組`, 5600);
+          } else {
+            showToast("已用「今日 6 個新生字」動態切換全新題組 ✨");
+          }
         }
         return ok;
       }
@@ -11959,7 +12055,7 @@ Return ONLY valid JSON:
 
         // First try online AI (if key exists); otherwise seamlessly fall back to OFFLINE_ESSAY_POOL
         // Atomic swap inside commitNewWritingTopic keeps current topic untouched on any failure
-        await generateNewWritingTopic(!!state.apiKey, prevEx, rNum, getCompletedWritingCountToday(), {
+        await generateNewWritingTopic(true, prevEx, rNum, getCompletedWritingCountToday(), {
           preserveRewardFlags: true,
           skipPreset: true
         });
