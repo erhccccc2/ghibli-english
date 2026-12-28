@@ -5509,18 +5509,28 @@
         RATE: "ghibli_rate"
       };
 
-      const LESSON_THEMES = [
-        "美食與餐廳：週末市集小吃與巷弄小店",
-        "假日旅遊與交通：搭地鐵或渡輪探索新角落",
-        "情緒與人際互動：和老朋友喝茶聊近況",
-        "天氣與自然：雨天散步與放晴後的海邊公園",
-        "健康與運動：清晨慢跑、伸展與好睡眠習慣",
-        "購物與生活習慣：逛超市買菜與整理房間小確幸",
-        "週末烹飪：在家煮一鍋熱湯或烤簡單餅乾",
-        "咖啡店日常：點餐聊天與找個舒服的角落閱讀",
-        "鄰里與寵物：遇見友善鄰居與可愛街貓小狗",
-        "季節變化：秋冬換季穿搭與溫暖的居家儀式"
+      // === V38: Hong Kong Everyday 10-Theme Rotation Wheel (Asia/Hong_Kong) ===
+      const HK_DAILY_THEMES = [
+        "🚇 交通與出行（港鐵轉乘、巴士路線、繁忙時間塞車、交通延誤）",
+        "🍜 飲食與茶餐廳日常（點餐選擇、外賣自取、排隊等位、口味調整）",
+        "🛍️ 購物、超市與網購（優惠折扣、核對收據、快遞自提點、退換貨）",
+        "🌦️ 香港天氣與季節變化（潮濕回南天、暴雨颱風訊號、夏天酷熱）",
+        "🏫 校園生活與學習效率（功課進度、小組報告、溫習技巧、時間管理）",
+        "🏥 健康作息與看診日常（感冒症狀、預約診所、行山運動、護眼習慣）",
+        "📱 手機科技與數碼生活（網路連線、電量管理、防範釣魚訊息、雲端備份）",
+        "🏠 家居生活與社區日常（家居維修、環保回收、屋苑設施、生活規律）",
+        "🎬 週末消遣與城市探索（戲院訂票、逛展覽、本地市集、維港夜景）",
+        "🌍 環保走塑與生活時事（自備餐具水樽、節能減廢、旅遊規劃準備）"
       ];
+      const LESSON_THEMES = HK_DAILY_THEMES;
+
+      function getTodayHkTheme() {
+        const hkDate = getTodayKey();
+        const [y, m, d] = hkDate.split("-").map(Number);
+        const daySerial = Math.floor(Date.UTC(y || 2026, (m || 1) - 1, d || 1) / 86400000);
+        return HK_DAILY_THEMES[Math.abs(daySerial) % HK_DAILY_THEMES.length];
+      }
+      window.getTodayHkTheme = getTodayHkTheme;
 
       const ADULT_SCENARIOS = [
         "與同事在午休時間到公司附近的餐廳吃飯聊天",
@@ -6270,14 +6280,17 @@
         const silentModal = !!(opts && opts.silentModal);
         // Empty custom API key routes automatically through Vercel /api/gemini proxy
 
-        const pickedTheme = LESSON_THEMES[Math.floor(Math.random() * LESSON_THEMES.length)];
+        const pickedTheme = getTodayHkTheme();
         const pickedAdultScenario = ADULT_SCENARIOS[Math.floor(Math.random() * ADULT_SCENARIOS.length)];
         // Unified sync modal handles all loading UI
 
         const excludeWords = state.learnedVocab.slice(-80).map(v => v.word).filter(Boolean).join(", ");
         const prompt = `
 You are a senior English educator creating a fun, healing daily English lesson (CEFR A2-B1, junior secondary level) in Traditional Chinese (Hong Kong friendly natural Traditional Chinese).
-Theme idea: "${pickedTheme}" (write in a charming BBC fun news / Studio Ghibli healing slice-of-life tone).
+Today's mandatory Hong Kong everyday life theme (Asia/Hong_Kong rotation): "${pickedTheme}".
+VOCABULARY STYLE BAN & STANDARD:
+- Keep the visual UI Studio Ghibli, BUT DO NOT pick literary/pastoral Ghibli words! STRICTLY BAN words like: misty, breeze, meadow, cozy, whisper, dewdrop, lantern, twilight.
+- Pick ONLY high-frequency practical everyday Hong Kong CEFR A2-B1 words people actually use daily (e.g. commute, delay, receipt, humid, takeaway, queue, bargain, arrange, confirm, reminder, transfer, refund, recycle, battery, forecast).
 Today's date (Asia/Hong_Kong): ${getTodayKey()}.
 Today's mandatory rotated Grammar Focus (every 2 days): ${getTodayGrammarRotation().name_zh} (${getTodayGrammarRotation().name_en}).
 IMPORTANT GRAMMAR RULES:
@@ -6291,11 +6304,10 @@ MANDATORY VOCABULARY SELECTION RULES:
 - For EACH vocab word, include:
   - "collocation": 1 golden fixed collocation with Traditional Chinese meaning (e.g. "explore the city 探索城市")
   - "memoryTip": 1 short, vivid Traditional Chinese memory tip / mnemonic
-  - "quizItems": 3 zero-hint MCQ items with NO Chinese hints or phonetics inside the question stem:
-    - type "A": context + POS fill-in-the-blank sentence ("________")
-    - type "B": simple English-English definition or life-scene clue ("________")
-    - type "C": synonym replacement (bold basic word) or fixed collocation blank
-    Each item includes "type", "stem", "zhTranslation", and "grammarHint".
+  - MANDATORY THREE SEPARATE QUIZ OBJECTS on every vocab item (all 3 required, ZERO Chinese/phonetics in stem):
+    - "quizA": {"stem": "Full everyday English sentence with ________ blank", "zhTranslation": "整句繁中翻譯", "grammarHint": "中文詞性與破題提示"}
+    - "quizB": {"stem": "Simple English-English definition or practical life-scene clue WITHOUT revealing the target word, ending with ________", "zhTranslation": "整句繁中翻譯", "grammarHint": "中文破題提示"}
+    - "quizC": {"stem": "Sentence with a **bolded basic word** to replace OR fixed collocation blank (________)", "zhTranslation": "整句繁中翻譯", "grammarHint": "中文同義替換／搭配提示"}
 
 Return ONLY a valid JSON object matching this exact structure (no markdown code fences):
 {
@@ -8469,7 +8481,7 @@ Return ONLY valid JSON:
         const isFirst = storyIndex === 0;
         const tag = isFirst ? "☕ 短文 1：日常生活 · CEFR A2–B1" : "🌿 短文 2：深度視野 · CEFR B1+–B2";
         const levelPrompt = isFirst
-          ? `Write ONE warm, relaxed CEFR A2 junior-secondary slice-of-life story (80-110 English words, 8-12 words per sentence) using simple sentences and basic connectors (and, but, because, so). Theme: family, school, or neighborhood walk.`
+          ? `Write ONE warm, relaxed CEFR A2 junior-secondary slice-of-life story (80-110 English words, 8-12 words per sentence) using simple sentences and basic connectors (and, but, because, so). MANDATORY theme: "${getTodayHkTheme()}". Make it feel like a real, practical Hong Kong everyday scene (e.g. MTR, cha chaan teng, supermarket, humid weather, school/work life), NOT pastoral fantasy.`
           : `Write ONE fluent, fascinating CEFR B1+-B2 short article (140-180 English words, 6-8 sentences). STRICTLY NO mundane everyday chores! Randomly pick ONE special theme from: (1) 自然與動物冷知識, (2) 世界文化與奇特節慶, (3) 未來科技與環保奇想, (4) 生活中的趣味心理學, (5) 歷史上的意外發明, or (6) 地球奇觀與氣象奧秘. Deliberately use relative clauses (which/who/that), participle clauses, and high-level transitions (Although, Despite, However, Instead of).`;
         const data = await callGemini({
           contents: [{
@@ -9637,12 +9649,17 @@ Return ONLY valid JSON:
           selected = pickedNew;
         }
 
-        const allOptionPool = [
+        // Challenge 1: 100% strictly today's 6 new words as option pool (ZERO old words mixed in!)
+        // Challenge 2: full learned bank option pool
+        const todayOnlyPool = Array.from(new Set(todayWords.map(v => v.word).filter(Boolean)));
+        const archivePoolAll = Array.from(new Set([
           ...todayWords.map(v => v.word),
           ...state.learnedVocab.map(v => v.word),
-          "calm", "journey", "memory", "gentle", "wonder", "breeze"
-        ];
-        const uniquePool = Array.from(new Set(allOptionPool.filter(Boolean)));
+          "commute", "delay", "receipt", "humid", "queue", "confirm"
+        ].filter(Boolean)));
+        const uniquePool = (!isArchiveMode && !isDrillMode && todayOnlyPool.length >= 4)
+          ? todayOnlyPool
+          : archivePoolAll;
 
         const usedTargetWords = new Set();
         const usedQuestionTexts = new Set();
@@ -9671,16 +9688,26 @@ Return ONLY valid JSON:
           }
           if (!pickedEx) pickedEx = candidateList[0] || { en: item.example || fullInfo.example || "", zh: item.example_zh || fullInfo.example_zh || "" };
 
-          // V37: 3D Zero-Hint Question Rotation (A: context/POS, B: English-English def/scene, C: synonym/collocation)
+          // V38: Deterministic Quota Assembly (2 A + 2 B + 2 C), rotated deterministically per time slot & retry
           const slotHourSeed = getCurrentVocabSlot().slotHour || 0;
           const attemptSeed = state.quizAttemptCounter || 0;
-          const dims = ["A", "B", "C"];
-          const wantedType = dims[(slotHourSeed + attemptSeed + idx) % 3];
-          const rawQItems = Array.isArray(fullInfo.quizItems) ? fullInfo.quizItems : (Array.isArray(item.quizItems) ? item.quizItems : []);
-          const matchedDim = rawQItems.find(qi => qi && String(qi.type || "").toUpperCase() === wantedType && qi.stem);
+          const quotaOrder = ["A", "A", "B", "B", "C", "C"];
+          const wantedType = quotaOrder[(idx + slotHourSeed + attemptSeed) % 6];
+
+          const readDimObj = (obj, t) => {
+            if (!obj) return null;
+            const key = "quiz" + t;
+            if (obj[key] && typeof obj[key] === "object" && obj[key].stem) return obj[key];
+            if (Array.isArray(obj.quizItems)) {
+              const hit = obj.quizItems.find(qi => qi && String(qi.type || "").toUpperCase() === t && qi.stem);
+              if (hit) return hit;
+            }
+            return null;
+          };
+          const matchedDim = readDimObj(fullInfo, wantedType) || readDimObj(item, wantedType);
 
           let qType = "A";
-          let qTypeLabel = "題型 A｜情境詞性填空";
+          let qTypeLabel = "📝 情境填空";
           let blankSentence = pickedEx.en && regex.test(pickedEx.en)
             ? pickedEx.en.replace(regex, "________")
             : `Choose the best word to complete: ________`;
@@ -9689,16 +9716,15 @@ Return ONLY valid JSON:
 
           if (matchedDim) {
             qType = wantedType;
-            qTypeLabel = wantedType === "B" ? "題型 B｜英英釋義／情境推論" : wantedType === "C" ? "題型 C｜同義替換／固定搭配" : "題型 A｜情境詞性填空";
+            qTypeLabel = wantedType === "B" ? "🧠 英英推論" : wantedType === "C" ? "🔄 同義搭配" : "📝 情境填空";
             blankSentence = String(matchedDim.stem).trim();
             zhTrans = String(matchedDim.zhTranslation || zhTrans).trim();
             gramHint = String(matchedDim.grammarHint || gramHint).trim();
           } else if (wantedType === "C" && fullInfo.collocation) {
-            // Smooth fallback for Type C using collocation when available
             const collEn = String(fullInfo.collocation).replace(/[一-鿿]+/g, "").trim();
             if (collEn && collEn.toLowerCase().includes(lowTarget)) {
               qType = "C";
-              qTypeLabel = "題型 C｜固定搭配填空";
+              qTypeLabel = "🔄 同義搭配";
               blankSentence = `Complete the natural phrase: ${collEn.replace(regex, "________")}`;
               zhTrans = String(fullInfo.collocation).trim();
             }
@@ -9792,10 +9818,10 @@ Return ONLY valid JSON:
           div.innerHTML = `
             <div class="quiz-meta">
               <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">第 ${idx + 1} 題</span>
-              <span class="qtype-badge">${escapeHtml(q.qTypeLabel || "題型 A｜情境詞性填空")}</span>
+              <span class="qtype-badge">${escapeHtml(q.qTypeLabel || "📝 情境填空")}</span>
               <span class="quiz-tag ${tagCls}">${tagText}</span>
             </div>
-            <div class="quiz-q">${escapeHtml(q.sentence)}</div>
+            <div class="quiz-q">${escapeHtml(q.sentence).replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")}</div>
             <div class="quiz-options">
               ${q.options.map(opt => {
                 let cls = "quiz-opt";
