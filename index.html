@@ -4243,6 +4243,211 @@
       border: 1px solid rgba(212, 155, 39, 0.35);
     }
 
+    /* === V35: Writing Starters, Progress Bar, Tense Compare & 2Q Grammar Quiz === */
+    .w-starter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 6px 0 6px;
+    }
+    .w-starter-pill {
+      border: 1px solid rgba(74, 124, 89, 0.3);
+      background: #F4F9F5;
+      color: var(--forest-dark);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.14s ease, transform 0.12s ease;
+    }
+    .w-starter-pill:hover {
+      background: #E4F2E7;
+      transform: translateY(-1px);
+    }
+    .w-formula-line {
+      margin-top: 4px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #FFF8E6;
+      border-left: 3px solid #D49B27;
+      font-size: 0.78rem;
+      color: #6B4D10;
+      font-weight: 600;
+    }
+    .w-guide-steps {
+      margin: 6px 0 8px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #F4F9F5;
+      border: 1px dashed rgba(74, 124, 89, 0.3);
+      font-size: 0.79rem;
+      color: #35503C;
+      font-weight: 600;
+      line-height: 1.5;
+    }
+    .w-word-chip-meta {
+      display: block;
+      font-size: 0.69rem;
+      color: #6B5324;
+      font-weight: 600;
+      margin-top: 1px;
+    }
+    .btn-insert-blocks {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 124, 89, 0.4);
+      background: linear-gradient(135deg, #FFF4D6 0%, #E7F4EA 100%);
+      color: var(--forest-dark);
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 2px 6px rgba(74, 124, 89, 0.1);
+    }
+    .btn-insert-blocks:hover {
+      background: linear-gradient(135deg, #FFEBB5 0%, #D9EDDE 100%);
+    }
+    .wc-progress-track {
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(74, 124, 89, 0.14);
+      overflow: hidden;
+      margin-top: 5px;
+    }
+    .wc-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #D9A441, #4A7C59);
+      transition: width 0.25s ease;
+    }
+    .tense-compare-card {
+      margin-top: 12px;
+      padding: 13px 15px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #FFFDF6 0%, #F2F7F3 100%);
+      border: 1px solid rgba(74, 124, 89, 0.24);
+      box-shadow: 0 2px 8px rgba(74, 124, 89, 0.06);
+    }
+    .tense-compare-row {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 7px 10px;
+      border-radius: 10px;
+      background: #FFFDF8;
+      border: 1px solid rgba(74, 124, 89, 0.14);
+      margin-top: 6px;
+    }
+    .tense-compare-tag {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+    }
+    .tense-compare-en {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #2B4232;
+    }
+    .tense-compare-zh {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+    }
+    .marker-pos-tip {
+      display: inline-block;
+      margin-top: 5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #FFF4D6;
+      color: #7A5406;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .grammar-quiz-card {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: #FFFDF8;
+      border: 1px solid rgba(74, 124, 89, 0.24);
+      box-shadow: 0 2px 10px rgba(74, 124, 89, 0.06);
+    }
+    .gq-item {
+      padding: 10px 0;
+      border-bottom: 1px dashed rgba(74, 124, 89, 0.2);
+    }
+    .gq-item:last-child { border-bottom: none; }
+    .gq-opt-btn {
+      padding: 6px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(74, 124, 89, 0.28);
+      background: #F7FBF8;
+      color: var(--forest-dark);
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .gq-opt-btn.correct { background: #E3F5E7; border-color: #3D8051; color: #1F5731; }
+    .gq-opt-btn.wrong { background: #FDEAE4; border-color: #C94A32; color: #9E341D; }
+
+    /* === V36: Mini Top Background Sync Pill & Dual-Track Slot Bars === */
+    .mini-sync-pill-wrap {
+      display: flex;
+      justify-content: center;
+      padding: 6px 12px 0;
+    }
+    .mini-sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(74, 124, 89, 0.25);
+      background: #F4F9F5;
+      color: var(--forest-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(74, 124, 89, 0.06);
+      transition: background 0.16s ease, transform 0.12s ease;
+    }
+    .mini-sync-pill:hover {
+      background: #E6F3E9;
+      transform: translateY(-1px);
+    }
+    .mini-sync-pill.is-running {
+      background: #FFF6DC;
+      border-color: rgba(212, 155, 39, 0.35);
+      color: #7A5406;
+    }
+    .dual-slot-summary {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .dual-slot-pill {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #EEF6F0;
+      color: var(--forest-dark);
+      border: 1px solid rgba(74, 124, 89, 0.2);
+    }
+    .dual-slot-pill.track2 {
+      background: #FFF6E0;
+      color: #7A5406;
+      border-color: rgba(212, 155, 39, 0.28);
+    }
+    body.no-speech-rec .mic-btn,
+    body.no-speech-rec .chat-mic-btn {
+      display: none !important;
+    }
+
     /* V31: Writing history single-report selector & offline print PDF layout */
     #history-report-selector {
       width: 100%;
@@ -4343,6 +4548,11 @@
       </div>
     </div>
   </header>
+  <div class="mini-sync-pill-wrap">
+    <button type="button" class="mini-sync-pill" id="mini-daily-sync-pill" onclick="window.triggerManualLessonRegen()" title="點擊手動重新生成今日課程">
+      ✨ 今日課程已自動就緒
+    </button>
+  </div>
 
   <main class="container">
     <!-- V20 Minimalist Home Dashboard View -->
@@ -4684,7 +4894,6 @@
             <button type="button" class="btn-ghost" id="btn-toggle-writing-weakness" onclick="window.toggleWritingWeaknessPanel()" style="padding:6px 10px;font-size:0.75rem;font-weight:700;">📊 寫作弱點分析</button>
             <button type="button" class="btn-ghost" id="btn-open-writing-history" style="padding:6px 10px;font-size:0.75rem;">📚 歷史整合報告庫</button>
             <button type="button" class="btn-ghost" id="btn-mid-reroll" style="padding:6px 10px;font-size:0.75rem;">🔄 中途換題</button>
-            <button type="button" id="btn-grade-homework" onclick="window.gradeAllWritingDrafts()">📝 批改功課 0/3（需打開 VPN）</button>
           </div>
         </div>
 
@@ -4704,7 +4913,6 @@
           <div id="w-step1-list"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;">
             <button type="button" class="btn-primary" id="btn-w-check-step1">✨ 檢查並領取 10 粒糖</button>
-          <div class="vpn-hint-note">💡 需打開 VPN 才可由 AI 老師逐點批改（未開 VPN 亦可先暫存作答草稿）</div>
             <button type="button" class="btn-sun" id="btn-w-to-step2" style="display:none;">前往 Step 2 ➔</button>
           </div>
         </div>
@@ -4714,8 +4922,15 @@
           <div class="w-card">
             <div style="font-size:0.78rem;font-weight:700;color:var(--sky);">生活輕鬆小題目</div>
             <div style="font-size:0.98rem;font-weight:700;color:var(--forest-dark);" id="w-step2-prompt">...</div>
-            <div style="font-size:0.8rem;color:var(--ink-muted);">點擊下方今日生字可聽發音（用上 1～2 個即可，零壓力！）：</div>
+            <div class="w-guide-steps" id="w-step2-guide-steps">① 地點與交通 → ② 環境與感受 → ③ 美食或心情小結</div>
+            <div style="font-size:0.8rem;color:var(--ink-muted);">點擊推薦生字聽發音並查看詞性與搭配提示（用上 1～2 個即可）：</div>
             <div style="display:flex;flex-wrap:wrap;gap:7px;" id="w-step2-words"></div>
+            <div style="font-size:0.76rem;font-weight:700;color:var(--forest-dark);margin-top:4px;">連接詞小膠囊（點一下直接插入）：</div>
+            <div class="w-starter-row">
+              <button type="button" class="w-starter-pill" onclick="window.insertTextToInput('w-step2-input', 'Even though ')">Even though...</button>
+              <button type="button" class="w-starter-pill" onclick="window.insertTextToInput('w-step2-input', 'Because it is ')">Because it is...</button>
+              <button type="button" class="w-starter-pill" onclick="window.insertTextToInput('w-step2-input', 'First of all, ')">First of all,</button>
+            </div>
             <div class="w-input-row" style="margin-top:4px;">
               <textarea class="w-textarea" id="w-step2-input" placeholder="寫 1～2 句簡單生活英文短句..."></textarea>
               <button type="button" class="chat-mic-btn" data-wmic="w-step2-input" title="語音輸入">🎙️</button>
@@ -4726,7 +4941,6 @@
             <button type="button" class="btn-ghost" data-wstep="1">⬅ 回 Step 1</button>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" id="btn-w-check-step2">✨ 提交短句並領取 10 粒糖</button>
-          <div class="vpn-hint-note">💡 需打開 VPN 才可由 AI 老師逐點批改（未開 VPN 亦可先暫存作答草稿）</div>
               <button type="button" class="btn-sun" id="btn-w-to-step3" style="display:none;">前往 Step 3 ➔</button>
             </div>
           </div>
@@ -4738,34 +4952,35 @@
             <div style="font-size:0.8rem;font-weight:700;color:var(--forest-dark);">🧱 積木輔助區（剛才寫好或修正後的句子）</div>
             <div style="font-size:0.78rem;color:var(--ink-muted);" id="w-step3-guide-tip">📖 故事串連引導：先用 Step 1 交代場景同動作，再接住 Step 2 嘅細節，試下加入時間順序（<code>First / Then / After that</code>）、原因（<code>because</code>）同最後一句個人感受小結，把積木串成一篇有畫面嘅小故事！</div>
             <div class="w-block-list" id="w-step3-blocks"></div>
+            <button type="button" class="btn-insert-blocks" onclick="window.insertAllBlocksToStep3()">🪄 一鍵帶入積木句子到下方編輯區</button>
           </div>
 
           <div class="mood-grid">
             <button type="button" class="mood-card active" id="mood-card-A">
               <div class="mood-title">🍃 選項 A：輕鬆保底（10 粒糖）</div>
-              <div class="mood-desc">只寫 2～3 句超短句（目標約 15–25 字），把 Step 1 & 2 串起來就完成！</div>
+              <div class="mood-desc">寫 2～4 句自然短句（目標約 <strong>25–40 字</strong>），把 Step 1 & 2 積木串起來就完成！</div>
             </button>
             <button type="button" class="mood-card" id="mood-card-B">
               <div class="mood-title">🌟 選項 B：小小挑戰（20 粒糖）</div>
-              <div class="mood-desc">用簡單連接詞（<code>and</code>, <code>because</code>, <code>so</code>）寫 3～4 句超短日記（目標約 25–35 字）。</div>
+              <div class="mood-desc">用連接詞（<code>and</code>, <code>because</code>, <code>even though</code>）寫 3～5 句生活日記（目標約 <strong>40–60 字</strong>）。</div>
             </button>
           </div>
 
           <div class="w-card">
             <div class="w-input-row">
-              <textarea class="w-textarea" id="w-step3-input" style="min-height:110px;" placeholder="把上面的積木句子串起來寫在這裡..."></textarea>
+              <textarea class="w-textarea" id="w-step3-input" style="min-height:115px;" placeholder="把上面的積木句子串起來寫在這裡，或點上方魔法按鈕一鍵帶入..."></textarea>
               <button type="button" class="chat-mic-btn" data-wmic="w-step3-input" title="語音輸入">🎙️</button>
             </div>
             <div class="word-count-bar">
               <span id="w-step3-wc">目前 0 字</span>
-              <span id="w-step3-target">目標：15–25 字</span>
+              <span id="w-step3-target">目標：25–40 字</span>
             </div>
+            <div class="wc-progress-track"><div class="wc-progress-fill" id="w-step3-wc-fill"></div></div>
           </div>
 
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;margin-top:8px;">
             <button type="button" class="btn-ghost" data-wstep="2">⬅ 回 Step 2</button>
             <button type="button" class="btn-primary" id="btn-w-submit-step3">🎉 完成微寫作並查看整合報告</button>
-          <div class="vpn-hint-note">💡 需打開 VPN 才可由 AI 老師逐點批改（未開 VPN 亦可先暫存作答草稿）</div>
           </div>
         </div>
 
@@ -4778,7 +4993,6 @@
           </div>
         </div>
 
-        <div class="speech-unsup-note">（此瀏覽器環境不支援語音輸入，已自動隱藏麥克風按鈕，可直接使用鍵盤打字）</div>
       </div>
     </section>
 
@@ -4988,32 +5202,6 @@
     <div class="modal-card" style="max-width:520px;max-height:86vh;overflow-y:auto;text-align:center;" id="story-detail-body"></div>
   </div>
 
-
-  <!-- Daily First-Open VPN Sync Modal -->
-  <div class="overlay" id="vpn-sync-modal" role="dialog" aria-modal="true" aria-labelledby="vpn-sync-title" onclick="if(event.target === this) window.closeDailySyncModal();">
-    <div class="modal-card" style="max-width:480px;text-align:center;">
-      <div style="font-size:2rem;margin-bottom:4px;">🌿</div>
-      <h2 class="modal-title" id="vpn-sync-title" style="justify-content:center;margin-bottom:6px;">🌿 今日課程自動準備中</h2>
-      <p style="font-size:0.86rem;line-height:1.6;color:var(--ink-muted);margin:0 0 10px;">
-        請先開啟一次 VPN 連線，點擊下方按鈕自動生成今日所有單字自然多例句、8 時段挑戰題庫與兩輪作文題目。完成後即可關閉 VPN，全天輕鬆離線練習！
-      </p>
-      <div class="sync-bar-track"><div class="sync-bar-fill" id="sync-bar-fill"></div></div>
-      <div class="sync-stage-list">
-        <div class="sync-stage-item sync-step-row" data-step="1"><span>1/5 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="2"><span>2/5 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="3"><span>3/5 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="4"><span>4/5 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
-        <div class="sync-stage-item sync-step-row" data-step="5"><span>5/5 今日作文功課 AI 逐點批改（Step 1–3）</span><span class="sync-step-state">待機</span></div>
-      </div>
-      <div class="sync-live-banner" role="status" aria-live="polite"></div>
-      <div id="sync-error-box" style="display:none;font-size:0.8rem;font-weight:700;color:#8A2C22;background:#FBE9E5;border:1px solid #DF968B;border-radius:10px;padding:8px 10px;margin-bottom:10px;"></div>
-      <div class="modal-actions" style="justify-content:center;flex-wrap:wrap;gap:8px;">
-        <button type="button" class="btn-primary" id="btn-run-daily-sync" onclick="window.startUnifiedSync()">已開啟 VPN，立即統一更新全部素材 ✨</button>
-        <button type="button" class="btn-ghost" id="btn-skip-daily-sync" onclick="window.enterOfflineMode()">稍後再說（先用離線模式）</button>
-      </div>
-    </div>
-  </div>
-
   <!-- Floating Wooden Speech Control Bar -->
   <div class="wood-player" role="region" aria-label="英文朗讀控制列">
     <div class="player-group">
@@ -5053,7 +5241,7 @@
             <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;">
           </label>
           <button type="button" class="btn-ghost" id="btn-import-text" style="padding:6px 11px;font-size:0.78rem;">♻️ 從文字框還原</button>
-          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(false)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材（需打開 VPN）</button>
+          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(false)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
         </div>
         <div class="sync-live-banner" role="status" aria-live="polite"></div>
         <div class="sync-status-box" id="sync-status-box" aria-live="polite">
@@ -5959,7 +6147,7 @@
       async function callGemini(body, timeoutMs = 18000) {
         const savedApiKey = String(state.apiKey || "").trim();
         // If savedApiKey is empty, automatically use Vercel serverless proxy /api/gemini
-        const models = ["gemini-3.5-flash-lite", "gemini-2.0-flash", "gemini-1.5-flash"];
+        const models = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-1.5-flash"];
         const retryDelays = [1500, 3000, 5000];
         let lastErr = null;
 
@@ -6024,12 +6212,28 @@
         const pickedAdultScenario = ADULT_SCENARIOS[Math.floor(Math.random() * ADULT_SCENARIOS.length)];
         // Unified sync modal handles all loading UI
 
-        const avoidWords = state.learnedVocab.slice(-18).map(v => v.word).join(", ");
+        const excludeWords = state.learnedVocab.slice(-80).map(v => v.word).filter(Boolean).join(", ");
         const prompt = `
 You are a senior English educator creating a fun, healing daily English lesson (CEFR A2-B1, junior secondary level) in Traditional Chinese (Hong Kong friendly natural Traditional Chinese).
 Theme idea: "${pickedTheme}" (write in a charming BBC fun news / Studio Ghibli healing slice-of-life tone).
-Today's date: ${state.today}.
-Avoid repeating these recently learned words if possible: ${avoidWords || "none"}.
+Today's date (Asia/Hong_Kong): ${getTodayKey()}.
+Today's mandatory rotated Grammar Focus (every 2 days): ${getTodayGrammarRotation().name_zh} (${getTodayGrammarRotation().name_en}).
+IMPORTANT GRAMMAR RULES:
+- Both Sentence #1 & #2 MUST naturally include today's 6 new vocabulary words and strictly follow today's rotated Grammar Focus.
+- STRICTLY FORBID vague filler phrases like "呈現日常畫面" or "符合標準的 A2-B1 語法" in grammar explanations. Instead, directly state the exact verb conjugation rule (e.g. 3rd-person -s, irregular past tense, do/does/did + base verb) AND practical fixed collocation(s) (e.g. put A in B).
+- Include "tense_compare": transform Sentence #1 into present (habit), continuous (right now), and past (yesterday) with Chinese notes.
+- Include "mini_quiz": 2 short fill-in-the-blank MCQ items testing today's Grammar Focus with "q", "options" (3 items), "answer", and Traditional Chinese "reason".
+MANDATORY VOCABULARY SELECTION RULES:
+- Strictly EXCLUDE these recently learned words (last 80): ${excludeWords || "none"}.
+- Mandatory POS distribution across the 6 new words: EXACTLY 2 verbs (v.), 2 adjectives (adj.), and 2 nouns (n.).
+- For EACH vocab word, include:
+  - "collocation": 1 golden fixed collocation with Traditional Chinese meaning (e.g. "explore the city 探索城市")
+  - "memoryTip": 1 short, vivid Traditional Chinese memory tip / mnemonic
+  - "quizItems": 3 zero-hint MCQ items with NO Chinese hints or phonetics inside the question stem:
+    - type "A": context + POS fill-in-the-blank sentence ("________")
+    - type "B": simple English-English definition or life-scene clue ("________")
+    - type "C": synonym replacement (bold basic word) or fixed collocation blank
+    Each item includes "type", "stem", "zhTranslation", and "grammarHint".
 
 Return ONLY a valid JSON object matching this exact structure (no markdown code fences):
 {
@@ -6463,10 +6667,16 @@ Constraints:
         const mins = info.minsLeft % 60;
         const cdText = hrs > 0 ? `${hrs} 小時 ${mins} 分鐘` : `${mins} 分鐘`;
 
+        const c1Arr = Array.isArray((state.vocabSlotClaims || {})[info.slotDate]) ? state.vocabSlotClaims[info.slotDate] : [];
+        const c2Arr = Array.isArray((state.archiveVocabSlotClaims || {})[info.slotDate]) ? state.archiveVocabSlotClaims[info.slotDate] : [];
         if ($("vocab-slot-title")) {
-          $("vocab-slot-title").textContent = isArchive
-            ? `📚 累積挑戰 8 時段進度（已領 ${claimedSet.size} / 8 檔 · 每題+5🍬，6/6送1抽）`
-            : `⏰ ${info.slotDate} 8 時段領糖進度（已領 ${claimedSet.size} / 8 檔）`;
+          $("vocab-slot-title").innerHTML = `
+            <div class="dual-slot-summary">
+              <span class="dual-slot-pill">🌱 挑戰 1 今日新字時段：${c1Arr.length} / 8 檔</span>
+              <span class="dual-slot-pill track2">📚 挑戰 2 累積字庫時段：${c2Arr.length} / 8 檔</span>
+            </div>
+            <div style="font-size:0.78rem;color:var(--ink-muted);">兩軌獨立計數、互不佔用額度（目前檢視：${isArchive ? "挑戰 2 累積字庫" : "挑戰 1 今日新字"}）</div>
+          `;
         }
         if ($("vocab-slot-countdown")) {
           $("vocab-slot-countdown").textContent = `下個領糖整點 ${pad2(info.nextSlotHour)}:00（還有 ${cdText}）`;
@@ -7088,7 +7298,7 @@ Provide exactly 4 items.`
         box.classList.remove("is-done", "is-warn", "is-err");
 
         if (mode === "running") {
-          head.innerHTML = `<span class="sync-spinner"></span>${customHeadline || "正在連線生成今日素材，請保持 VPN 開啟..."}`;
+          head.innerHTML = `<span class="sync-spinner"></span>${customHeadline || "正在連線生成今日素材，請稍候..."}`;
           return;
         }
         if (mode === "done" || (mode === "" && st.allReady)) {
@@ -7102,7 +7312,7 @@ Provide exactly 4 items.`
         }
         if (mode === "warn") {
           box.classList.add("is-warn");
-          head.textContent = customHeadline || "⏳ 偵測到尚未連線至 AI 伺服器，請開啟 VPN（開啟後切回此畫面將自動開始同步...）";
+          head.textContent = customHeadline || "⏳ 偵測到尚未連線至 AI 伺服器，請連線網路（開啟後切回此畫面將自動開始同步...）";
         } else if (mode === "err") {
           box.classList.add("is-err");
           head.textContent = customHeadline || "⚠️ 同步中途失敗，請確認金鑰與 VPN 後重試";
@@ -7279,7 +7489,7 @@ Return ONLY valid JSON:
           syncLastFailedStep = 0;
           updateSettingsSyncButton();
           setLiveSyncBanner("success", "🎉 今日全部課程更新成功！正在自動進入主頁面...");
-          renderSettingsSyncBox("done", "🎉 今日 4 大學習素材已全部更新並儲存完畢！現在可關閉 VPN 囉！");
+          renderSettingsSyncBox("done", "🎉 今日 4 大學習素材已全部更新並儲存完畢！現在可離線使用 囉！");
           return true;
         }
 
@@ -7295,7 +7505,7 @@ Return ONLY valid JSON:
           cfgBtn.classList.add("sync-running");
           cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在統一更新（1/5 執行中...）`;
         }
-        renderSettingsSyncBox("running", "正在連線生成今日素材，請保持 VPN 開啟...");
+        renderSettingsSyncBox("running", "正在連線生成今日素材，請稍候...");
 
         // Show already-completed steps immediately (checkpoint resume)
         const stepStates = {
@@ -7403,9 +7613,9 @@ Return ONLY valid JSON:
             cfgBtn.textContent = "✅ 已同步 AI 素材";
           }
           setLiveSyncBanner("success", "🎉 今日全部課程更新成功！正在自動進入主頁面...");
-          renderSettingsSyncBox("done", "🎉 今日 4 大學習素材已全部更新並儲存完畢！現在可關閉 VPN 囉！");
+          renderSettingsSyncBox("done", "🎉 今日 4 大學習素材已全部更新並儲存完畢！現在可離線使用 囉！");
 
-          showToast("🎉 今日 4 大學習素材已全部就緒！現在可關閉 VPN 囉！", 4500);
+          showToast("🎉 今日 4 大學習素材已全部就緒！現在可離線使用 囉！", 4500);
           setTimeout(() => {
             if ($("vpn-sync-modal")) $("vpn-sync-modal").classList.remove("show");
           }, 900);
@@ -7416,11 +7626,11 @@ Return ONLY valid JSON:
           const isNet = isNetworkOrVpnError(rawMsg);
           const stepLabel = SYNC_STEP_LABELS[currentStep] || `第 ${currentStep} 步`;
           const friendlyMsg = isNet
-            ? `⏳ 偵測到尚未連線至 AI 伺服器（卡在 ${stepLabel}），請開啟 VPN（開啟後切回此畫面將自動開始同步...）`
+            ? `⏳ 偵測到尚未連線至 AI 伺服器（卡在 ${stepLabel}），請連線網路（開啟後切回此畫面將自動開始同步...）`
             : `⚠️ 同步卡在 ${stepLabel}：${rawMsg}（請確認 API Key 或 VPN 後再試，已完成的步驟會自動跳過）`;
 
           if (currentStep > 0) {
-            setSyncStageUI(currentStep, "fail", isNet ? "❌ 連線失敗，請檢查 VPN" : `❌ ${String(rawMsg).slice(0, 26)}`);
+            setSyncStageUI(currentStep, "fail", isNet ? "❌ 連線失敗，請檢查網路" : `❌ ${String(rawMsg).slice(0, 26)}`);
           }
           if (errBox && !autoTriggered) {
             errBox.style.display = "block";
@@ -7429,10 +7639,10 @@ Return ONLY valid JSON:
             errBox.style.display = "block";
             errBox.textContent = friendlyMsg;
           }
-          setLiveSyncBanner("error", `⚠️ 無法連接 AI 伺服器，請先開啟 VPN 連線後再按一次更新！（${rawMsg}）`);
+          setLiveSyncBanner("error", `⚠️ 無法連接 AI 伺服器，請先連線網路 連線後再按一次更新！（${rawMsg}）`);
           renderSettingsSyncBox(isNet ? "warn" : "err", friendlyMsg);
 
-          if (btn) { btn.disabled = false; btn.textContent = "已開啟 VPN，立即統一更新全部素材 ✨"; }
+          if (btn) { btn.disabled = false; btn.textContent = "立即更新今日課程 ✨"; }
           if (cfgBtn) {
             cfgBtn.disabled = false;
             cfgBtn.classList.remove("sync-done", "sync-running");
@@ -7540,7 +7750,7 @@ Return ONLY valid JSON:
           cfgBtn.classList.add("sync-running");
           cfgBtn.innerHTML = `<span class="sync-spinner"></span>⏳ 正在連接 AI 伺服器，更新中...`;
         }
-        setLiveSyncBanner("checking", "📡 正在檢查 VPN 連線並準備更新今日課程，請稍候...");
+        setLiveSyncBanner("checking", "📡 正在檢查網路 連線並準備更新今日課程，請稍候...");
         const alreadyAllReady = fromSettings ? getDailyReadinessStatus().allReady : false;
         return await runMasterSync(alreadyAllReady, { fromSettings: !!fromSettings });
       };
@@ -8196,8 +8406,8 @@ Return ONLY valid JSON:
         const isFirst = storyIndex === 0;
         const tag = isFirst ? "☕ 短文 1：日常生活 · CEFR A2–B1" : "🌿 短文 2：深度視野 · CEFR B1+–B2";
         const levelPrompt = isFirst
-          ? `Write ONE warm, relaxed CEFR A2-B1 everyday slice-of-life story (110-140 English words, 6-7 sentences) using common conversational phrasing. Theme: weekend market, corner café, home cooking, or catching up with friends.`
-          : `Write ONE fluent, thoughtful CEFR B1+-B2 adult-interest short article (130-160 English words, 6-8 sentences). Choose ONE random theme from: cultural travel tidbit, fascinating mini-history, recent world/eco trend, or everyday tech insight. Use natural, idiomatic phrasing with depth, but STRICTLY NO obscure/rare academic jargon.`;
+          ? `Write ONE warm, relaxed CEFR A2 junior-secondary slice-of-life story (80-110 English words, 8-12 words per sentence) using simple sentences and basic connectors (and, but, because, so). Theme: family, school, or neighborhood walk.`
+          : `Write ONE fluent, fascinating CEFR B1+-B2 short article (140-180 English words, 6-8 sentences). STRICTLY NO mundane everyday chores! Randomly pick ONE special theme from: (1) 自然與動物冷知識, (2) 世界文化與奇特節慶, (3) 未來科技與環保奇想, (4) 生活中的趣味心理學, (5) 歷史上的意外發明, or (6) 地球奇觀與氣象奧秘. Deliberately use relative clauses (which/who/that), participle clauses, and high-level transitions (Although, Despite, However, Instead of).`;
         const data = await callGemini({
           contents: [{
             role: "user",
@@ -9233,6 +9443,7 @@ Return ONLY valid JSON:
                   ${item.resolved ? "✅ 已解除警告" : `累計錯 ${item.totalErrors} 次 · 特訓 ${streak}/2`}
                 </span>
               </div>
+              ${entry.memoryTip ? `<div style="font-size:0.79rem;color:#35503C;background:#F2F8F3;border-radius:8px;padding:5px 9px;margin-bottom:5px;">💡 記憶口訣：${escapeHtml(entry.memoryTip)}</div>` : ""}
               <div class="error-confused-box">
                 <div style="font-weight:700;color:#7A5406;margin-bottom:3px;">你過去最常把它跟這些字搞混：</div>
                 ${confusedList.length
@@ -9343,22 +9554,24 @@ Return ONLY valid JSON:
             return { ...full, word: full.word || item.word, sourceType: "drill" };
           });
         } else if (isArchiveMode) {
+          // Challenge 2: All accumulated learned words, weighted toward vocab_error_stats & weakVocab
+          const errStats = state.vocabErrorStats || {};
           const archPool = [];
           const seenArch = new Set();
           [...(state.learnedVocab || []), ...todayWords, ...(DEFAULT_LESSON.vocab || [])].forEach(v => {
             const lw = String(v?.word || "").trim().toLowerCase();
             if (!lw || seenArch.has(lw)) return;
             seenArch.add(lw);
-            archPool.push({ ...v, sourceType: weakSet.has(lw) ? "weak" : "review" });
+            const errCnt = Number(errStats[lw]?.totalErrors || errStats[lw]?.count || 0);
+            const isWeak = weakSet.has(lw) || errCnt > 0;
+            const weight = isWeak ? 3 : 1;
+            archPool.push({ item: { ...v, sourceType: isWeak ? "weak" : "review" }, score: Math.random() * weight });
           });
-          selected = shuffle(archPool.slice(0, Math.max(6, state.learnedVocab.length))).slice(0, 6);
+          selected = archPool.sort((a, b) => b.score - a.score).slice(0, 6).map(x => x.item);
         } else {
-          pickedWeak = shuffle(weakOldCandidates).slice(0, 2);
-          pickedGeneralOld = shuffle(generalOldCandidates).slice(0, 2 - pickedWeak.length);
-          const pickedReview = [...pickedWeak, ...pickedGeneralOld];
-          const needNewCount = 6 - pickedReview.length;
-          pickedNew = shuffle(todayWords).slice(0, Math.min(needNewCount, todayWords.length));
-          selected = shuffle([...pickedNew, ...pickedReview]);
+          // Challenge 1: 100% strictly today's 6 new words (1 word = 1 question)
+          pickedNew = shuffle(todayWords).slice(0, 6);
+          selected = pickedNew;
         }
 
         const allOptionPool = [
@@ -9634,13 +9847,94 @@ Return ONLY valid JSON:
         }).join("");
       }
 
+      // === V35: Multi-Tense 2-Day Rotation Cycle (Asia/Hong_Kong) ===
+      const GRAMMAR_ROTATION_CYCLE = [
+        { key: "simple_present", name_zh: "現在簡單式", name_en: "Simple Present Tense", tip: "留意第三人稱單數 he/she/it 動詞要加 -s/-es，疑問/否定用 do/does 後動詞恢復原形。" },
+        { key: "simple_past", name_zh: "過去簡單式", name_en: "Simple Past Tense", tip: "敘述過去已結束的事件，規則動詞加 -ed，不規則動詞要特別記憶；did/didn't 後動詞恢復原形。" },
+        { key: "present_continuous", name_zh: "現在進行式", name_en: "Present Continuous Tense", tip: "表示此刻正在發生的動作：am / is / are + V-ing，常搭配 now / right now / look!" },
+        { key: "future_will_going", name_zh: "未來式（will / be going to）", name_en: "Future Forms (will / be going to)", tip: "臨時決定或預測用 will + 原形動詞；事先計畫好的安排用 be going to + 原形動詞。" },
+        { key: "present_perfect", name_zh: "現在完成式基礎", name_en: "Present Perfect Tense", tip: "have / has + 過去分詞 (p.p.)，表達經驗或從過去持續至今的狀態，常搭配 already / ever / since / for。" },
+        { key: "comparatives", name_zh: "比較級與最高級", name_en: "Comparatives & Superlatives", tip: "短音節形容詞加 -er / the -est，長音節用 more / the most；比較兩者別忘了加 than。" },
+        { key: "freq_preps", name_zh: "頻率副詞與介系詞", name_en: "Adverbs of Frequency & Prepositions", tip: "頻率副詞（always / usually / often）放在 be 動詞後、一般動詞前；時間用 at（時刻）/ on（日期）/ in（月年）。" }
+      ];
+
+      function getTodayGrammarRotation() {
+        const hkDate = getTodayKey(); // YYYY-MM-DD in Asia/Hong_Kong
+        const [y, m, d] = hkDate.split("-").map(Number);
+        const daySerial = Math.floor(Date.UTC(y || 2026, (m || 1) - 1, d || 1) / 86400000);
+        const idx = Math.abs(Math.floor(daySerial / 2)) % GRAMMAR_ROTATION_CYCLE.length;
+        return GRAMMAR_ROTATION_CYCLE[idx];
+      }
+      window.getTodayGrammarRotation = getTodayGrammarRotation;
+
+      function getMarkerPositionTip(markerStr) {
+        const m = String(markerStr || "").toLowerCase();
+        if (/^(yesterday|last |tomorrow|this morning|on |in |at )/.test(m)) return "常放句尾，也可放句首加逗號強調時間。";
+        if (/^(always|usually|often|sometimes|never|rarely)/.test(m)) return "常放 be 動詞後、一般動詞前（sometimes 也可放句首）。";
+        if (/right now|now|at the moment/.test(m)) return "通常放在句尾，強調此刻正在進行。";
+        return "可依語氣放在句尾（最自然）或句首強調。";
+      }
+
+      function buildGrammarMiniQuiz(tf, items) {
+        const key = tf?.key || getTodayGrammarRotation().key;
+        if (Array.isArray(tf?.mini_quiz) && tf.mini_quiz.length >= 2) return tf.mini_quiz.slice(0, 2);
+        const s1 = String(items?.[0]?.sentence || "").replace(/\*\*/g, "");
+        if (key === "simple_past") {
+          return [
+            { q: "Yesterday, we ________ a cozy café near the harbor.", options: ["visit", "visited", "visiting"], answer: "visited", reason: "句首有過去時間詞 yesterday，因此動詞要用過去簡單式 visited。" },
+            { q: "Did she ________ the soup before dinner?", options: ["taste", "tasted", "tastes"], answer: "taste", reason: "疑問句已有過去助動詞 Did，後面的動詞必須恢復原形 taste。" }
+          ];
+        }
+        if (key === "present_continuous") {
+          return [
+            { q: "Look! The streetlamp ________ automatically right now.", options: ["dims", "is dimming", "dimmed"], answer: "is dimming", reason: "句中有 Look! 與 right now，表示此刻正在發生，要用 be + V-ing。" },
+            { q: "My friends ________ dinner together at the moment.", options: ["are having", "have", "had"], answer: "are having", reason: "主詞 my friends 是複數，搭配 at the moment 要用 are having。" }
+          ];
+        }
+        return [
+          { q: "She always ________ a peaceful walk by the sea after work.", options: ["take", "takes", "taking"], answer: "takes", reason: "主詞 she 是第三人稱單數且有頻率副詞 always（習慣），動詞要加 -s。" },
+          { q: "He doesn't ________ coffee late at night.", options: ["drink", "drinks", "drank"], answer: "drink", reason: "否定句出現助動詞 doesn't 後，後面的主要動詞必須恢復原形 drink。" }
+        ];
+      }
+
+      window.answerGrammarMiniQuiz = function(qIdx, chosen, btn) {
+        const wrap = btn?.closest(".gq-item");
+        if (!wrap || wrap.getAttribute("data-done") === "1") return;
+        const quizData = window._activeGrammarMiniQuiz || [];
+        const qObj = quizData[qIdx];
+        if (!qObj) return;
+        wrap.setAttribute("data-done", "1");
+        const isOk = chosen === qObj.answer;
+        wrap.querySelectorAll(".gq-opt-btn").forEach(b => {
+          b.disabled = true;
+          if (b.textContent.trim() === qObj.answer) b.classList.add("correct");
+          else if (b === btn && !isOk) b.classList.add("wrong");
+        });
+        const fb = wrap.querySelector(".gq-fb");
+        if (fb) {
+          fb.style.display = "block";
+          fb.innerHTML = isOk
+            ? `<span style="color:#1F5731;font-weight:700;">✅ 答對了！</span> ${escapeHtml(qObj.reason)}`
+            : `<span style="color:#9E341D;font-weight:700;">❌ 正確答案是 <strong>${escapeHtml(qObj.answer)}</strong>。</span> ${escapeHtml(qObj.reason)}`;
+        }
+        const rk = `grammar_quiz_${getTodayKey()}_${qIdx}`;
+        if (isOk && !state.dailyRewards[rk]) {
+          state.dailyRewards[rk] = true;
+          saveDailyRewards();
+          if (typeof awardCandies === "function") awardCandies(2, `完成文法即時變形小測驗第 ${qIdx + 1} 題！`);
+        }
+      };
+
       // Render System 2A (Main Core Sentences) & 2B (Linked 2-Section Deep Grammar Page)
       function renderGrammar() {
         const items = (state.lesson.grammar || []).slice(0, 2);
-        const tf = state.lesson.tense_focus || DEFAULT_LESSON.tense_focus;
-        const focusLabel = `${tf.name_zh || "核心時態"} ${tf.name_en || ""}`.trim();
+        const rot = getTodayGrammarRotation();
+        const tf = (state.lesson.tense_focus && state.lesson.tense_focus.name_zh && state.lessonIsAI)
+          ? state.lesson.tense_focus
+          : { ...DEFAULT_LESSON.tense_focus, ...rot };
+        const focusLabel = `${tf.name_zh || rot.name_zh}（${tf.name_en || rot.name_en}）`.trim();
         $("tense-focus-label").textContent = `今日文法焦點：${focusLabel}`;
-        $("deep-grammar-title").textContent = `📚 文法講解：${tf.name_zh || "今日主題時態"}`;
+        $("deep-grammar-title").textContent = `📚 文法講解：${focusLabel}`;
 
         const coreBox = $("core-sentences-list");
         const deepBox = $("grammar-deep-list");
@@ -9741,6 +10035,54 @@ Return ONLY valid JSON:
         `;
         deepBox.appendChild(grid);
 
+        // V35: ⏳ 同句三時態對照卡 (Sentence #1 time-travel comparison)
+        const s1Raw = String(items?.[0]?.sentence || "We walk by the peaceful sea every weekend.").replace(/\*\*/g, "");
+        const tc = (tf.tense_compare && typeof tf.tense_compare === "object") ? tf.tense_compare : {
+          present: { en: s1Raw, zh: items?.[0]?.zh || "描述日常習慣與規律。" },
+          continuous: { en: `Right now, we are practicing: "${s1Raw}"`, zh: "強調此刻正在發生的動作（be + V-ing）。" },
+          past: { en: `Yesterday, ${s1Raw.charAt(0).toLowerCase() + s1Raw.slice(1)}`, zh: "加上 yesterday 描述昨天已發生的事件（動詞改過去式）。" }
+        };
+        const compareCard = document.createElement("div");
+        compareCard.className = "tense-compare-card";
+        compareCard.innerHTML = `
+          <div class="guide-card-title" style="margin-bottom:4px;">⏳ 同句三時態對照卡（Sentence #1 時間穿越變形）</div>
+          <div class="tense-compare-row">
+            <span class="tense-compare-tag">🔁 現在簡單式（習慣）</span>
+            <span class="tense-compare-en">${escapeHtml(tc.present?.en || s1Raw)}</span>
+            <span class="tense-compare-zh">${escapeHtml(tc.present?.zh || "")}</span>
+          </div>
+          <div class="tense-compare-row">
+            <span class="tense-compare-tag">⏱ 現在進行式（此刻）</span>
+            <span class="tense-compare-en">${escapeHtml(tc.continuous?.en || "")}</span>
+            <span class="tense-compare-zh">${escapeHtml(tc.continuous?.zh || "")}</span>
+          </div>
+          <div class="tense-compare-row">
+            <span class="tense-compare-tag">🕰 過去簡單式（昨天）</span>
+            <span class="tense-compare-en">${escapeHtml(tc.past?.en || "")}</span>
+            <span class="tense-compare-zh">${escapeHtml(tc.past?.zh || "")}</span>
+          </div>
+        `;
+        deepBox.appendChild(compareCard);
+
+        // V35: ⚡ 2 題即時變形小測驗
+        const gqList = buildGrammarMiniQuiz(tf, items);
+        window._activeGrammarMiniQuiz = gqList;
+        const quizCard = document.createElement("div");
+        quizCard.className = "grammar-quiz-card";
+        quizCard.innerHTML = `
+          <div class="guide-card-title" style="margin-bottom:4px;">⚡ 2 題即時變形小測驗（每題答對 +2 顆糖，每日一次）</div>
+          ${gqList.map((gq, qi) => `
+            <div class="gq-item">
+              <div style="font-size:0.9rem;font-weight:700;color:var(--forest-dark);margin-bottom:6px;">${qi + 1}. ${escapeHtml(gq.q)}</div>
+              <div style="display:flex;flex-wrap:wrap;gap:7px;">
+                ${(gq.options || []).map(opt => `<button type="button" class="gq-opt-btn" onclick="window.answerGrammarMiniQuiz(${qi}, '${escapeHtml(opt).replace(/'/g, "&#39;")}', this)">${escapeHtml(opt)}</button>`).join("")}
+              </div>
+              <div class="gq-fb" style="display:none;margin-top:6px;font-size:0.8rem;line-height:1.5;"></div>
+            </div>
+          `).join("")}
+        `;
+        deepBox.appendChild(quizCard);
+
         [coreBox, deepBox].forEach(box => {
           box.querySelectorAll("[data-speak]").forEach(btn => {
             btn.addEventListener("click", () => speakText(btn.getAttribute("data-speak")));
@@ -9819,6 +10161,7 @@ Return ONLY valid JSON:
             </div>
             <div class="marker-ex-zh">${escapeHtml(ex.translation || "")}</div>
             <div class="marker-ex-review">💡 ${escapeHtml(ex.quick_review || "")}</div>
+            <div class="marker-pos-tip">📍 位置提醒：${escapeHtml(ex.position_tip || getMarkerPositionTip(selected?.marker))}</div>
           </div>
         `).join("");
 
@@ -10446,7 +10789,7 @@ Return ONLY valid JSON:
 
 
 
-      const OFFLINE_DRAFT_MSG = "💾 已暫存你的作答草稿！稍後開啟 VPN 點擊頂部「📝 批改功課 0/3」即可由 AI 老師逐點詳細批改。";
+      const OFFLINE_DRAFT_MSG = "💾 已暫存作答草稿！點擊「✨ 批改全部草稿」即可透過雲端通道取得 AI 老師逐點批改。";
 
       function getWritingGradedCount() {
         const w = state.writing;
@@ -10462,7 +10805,7 @@ Return ONLY valid JSON:
         if (!btn) return;
         const cnt = getWritingGradedCount();
         btn.classList.toggle("graded-all", cnt >= 3);
-        btn.textContent = cnt >= 3 ? "✅ 批改完成 3/3" : `📝 批改功課 ${cnt}/3（需打開 VPN）`;
+        btn.textContent = cnt >= 3 ? "✅ 批改完成 3/3" : `✨ 批改全部草稿 ${cnt}/3`;
       }
 
       const ESSAY_ERROR_CATEGORIES = [
@@ -10995,7 +11338,7 @@ Return ONLY valid JSON:
         // Routes automatically through /api/gemini when custom API key is empty
         const btn = $("btn-grade-homework");
         if (btn) { btn.disabled = true; btn.textContent = "⏳ 連線 AI 進行中..."; }
-        showGlobalAiBanner("running", "⏳ 正在連線 AI 進行中...（若長時間無回應，請確認是否已開啟 VPN）");
+        showGlobalAiBanner("running", "⏳ AI 老師正在透過雲端通道批改中，請稍候...");
         try {
           if (w.step1?.[0]?.userText && w.step1?.[1]?.userText && !w.step1.every(q => q.aiGraded)) {
             await checkWritingStep1();
@@ -11012,12 +11355,12 @@ Return ONLY valid JSON:
           updateHeaderSyncPill();
           renderWritingStation();
           if (btn) { btn.textContent = "✅ 已完成！"; }
-          showGlobalAiBanner("success", "✅ 已完成！AI 生成與批改結果已儲存（現在可關閉 VPN 離線使用）", 4000);
+          showGlobalAiBanner("success", "✅ 批改完成！結果與弱點統計已自動儲存。", 4000);
           showToast("🎉 AI 老師逐點批改完成！快去第 4 頁查看整合報告！");
         } catch (err) {
-          if (btn) { btn.textContent = "❌ 失敗（請開 VPN 重試）"; }
-          showGlobalAiBanner("error", "❌ 連線失敗：無法連上 Google AI，請先打開 VPN 連線後再試一次！", 5000);
-          showToast("❌ 無法連上 Google AI，請先打開 VPN 後重試！", 4200);
+          if (btn) { btn.textContent = "❌ 連線失敗（點擊重試）"; }
+          showGlobalAiBanner("error", "❌ 暫時無法連線至 /api/gemini，請確認 Vercel 環境變數設定或稍後重試。", 5000);
+          showToast("❌ 暫時無法連線至 AI 服務，請稍後重試！", 4200);
         } finally {
           if (btn) btn.disabled = false;
           updateWritingGradeButton();
@@ -11133,7 +11476,7 @@ Return ONLY valid JSON:
         state.writingStep = 1;
         saveWritingState();
         setWritingStep(1);
-        showToast("✅ 已離線切換全新連貫故事題組（免開 VPN）");
+        showToast("✅ 已離線切換全新連貫故事題組（離線模式）");
       }
       window.buildOfflineStoryTopic = buildOfflineStoryTopic;
       window.applyNextOfflineOrPooledTopic = applyNextOfflineOrPooledTopic;
@@ -11263,10 +11606,26 @@ Return ONLY valid JSON:
               </button>
               <span style="font-size:0.74rem;font-weight:700;color:var(--forest);">+5 粒糖</span>
             </div>
-            <div class="w-example">例句：<strong>${escapeHtml(q.example)}</strong><br><span style="color:var(--ink-muted);font-size:0.8rem;">💡 ${escapeHtml(q.hint_yue)}</span></div>
+            <div class="w-example">
+              例句：<strong>${escapeHtml(q.example)}</strong>
+              ${q.example_zh ? `<div style="color:#3D5242;font-size:0.8rem;margin-top:3px;">📖 中譯：${escapeHtml(q.example_zh)}</div>` : ""}
+              <div class="w-formula-line">🧩 句型公式：${escapeHtml(q.formula || `[主詞] + ... + ${q.word} + [時間/條件]`)}</div>
+              <span style="color:var(--ink-muted);font-size:0.78rem;display:inline-block;margin-top:3px;">💡 ${escapeHtml(q.hint_yue)}</span>
+            </div>
+            <div style="font-size:0.74rem;font-weight:700;color:var(--forest-dark);margin-top:4px;">起手式提示（點一下直接填入）：</div>
+            <div class="w-starter-row">
+              ${(window.getStep1Starters ? window.getStep1Starters(q) : [`I like to use ${q.word} `, `Today, ${q.word} `]).map(st =>
+                `<button type="button" class="w-starter-pill" onclick="window.insertTextToInput('w-s1-input-${idx}', ${JSON.stringify(st).replace(/"/g, '&quot;')})">${escapeHtml(st)}...</button>`
+              ).join("")}
+            </div>
             <div class="w-input-row">
               <textarea class="w-textarea" id="w-s1-input-${idx}" placeholder="照樣寫一句簡單英文句子...">${escapeHtml(q.userText || "")}</textarea>
               <button type="button" class="chat-mic-btn" data-wmic="w-s1-input-${idx}" title="語音輸入">🎙️</button>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-top:6px;">
+              <button type="button" class="apply-writing-btn" id="btn-w-s1-single-${idx}" onclick="window.checkSingleStep1(${idx})">
+                ${q.aiGraded ? "✅ 本題已即時檢討（+5 粒糖）" : "✨ 提交這句並即時檢討"}
+              </button>
             </div>
             ${renderGoldenWritingFeedbackHtml(q)}
           </div>
@@ -11286,9 +11645,15 @@ Return ONLY valid JSON:
 
         // Render Step 2
         $("w-step2-prompt").textContent = w.step2.prompt;
-        $("w-step2-words").innerHTML = (w.step2.words || []).map(v =>
-          `<button type="button" class="w-word-chip" data-wspeak="${escapeHtml(v.word)}">${escapeHtml(v.word)}（${escapeHtml(v.meaning)}）🔊</button>`
-        ).join("");
+        $("w-step2-words").innerHTML = (w.step2.words || []).map(v => {
+          const entry = (typeof findVocabEntry === "function") ? findVocabEntry(v.word) : {};
+          const posLbl = entry.pos || v.pos || "詞彙";
+          const collocHint = v.collocation || `${v.word} + 情境詞`;
+          return `<button type="button" class="w-word-chip" style="text-align:left;" data-wspeak="${escapeHtml(v.word)}">
+            <span><strong>${escapeHtml(v.word)}</strong> <small style="opacity:.8;">(${escapeHtml(posLbl)})</small>（${escapeHtml(v.meaning)}）🔊</span>
+            <span class="w-word-chip-meta">搭配：${escapeHtml(collocHint)}</span>
+          </button>`;
+        }).join("");
         if ($("w-step2-input").value !== (w.step2.userText || "")) {
           $("w-step2-input").value = w.step2.userText || "";
         }
@@ -11331,8 +11696,11 @@ Return ONLY valid JSON:
           $("w-step3-input").value = w.step3.userText || "";
         }
         const wc = countEnglishWords($("w-step3-input").value);
+        const wcMax = isB ? 60 : 40;
         $("w-step3-wc").textContent = `目前 ${wc} 字`;
-        $("w-step3-target").textContent = isB ? "目標：25–35 字（可用 and / because / so）" : "目標：15–25 字（2～3 句短句）";
+        $("w-step3-target").textContent = isB ? "目標：40–60 字（可用 and / because / even though）" : "目標：25–40 字（2～4 句自然短句）";
+        const wcFill = $("w-step3-wc-fill");
+        if (wcFill) wcFill.style.width = `${Math.min(100, Math.round((wc / wcMax) * 100))}%`;
         const _s3GradedOrRew = !!(w.step3Graded || w.step3Rewarded || isStep3AiGraded(w) || (rNow === 1 ? (state.dailyRewards.wR1_step3 || 0) > 0 : rNow === 2 ? (state.dailyRewards.wR2_step3 || 0) > 0 : false));
         const _s3Btn = $("btn-w-submit-step3");
         if (_s3Btn) {
@@ -11460,6 +11828,111 @@ Return ONLY valid JSON:
         });
       }
 
+      window.getStep1Starters = function(q) {
+        const w = String(q?.word || "this").trim();
+        const ex = String(q?.example || "").trim();
+        const firstTwo = ex.split(/\s+/).slice(0, 3).join(" ").replace(/[.,!?]+$/, "");
+        const list = [];
+        if (firstTwo && firstTwo.length >= 4) list.push(firstTwo + " ");
+        list.push(`I find it ${w} when `);
+        if (list.length < 2) list.push(`Today, we ${w} `);
+        return list.slice(0, 2);
+      };
+
+      window.insertTextToInput = function(inputId, snippet) {
+        const el = $(inputId);
+        if (!el) return;
+        const cur = el.value || "";
+        const needSpace = cur.trim().length > 0 && !cur.endsWith(" ") && !cur.endsWith("\n");
+        el.value = cur + (needSpace ? " " : "") + snippet;
+        el.focus();
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+      };
+
+      window.insertAllBlocksToStep3 = function() {
+        const w = state.writing;
+        const el = $("w-step3-input");
+        if (!w || !el) return;
+        const blocks = [
+          w.step1?.[0]?.correctedSentence || w.step1?.[0]?.corrected || w.step1?.[0]?.userText,
+          w.step1?.[1]?.correctedSentence || w.step1?.[1]?.corrected || w.step1?.[1]?.userText,
+          w.step2?.correctedSentence || w.step2?.corrected || w.step2?.userText
+        ].filter(Boolean);
+        if (!blocks.length) {
+          showToast("先完成 Step 1 或 Step 2，就可以一鍵帶入積木句子囉！");
+          return;
+        }
+        el.value = blocks.join(" ");
+        w.step3.userText = el.value;
+        el.focus();
+        el.dispatchEvent(new Event("input", { bubbles: true }));
+        saveWritingState();
+        showToast("🪄 已一鍵帶入積木句子，試著加上連接詞串成順暢短文吧！");
+      };
+
+      window.checkSingleStep1 = async function(idx) {
+        const w = ensureWritingRoundsStructure(state.writing);
+        const q = w.step1?.[idx];
+        if (!q) return;
+        const val = ($("w-s1-input-" + idx)?.value || "").trim();
+        if (!val) {
+          showToast(`請先填寫第 ${idx + 1} 題造句喔！`);
+          return;
+        }
+        q.userText = val;
+        const btn = $("btn-w-s1-single-" + idx);
+        if (btn) { btn.disabled = true; btn.innerHTML = `<span class="sync-spinner"></span> 檢討中...`; }
+        try {
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `You are a warm Hong Kong English teacher checking ONE beginner CEFR A2-B1 sentence for target word "${q.word}". Return ONLY valid JSON:
+{
+  "praise": "一句鼓勵的繁體中文總評（寫得好的地方）",
+  "errorPoints": [{"issue": "原句錯誤片段", "category": "時態／動詞變化 | 詞性／搭配錯誤 | 中式英文直譯 | 介系詞／冠詞遺漏 | 句型與連接詞單調", "reason": "繁體中文白話原因", "fix": "正確改法"}],
+  "correctedSentence": "文法 100% 正確的自然英文句子",
+  "correctedZh": "繁體中文翻譯",
+  "upgradedSentence": "更道地的母語者升級寫法",
+  "upgradedZh": "繁體中文翻譯"
+}
+If ZERO errors, set "errorPoints": [].
+Student sentence: "${val}"`
+              }]
+            }],
+            generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
+          });
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const it = safeParseJSON(raw);
+          q.praise = it.praise || "寫得很好，繼續加油！";
+          q.feedback = q.praise;
+          q.errorPoints = Array.isArray(it.errorPoints) ? it.errorPoints.slice(0, 4) : [];
+          if (typeof recordEssayErrors === "function" && q.errorPoints.length) {
+            recordEssayErrors(q.errorPoints, false);
+          }
+          q.correctedSentence = it.correctedSentence || val;
+          q.corrected = q.correctedSentence;
+          q.correctedZh = it.correctedZh || "";
+          q.upgradedSentence = it.upgradedSentence || "";
+          q.upgradedZh = it.upgradedZh || "";
+          q.aiGraded = true;
+          q.isDraft = false;
+          q.done = true;
+          const rk = `wR${w.round || 1}_s1_single_${idx}`;
+          if ((w.round || 1) <= 2 && !state.dailyRewards[rk]) {
+            state.dailyRewards[rk] = true;
+            saveDailyRewards();
+            if (typeof awardCandies === "function") awardCandies(5, `完成 Step 1 第 ${idx + 1} 題即時檢討！`);
+          }
+          saveWritingState();
+          renderWritingStation();
+        } catch (err) {
+          showToast("❌ 暫時無法連線批改，請稍後再試。");
+        } finally {
+          if (btn) btn.disabled = false;
+        }
+      };
+
       async function checkStep1() {
         const w = ensureWritingRoundsStructure(state.writing);
         const _r1Lock = w.round || 1;
@@ -11476,18 +11949,17 @@ Return ONLY valid JSON:
         }
         const btn = $("btn-w-check-step1");
         btn.disabled = true;
-        btn.textContent = "檢查中...";
+        btn.innerHTML = `<span class="sync-spinner"></span> AI 老師批改中...`;
         try {
-          if (state.apiKey) {
-            const data = await callGemini({
-              contents: [{
-                role: "user",
-                parts: [{
-                  text: `You are a warm Hong Kong English teacher checking 2 beginner CEFR A2-B1 sentences. Use friendly Cantonese / Traditional Chinese plain explanations (junior-secondary friendly, NO stiff jargon). Return ONLY valid JSON with the Golden 4-part format for each sentence:
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `You are a warm Hong Kong English teacher checking 2 beginner CEFR A2-B1 sentences. Use friendly Traditional Chinese plain explanations. Return ONLY valid JSON:
 {"items": [
   {
     "praise": "一句輕鬆鼓勵的親切總評",
-    "errorPoints": [{"issue": "原句寫錯的片段", "reason": "白話規則原因（為什麼錯、正確規則是什麼）", "fix": "正確改法"}],
+    "errorPoints": [{"issue": "原句寫錯的片段", "category": "時態／動詞變化 | 詞性／搭配錯誤 | 中式英文直譯 | 介系詞／冠詞遺漏 | 句型與連接詞單調", "reason": "白話規則原因", "fix": "正確改法"}],
     "correctedSentence": "最貼近原意、文法 100% 正確的自然英文句子",
     "correctedZh": "繁體中文翻譯",
     "upgradedSentence": "母語人士日常更生動自然的加分進階句（約10-18字）",
@@ -11498,36 +11970,29 @@ Return ONLY valid JSON:
 If a sentence has ZERO grammar/spelling/punctuation errors, set "errorPoints": [].
 1. Target word "${w.step1[0].word}": "${w.step1[0].userText}"
 2. Target word "${w.step1[1].word}": "${w.step1[1].userText}"`
-                }]
-              }],
-              generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
-            });
-            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-            const parsed = safeParseJSON(raw);
-            (parsed.items || []).slice(0, 2).forEach((it, idx) => {
-              w.step1[idx].praise = it.praise || it.feedback || "寫得唔錯！繼續加油！";
-              w.step1[idx].feedback = w.step1[idx].praise;
-              w.step1[idx].errorPoints = Array.isArray(it.errorPoints) ? it.errorPoints.slice(0, 4) : [];
-              w.step1[idx].correctedSentence = it.correctedSentence || it.corrected || w.step1[idx].userText;
-              w.step1[idx].corrected = w.step1[idx].correctedSentence;
-              w.step1[idx].correctedZh = it.correctedZh || "";
-              w.step1[idx].upgradedSentence = it.upgradedSentence || "";
-              w.step1[idx].upgradedZh = it.upgradedZh || "";
-              w.step1[idx].aiGraded = true;
-              w.step1[idx].isDraft = false;
-              w.step1[idx].done = true;
-            });
-          } else {
-            w.step1.forEach(q => {
-              q.isDraft = true;
-              q.aiGraded = false;
-              q.corrected = "";
-              q.correctedSentence = "";
-              q.feedback = "";
-              q.praise = "";
-              q.done = true;
-            });
-          }
+              }]
+            }],
+            generationConfig: { temperature: 0.4, responseMimeType: "application/json" }
+          });
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = safeParseJSON(raw);
+          (parsed.items || []).slice(0, 2).forEach((it, idx) => {
+            w.step1[idx].praise = it.praise || it.feedback || "寫得不錯！繼續加油！";
+            w.step1[idx].feedback = w.step1[idx].praise;
+            w.step1[idx].errorPoints = Array.isArray(it.errorPoints) ? it.errorPoints.slice(0, 4) : [];
+            if (typeof recordEssayErrors === "function" && w.step1[idx].errorPoints.length && !w.step1[idx].errorLogged) {
+              w.step1[idx].errorLogged = true;
+              recordEssayErrors(w.step1[idx].errorPoints, false);
+            }
+            w.step1[idx].correctedSentence = it.correctedSentence || it.corrected || w.step1[idx].userText;
+            w.step1[idx].corrected = w.step1[idx].correctedSentence;
+            w.step1[idx].correctedZh = it.correctedZh || "";
+            w.step1[idx].upgradedSentence = it.upgradedSentence || "";
+            w.step1[idx].upgradedZh = it.upgradedZh || "";
+            w.step1[idx].aiGraded = true;
+            w.step1[idx].isDraft = false;
+            w.step1[idx].done = true;
+          });
         } catch (err) {
           w.step1.forEach(q => {
             q.isDraft = true;
@@ -11552,7 +12017,7 @@ If a sentence has ZERO grammar/spelling/punctuation errors, set "errorPoints": [
           } else if (rNum1 > 2 && _s1AiOk) {
             showToast("純練習模式：已完成 Step 1 批改（今日獎勵已領完）");
           } else if (!_s1AiOk) {
-            showToast("💾 已暫存 Step 1 作答草稿（開啟 VPN 批改完成後即發糖）");
+            showToast("💾 已暫存 Step 1 作答草稿（連線恢復後再批改即發糖）");
           }
           saveWritingState();
           updateHeaderSyncPill();
@@ -11575,18 +12040,17 @@ If a sentence has ZERO grammar/spelling/punctuation errors, set "errorPoints": [
         }
         const btn = $("btn-w-check-step2");
         btn.disabled = true;
-        btn.textContent = "批改中...";
+        btn.innerHTML = `<span class="sync-spinner"></span> AI 老師批改中...`;
         try {
-          if (state.apiKey) {
-            const wordStr = w.step2.words.map(v => v.word).join(", ");
-            const data = await callGemini({
-              contents: [{
-                role: "user",
-                parts: [{
-                  text: `You are a warm Hong Kong English teacher checking beginner CEFR A2-B1 short sentence(s) (target words: ${wordStr}). Use friendly Cantonese / Traditional Chinese plain explanations. Return ONLY valid JSON with the Golden 4-part format:
+          const wordStr = w.step2.words.map(v => v.word).join(", ");
+          const data = await callGemini({
+            contents: [{
+              role: "user",
+              parts: [{
+                text: `You are a warm Hong Kong English teacher checking beginner CEFR A2-B1 short sentence(s) (target words: ${wordStr}). Use friendly Traditional Chinese plain explanations. Return ONLY valid JSON:
 {
   "praise": "一句輕鬆鼓勵的親切總評",
-  "errorPoints": [{"issue": "原句寫錯的片段", "reason": "白話規則原因", "fix": "正確改法"}],
+  "errorPoints": [{"issue": "原句寫錯的片段", "category": "時態／動詞變化 | 詞性／搭配錯誤 | 中式英文直譯 | 介系詞／冠詞遺漏 | 句型與連接詞單調", "reason": "白話規則原因", "fix": "正確改法"}],
   "correctedSentence": "最貼近原意、文法 100% 正確的自然英文句子",
   "correctedZh": "繁體中文翻譯",
   "upgradedSentence": "母語人士日常更生動自然的加分進階句（約10-18字）",
@@ -11594,30 +12058,26 @@ If a sentence has ZERO grammar/spelling/punctuation errors, set "errorPoints": [
 }
 If ZERO errors, set "errorPoints": [].
 Sentence: "${w.step2.userText}"`
-                }]
-              }],
-              generationConfig: { temperature: 0.45, responseMimeType: "application/json" }
-            });
-            const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
-            const parsed = safeParseJSON(raw);
-            w.step2.praise = parsed.praise || parsed.feedback || "好自然嘅生活短句！";
-            w.step2.feedback = w.step2.praise;
-            w.step2.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 4) : [];
-            w.step2.correctedSentence = parsed.correctedSentence || parsed.corrected || w.step2.userText;
-            w.step2.corrected = w.step2.correctedSentence;
-            w.step2.correctedZh = parsed.correctedZh || "";
-            w.step2.upgradedSentence = parsed.upgradedSentence || "";
-            w.step2.upgradedZh = parsed.upgradedZh || "";
-            w.step2.aiGraded = true;
-            w.step2.isDraft = false;
-          } else {
-            w.step2.isDraft = true;
-            w.step2.aiGraded = false;
-            w.step2.corrected = "";
-            w.step2.correctedSentence = "";
-            w.step2.feedback = "";
-            w.step2.praise = "";
+              }]
+            }],
+            generationConfig: { temperature: 0.45, responseMimeType: "application/json" }
+          });
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text || "{}";
+          const parsed = safeParseJSON(raw);
+          w.step2.praise = parsed.praise || parsed.feedback || "好自然的生活短句！";
+          w.step2.feedback = w.step2.praise;
+          w.step2.errorPoints = Array.isArray(parsed.errorPoints) ? parsed.errorPoints.slice(0, 4) : [];
+          if (typeof recordEssayErrors === "function" && w.step2.errorPoints.length && !w.step2.errorLogged) {
+            w.step2.errorLogged = true;
+            recordEssayErrors(w.step2.errorPoints, false);
           }
+          w.step2.correctedSentence = parsed.correctedSentence || parsed.corrected || w.step2.userText;
+          w.step2.corrected = w.step2.correctedSentence;
+          w.step2.correctedZh = parsed.correctedZh || "";
+          w.step2.upgradedSentence = parsed.upgradedSentence || "";
+          w.step2.upgradedZh = parsed.upgradedZh || "";
+          w.step2.aiGraded = true;
+          w.step2.isDraft = false;
           w.step2.done = true;
         } catch (err) {
           w.step2.isDraft = true;
@@ -11641,7 +12101,7 @@ Sentence: "${w.step2.userText}"`
           } else if (rNum2 > 2 && _s2AiOk) {
             showToast("純練習模式：已完成 Step 2 批改（今日獎勵已領完）");
           } else if (!_s2AiOk) {
-            showToast("💾 已暫存 Step 2 作答草稿（開啟 VPN 批改完成後即發糖）");
+            showToast("💾 已暫存 Step 2 作答草稿（連線恢復後再批改即發糖）");
           }
           saveWritingState();
           updateHeaderSyncPill();
@@ -11716,8 +12176,11 @@ Student draft: "${text}"`
           w.step3.nextTip = parsed.nextTip || "下次試下多加一個 because 或者 so，句子會更流暢。";
           w.step3.aiGraded = true;
           w.step3.isDraft = false;
-          // Track cumulative essay weaknesses in localStorage
-          recordEssayErrors(w.step3.errorPoints, true);
+          // Track cumulative essay weaknesses in localStorage (once per round)
+          if (!w.step3.errorLogged) {
+            w.step3.errorLogged = true;
+            recordEssayErrors(w.step3.errorPoints, true);
+          }
           w.step3.done = true;
         } catch (err) {
           w.step3.isDraft = true;
@@ -11726,7 +12189,7 @@ Student draft: "${text}"`
           w.step3.correctedSentence = "";
           w.step3.nativePolish = "";
           w.step3.upgradedSentence = "";
-          w.step3.highlights = ["已暫存作答草稿，開啟 VPN 後點「📝 批改功課 0/3」即可取得 AI 老師詳細批改！"];
+          w.step3.highlights = ["已暫存作答草稿，稍後點擊「✨ 批改全部草稿」即可取得 AI 老師詳細批改！"];
           w.step3.nextTip = "連線暫時繁忙，稍後點擊頂部「📝 批改功課」即可完成批改。";
           w.step3.done = true;
         } finally {
@@ -12509,7 +12972,7 @@ Student draft: "${text}"`
         btn.classList.remove("sync-running");
         btn.classList.toggle("sync-done", ready);
         btn.classList.toggle("sync-pending", !ready);
-        btn.textContent = ready ? "✅ 今日課程已全部同步（明日解鎖更新）" : "🔄 同步 AI 素材（需打開 VPN）";
+        btn.textContent = ready ? "✅ 今日課程已全部同步（明日解鎖更新）" : "🔄 同步 AI 素材";
         if (ready) {
           renderSettingsSyncBox("done", "今日 1/5～4/5 課程已鎖定（點擊僅會批改未完成作文功課或補齊缺漏）");
         } else if (syncLastFailedStep > 0) {
@@ -13069,6 +13532,23 @@ Student draft: "${text}"`
       }
 
       // Initialization
+      function setMiniSyncPill(mode, text) {
+        const pill = $("mini-daily-sync-pill");
+        if (!pill) return;
+        pill.classList.toggle("is-running", mode === "running");
+        pill.textContent = text;
+      }
+
+      window.triggerManualLessonRegen = async function() {
+        setMiniSyncPill("running", "🌱 正在背景準備今日新課...");
+        try {
+          const ok = await generateDailyLesson(true, { silentModal: true });
+          setMiniSyncPill("done", ok ? "✨ 今日課程已自動就緒（點擊可重新生成）" : "✨ 今日課程已就緒（點擊重試更新）");
+        } catch {
+          setMiniSyncPill("done", "✨ 目前使用離線快取課程（點擊重試更新）");
+        }
+      };
+
       async function init() {
         if (!SpeechRecCtor) {
           document.body.classList.add("no-speech-rec");
@@ -13101,13 +13581,14 @@ Student draft: "${text}"`
         renderHistoryDropdown();
         renderAll(true);
 
-        // First-time setup or daily auto-generation (uses /api/gemini proxy when custom API key is empty)
+        // First-time setup or silent background daily auto-generation (no blocking popup!)
         if (!state.lessonIsAI) {
-          try {
-            await generateDailyLesson(false, { silentModal: true });
-          } catch (e) {
-            console.warn("Auto daily generation skipped/failed:", e);
-          }
+          setMiniSyncPill("running", "🌱 正在背景準備今日新課...");
+          generateDailyLesson(false, { silentModal: true })
+            .then(ok => setMiniSyncPill("done", ok ? "✨ 今日課程已自動就緒（點擊可重新生成）" : "✨ 目前使用離線快取課程（點擊重試更新）"))
+            .catch(() => setMiniSyncPill("done", "✨ 目前使用離線快取課程（點擊重試更新）"));
+        } else {
+          setMiniSyncPill("done", "✨ 今日課程已自動就緒（點擊可重新生成）");
         }
       }
 
