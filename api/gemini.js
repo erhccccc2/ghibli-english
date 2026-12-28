@@ -12,7 +12,6 @@ module.exports = async function handler(req, res) {
   let body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
   const payload = body.payload || { contents: body.contents, generationConfig: body.generationConfig };
 
-  // 無論前端傳什麼舊模型名稱，一律強制鎖定最新可用模型，徹底杜絕模型 404
   const targetUrl = `https://googleapis.com{encodeURIComponent(apiKey)}`;
 
   try {
