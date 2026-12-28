@@ -5035,7 +5035,7 @@
         <div class="section-head" style="align-items:flex-start;gap:10px;flex-wrap:wrap;">
           <div>
             <h2 class="section-title">🔥 常錯關聯字庫</h2>
-            <p class="section-desc">自動彙整「新加舊字挑戰」與「累積舊字挑戰」的錯誤紀錄，幫你抓出最容易搞混的單字配對。</p>
+            <p class="section-desc">自動彙整『挑戰 1（今日 6 新字）』與『挑戰 2（累積所有生字）』的錯誤紀錄，幫你抓出最容易搞混的單字配對。</p>
           </div>
           <button type="button" class="btn-primary" id="btn-start-error-drill" onclick="window.startErrorDrill()" style="padding:8px 14px;font-size:0.82rem;">🎯 專屬錯題特訓</button>
         </div>
@@ -5113,15 +5113,15 @@
       <div class="section-card">
         <div class="section-head">
           <div>
-            <h2 class="section-title">📖 每日生動短文閱讀（離線連掃查片語）</h2>
+            <h2 class="section-title">📖 每日生動短文閱讀</h2>
             <p class="section-desc">CEFR A2–B1 第一人稱輕鬆小品，已暖色標示今日 6 個生字。單點查單字，<strong>按住橫向連掃</strong>可離線看片語與整句解釋！</p>
           </div>
           <button class="btn-sun" id="btn-read-here">▶ 朗讀全文</button>
         </div>
 
         <div class="story-tab-bar" role="tablist" aria-label="短文切換">
-          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0" onclick="window.switchArticle(0)">☕ 短文 1：日常生活 · A2–B1</button>
-          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1" onclick="window.switchArticle(1)">🌿 短文 2：深度視野 · B1+–B2</button>
+          <button type="button" class="rd-story-tab active" id="rd-tab-0" data-rdtab="0" onclick="window.switchArticle(0)">☕ 短文 1：實用生活 · CEFR B1</button>
+          <button type="button" class="rd-story-tab" id="rd-tab-1" data-rdtab="1" onclick="window.switchArticle(1)">🌿 短文 2：深度視野 · CEFR B2–C1</button>
         </div>
         <div id="rd-story-title-bar" style="font-size:0.96rem;font-weight:700;color:var(--forest-dark);margin-bottom:6px;"></div>
         <div class="phrase-sweep-hint">👆 手機小技巧：按住單字橫向滑動 2 個字以上，放開立刻顯示離線片語與整句翻譯！</div>
@@ -5234,7 +5234,6 @@
           <div style="font-size:0.84rem;color:var(--ink-muted);margin-bottom:10px;">運用今日生字與句型結構寫出 2 句連貫開場句子，替 Step 2–3 的小短文鋪好場景（每題 5 粒糖，共 10 粒）。</div>
           <div id="w-step1-list"></div>
           <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:8px;">
-            <button type="button" class="btn-primary" id="btn-w-check-step1">✨ 檢查並領取 10 粒糖</button>
             <button type="button" class="btn-sun" id="btn-w-to-step2" style="display:none;">前往 Step 2 ➔</button>
           </div>
         </div>
@@ -7098,6 +7097,7 @@ Constraints:
               ? `${info.slotLabel} 時段小挑戰 6/6 滿分！`
               : `${info.slotLabel} 時段小挑戰答對 ${correctCount}/6 題`
           );
+          if (typeof renderDiligenceCard === "function") renderDiligenceCard();
         } else {
           showToast(`本時段（${pad2(info.slotHour)}:00 檔）糖果已領取，下一個領糖時段為 ${pad2(info.nextSlotHour)}:00 開始！`, 3800);
           renderCandyGuide();
@@ -9075,8 +9075,16 @@ Return ONLY valid JSON:
               const enc = encodeURIComponent(u.en || "");
               return `
                 <div class="analysis-card">
-                  <div style="font-size:0.95rem;font-weight:700;color:var(--forest-dark);line-height:1.5;">${escapeHtml(u.en)}</div>
-                  <div style="font-size:0.85rem;color:var(--ink-muted);margin-top:3px;">${escapeHtml(u.zh || "")}</div>
+                  <div class="connector-quote-box v39-merged" style="margin:0 0 6px;">
+                    <div class="connector-quote-top">
+                      <span style="flex:1;min-width:0;font-size:0.95rem;font-weight:700;color:var(--forest-dark);line-height:1.5;">${escapeHtml(u.en)}</span>
+                      <div class="connector-quote-actions">
+                        ${u.zh ? `<button type="button" class="connector-zh-btn" aria-pressed="false" onclick="window.toggleAnalysisZh(this)" title="顯示中譯">譯</button>` : ""}
+                        <button type="button" class="connector-speak-btn" onclick="window.speakAnalysisSentence('${enc}', state.accent || 'en-GB')" title="朗讀例句">🔊</button>
+                      </div>
+                    </div>
+                    ${u.zh ? `<div class="connector-quote-zh-inline" style="display:none;"><strong>中譯：</strong>${escapeHtml(u.zh)}</div>` : ""}
+                  </div>
                   ${u.formula ? `<div class="formula-box">🧩 黃金句型：${escapeHtml(u.formula)}</div>` : ""}
                   ${u.tip ? `<div style="font-size:0.8rem;color:#526154;margin-top:6px;">💡 ${escapeHtml(u.tip)}</div>` : ""}
                   <div class="analysis-audio-row">
@@ -9749,7 +9757,7 @@ Return ONLY valid JSON:
           diagBox.innerHTML = `
             <div class="diag-board">
               <div class="diag-title"><span>🔍 錯誤原因自動分析</span><span style="font-size:0.74rem;color:var(--ink-muted);">尚無錯誤紀錄</span></div>
-              <div style="font-size:0.83rem;color:var(--ink-muted);line-height:1.55;">目前還沒有在「新加舊字挑戰」或「累積舊字挑戰」答錯的紀錄！繼續保持，一旦有誤選紀錄，這裡就會自動幫你診斷失分主因。</div>
+              <div style="font-size:0.83rem;color:var(--ink-muted);line-height:1.55;">目前還沒有在『挑戰 1（今日 6 新字）』或『挑戰 2（累積所有生字）』答錯的紀錄！繼續保持，一旦有誤選紀錄，這裡就會自動幫你診斷失分主因。</div>
             </div>
           `;
         } else {
@@ -9759,7 +9767,7 @@ Return ONLY valid JSON:
           } else if (diag.similarFormPct >= diag.posMismatchPct && diag.similarFormPct >= 25) {
             mainAdvice = "📌 主要失分點在「形近字／字首相同混淆」：建議把混淆配對並列唸出重音與拼寫差異，用「聲音＋例句畫面」分開記憶。";
           } else if (diag.oldWordPct >= 40) {
-            mainAdvice = "📌 主要失分點在「舊字遺忘／字義不熟」：建議多切換到「累積舊字挑戰」搭配下方的專屬錯題特訓，把舊字拉回長期記憶！";
+            mainAdvice = "📌 主要失分點在「舊字遺忘／字義不熟」：建議多切換到『挑戰 2（累積所有生字）』搭配下方的專屬錯題特訓，把舊字拉回長期記憶！";
           }
           diagBox.innerHTML = `
             <div class="diag-board">
@@ -13807,6 +13815,7 @@ Student draft: "${text}"`
             claimedStreakRewards: state.claimedStreakRewards || [],
             claimedTotalDayRewards: state.claimedTotalDayRewards || [],
             vocab_slot_claims: state.vocabSlotClaims,
+            archive_vocab_slot_claims: state.archiveVocabSlotClaims || {},
             daily_diligence_free_draw: (() => { try { return JSON.parse(storageGet(STORAGE_KEYS.DAILY_DILIGENCE_FREE_DRAW) || "{}"); } catch { return {}; } })(),
             last_daily_sync_date: state.lastDailySyncDate,
             used_quiz_sentences: state.usedQuizSentencesByWord,
@@ -13920,6 +13929,10 @@ Student draft: "${text}"`
               state.vocabSlotClaims = d.vocab_slot_claims;
               storageSet(STORAGE_KEYS.VOCAB_SLOT_CLAIMS, JSON.stringify(state.vocabSlotClaims));
             }
+            if (d.archive_vocab_slot_claims && typeof d.archive_vocab_slot_claims === "object" && !Array.isArray(d.archive_vocab_slot_claims)) {
+              state.archiveVocabSlotClaims = d.archive_vocab_slot_claims;
+              storageSet(STORAGE_KEYS.ARCHIVE_SLOT_CLAIMS, JSON.stringify(state.archiveVocabSlotClaims));
+            }
             if (d.daily_diligence_free_draw && typeof d.daily_diligence_free_draw === "object" && !Array.isArray(d.daily_diligence_free_draw)) {
               storageSet(STORAGE_KEYS.DAILY_DILIGENCE_FREE_DRAW, JSON.stringify(d.daily_diligence_free_draw));
               if (typeof renderDiligenceCard === "function") renderDiligenceCard();
@@ -14011,7 +14024,7 @@ Student draft: "${text}"`
         });
         if ($("btn-bottom-new-topic")) $("btn-bottom-new-topic").addEventListener("click", handleBottomNewTopicClick);
         if ($("btn-mid-reroll")) $("btn-mid-reroll").addEventListener("click", handleMidRerollClick);
-        $("btn-w-check-step1").addEventListener("click", checkStep1);
+        if ($("btn-w-check-step1")) $("btn-w-check-step1").addEventListener("click", checkStep1);
         $("btn-w-to-step2").addEventListener("click", () => setWritingStep(2));
         $("btn-w-check-step2").addEventListener("click", checkStep2);
         $("btn-w-to-step3").addEventListener("click", () => setWritingStep(3));
