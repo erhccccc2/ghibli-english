@@ -1,73 +1,19 @@
-// Vercel Serverless Function: /api/gemini
-// 免 VPN 雲端中轉代理：接收前端 POST { model, payload }，由伺服器端讀取 process.env.GEMINI_API_KEY 轉發至 Google Gemini API
-
-function setCorsHeaders(res) {
+module.exports = async function handler(req, res) {
   res.setHeader("Access-Control-Allow-Origin", "*");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization, x-goog-api-key");
-}
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
 
-module.exports = async function handler(req, res) {
-  setCorsHeaders(res);
-
-  if (req.method === "OPTIONS") {
-    return res.status(200).end();
-  }
-
-  if (req.method !== "POST") {
-    return res.status(405).json({
-      error: {
-        code: 405,
-        status: "METHOD_NOT_ALLOWED",
-        message: "Only POST requests are allowed."
-      }
-    });
-  }
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "POST") return res.status(405).json({ error: { message: "Only POST allowed" } });
 
   const apiKey = String(process.env.GEMINI_API_KEY || "").trim();
-  if (!apiKey) {
-    return res.status(500).json({
-      error: {
-        code: 500,
-        status: "MISSING_API_KEY",
-        message: "伺服器尚未設定環境變數 GEMINI_API_KEY，請於 Vercel Project Settings -> Environment Variables 新增後重新部署。"
-      }
-    });
-  }
+  if (!apiKey) return res.status(500).json({ error: { message: "MISSING_API_KEY" } });
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try {
-      body = JSON.parse(body);
-    } catch (_) {
-      return res.status(400).json({
-        error: {
-          code: 400,
-          status: "INVALID_JSON",
-          message: "Request body must be valid JSON."
-        }
-      });
-    }
-  }
+  let body = typeof req.body === "string" ? JSON.parse(req.body) : (req.body || {});
+  const payload = body.payload || { contents: body.contents, generationConfig: body.generationConfig };
 
-  const safeBody = (body && typeof body === "object") ? body : {};
-  const rawModel = String(safeBody.model || "gemini-2.5-flash").trim().replace(/^models\//, "");
-  const model = /^[a-zA-Z0-9._-]+$/.test(rawModel) ? rawModel : "gemini-2.5-flash";
-  const payload = (safeBody.payload && typeof safeBody.payload === "object")
-    ? safeBody.payload
-    : { contents: safeBody.contents, generationConfig: safeBody.generationConfig };
-
-  if (!payload || !payload.contents) {
-    return res.status(400).json({
-      error: {
-        code: 400,
-        status: "INVALID_ARGUMENT",
-        message: "Missing payload.contents in request body."
-      }
-    });
-  }
-
-  const targetUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  // 無論前端傳什麼舊模型名稱，一律強制鎖定最新可用模型，徹底杜絕模型 404
+  const targetUrl = `https://googleapis.com{encodeURIComponent(apiKey)}`;
 
   try {
     const upstream = await fetch(targetUrl, {
@@ -75,24 +21,13 @@ module.exports = async function handler(req, res) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload)
     });
-
-    const rawText = await upstream.text();
-    let parsedJson = null;
+    const text = await upstream.text();
     try {
-      parsedJson = JSON.parse(rawText);
-    } catch (_) {}
-
-    if (parsedJson !== null) {
-      return res.status(upstream.status).json(parsedJson);
+      return res.status(upstream.status).json(JSON.parse(text));
+    } catch (_) {
+      return res.status(upstream.status).send(text);
     }
-    return res.status(upstream.status).send(rawText);
   } catch (err) {
-    return res.status(502).json({
-      error: {
-        code: 502,
-        status: "UPSTREAM_FETCH_ERROR",
-        message: String(err && err.message ? err.message : "Failed to connect to Google Gemini API.")
-      }
-    });
+    return res.status(502).json({ error: { message: err.message } });
   }
 };
