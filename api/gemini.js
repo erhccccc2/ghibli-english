@@ -51,8 +51,8 @@ module.exports = async function handler(req, res) {
   }
 
   const safeBody = (body && typeof body === "object") ? body : {};
-  const rawModel = String(safeBody.model || "gemini-2.0-flash").trim().replace(/^models\//, "");
-  const model = /^[a-zA-Z0-9._-]+$/.test(rawModel) ? rawModel : "gemini-2.0-flash";
+  const rawModel = String(safeBody.model || "gemini-2.5-flash").trim().replace(/^models\//, "");
+  const model = /^[a-zA-Z0-9._-]+$/.test(rawModel) ? rawModel : "gemini-2.5-flash";
   const payload = (safeBody.payload && typeof safeBody.payload === "object")
     ? safeBody.payload
     : { contents: safeBody.contents, generationConfig: safeBody.generationConfig };
