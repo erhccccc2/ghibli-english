@@ -4438,7 +4438,67 @@
       color: var(--forest-dark);
       border: 1px solid rgba(74, 124, 89, 0.2);
     }
-    .dual-slot-pill.track2 {
+    .dual-track-btns {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 8px;
+      margin: 0 0 12px;
+    }
+    .dual-track-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      padding: 10px 13px;
+      border-radius: 13px;
+      border: 1.5px solid rgba(74, 124, 89, 0.25);
+      background: #FFFDF8;
+      color: var(--forest-dark);
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-align: left;
+    }
+    .dual-track-btn small {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .dual-track-btn.active {
+      background: linear-gradient(135deg, #E8F5EB 0%, #FFF8E6 100%);
+      border-color: var(--forest);
+      box-shadow: 0 3px 10px rgba(74, 124, 89, 0.14);
+    }
+    .dual-track-btn.track2.active {
+      background: linear-gradient(135deg, #FFF4D6 0%, #F5F1E6 100%);
+      border-color: #C99220;
+    }
+    .dual-slot-block {
+      background: rgba(255, 253, 248, 0.75);
+      border: 1px solid rgba(74, 124, 89, 0.15);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-top: 7px;
+    }
+    .dual-slot-block-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--forest-dark);
+      margin-bottom: 5px;
+    }
+    .qtype-badge {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: #EFEAF7;
+      color: #523B78;
+    }
+        .dual-slot-pill.track2 {
       background: #FFF6E0;
       color: #7A5406;
       border-color: rgba(212, 155, 39, 0.28);
@@ -4536,9 +4596,6 @@
       </div>
 
       <div class="top-actions">
-        <button type="button" id="header-sync-pill" class="pill-idle" title="查看今日 4 大素材同步進度">
-          <span class="pill-icon">🔄</span><span class="pill-text">0/5</span>
-        </button>
         <button class="btn-ghost" id="btn-vocab-bank" title="檢視已累積的生字庫">
           <span>📚</span><span class="hide-sm">字庫</span>
         </button>
@@ -4548,11 +4605,6 @@
       </div>
     </div>
   </header>
-  <div class="mini-sync-pill-wrap">
-    <button type="button" class="mini-sync-pill" id="mini-daily-sync-pill" onclick="window.triggerManualLessonRegen()" title="點擊手動重新生成今日課程">
-      ✨ 今日課程已自動就緒
-    </button>
-  </div>
 
   <main class="container">
     <!-- V20 Minimalist Home Dashboard View -->
@@ -4679,17 +4731,39 @@
       <div class="section-card">
         <div class="section-head">
           <div>
-            <h2 class="section-title" id="quiz-main-title">🎯 每日混合小挑戰（選字填空）</h2>
-            <p class="section-desc" id="quiz-subtitle">系統自動從今日新字抽 4 題，並從過去已學字庫隨機抽 2 題（無舊字則全抽今日新字）。</p>
+            <h2 class="section-title" id="quiz-main-title">🌱 挑戰 1：今日 6 新字專題挑戰（6 題）</h2>
+            <p class="section-desc" id="quiz-subtitle">作答前零中文、零音標、不自動播音；每次挑戰自動輪換題型 A／B／C。</p>
           </div>
-          <button class="btn-primary" id="btn-toggle-archive-quiz" style="padding:8px 12px;font-size:0.8rem;">📚 累積已學生字隨機挑戰（6 題）</button>
+        </div>
+        <div class="dual-track-btns" role="tablist" aria-label="雙軌獨立挑戰切換">
+          <button type="button" class="dual-track-btn active" id="btn-mode-challenge1" onclick="window.switchQuizTrack('daily')">
+            <span>🌱 挑戰 1：今日 6 新字專題挑戰（6 題）</span>
+            <small>100% 只考今日 6 個新生字，一字一題</small>
+          </button>
+          <button type="button" class="dual-track-btn track2" id="btn-mode-challenge2" onclick="window.switchQuizTrack('archive')">
+            <span>📚 挑戰 2：累積所有生字挑戰（6 題）</span>
+            <small>歷史字庫智慧加權，優先抽常錯與 ⭐ 不熟字</small>
+          </button>
         </div>
         <div class="vocab-slot-card" id="vocab-slot-card">
           <div class="vocab-slot-head">
-            <span id="vocab-slot-title">⏰ 今日 8 時段領糖進度（已領 0 / 8 檔）</span>
+            <span id="vocab-slot-title">⏰ 雙軌獨立 8 時段領糖進度（每時段兩軌可各領 1 次）</span>
             <span class="vocab-slot-countdown" id="vocab-slot-countdown">計算下一個時段中...</span>
           </div>
-          <div class="vocab-slot-strip" id="vocab-slot-strip"></div>
+          <div class="dual-slot-block">
+            <div class="dual-slot-block-head">
+              <span id="c1-slot-label">🌱 挑戰 1 今日新字時段：0 / 8 檔</span>
+              <span style="font-size:0.72rem;color:var(--ink-muted);">獨立計數</span>
+            </div>
+            <div class="vocab-slot-strip" id="challenge1-slot-strip"></div>
+          </div>
+          <div class="dual-slot-block">
+            <div class="dual-slot-block-head">
+              <span id="c2-slot-label">📚 挑戰 2 累積字庫時段：0 / 8 檔</span>
+              <span style="font-size:0.72rem;color:var(--ink-muted);">獨立計數</span>
+            </div>
+            <div class="vocab-slot-strip" id="challenge2-slot-strip"></div>
+          </div>
           <div class="slot-done-note" id="vocab-slot-note" style="display:none;"></div>
         </div>
         <div class="quiz-progress">
@@ -5241,18 +5315,6 @@
             <input type="file" id="import-file-input" accept=".json,application/json" style="display:none;">
           </label>
           <button type="button" class="btn-ghost" id="btn-import-text" style="padding:6px 11px;font-size:0.78rem;">♻️ 從文字框還原</button>
-          <button type="button" class="btn-ghost" id="btn-settings-resync" onclick="window.startUnifiedSync(false)" style="padding:6px 11px;font-size:0.78rem;">🔄 同步 AI 素材</button>
-        </div>
-        <div class="sync-live-banner" role="status" aria-live="polite"></div>
-        <div class="sync-status-box" id="sync-status-box" aria-live="polite">
-          <div class="sync-status-headline" id="sync-status-headline">今日尚有課程素材未同步</div>
-          <div class="sync-status-steps" id="sync-status-steps">
-            <div class="sync-status-row sync-step-row" data-step="1"><span>1/5 今日 6 個實用單字與 3 句例句</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="2"><span>2/5 兩篇生動日常短文與離線片語／句型分析庫</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="3"><span>3/5 今日動態生活文法例句</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="4"><span>4/5 今日兩輪作文挑戰預存題組</span><span class="sync-step-state">待機</span></div>
-            <div class="sync-status-row sync-step-row" data-step="5"><span>5/5 今日作文功課 AI 逐點批改（Step 1–3）</span><span class="sync-step-state">待機</span></div>
-          </div>
         </div>
         <textarea class="backup-textarea" id="backup-textarea" placeholder="按「匯出」會自動下載 .json 並顯示備份文字；若要還原，也可將備份文字貼在這裡再按「從文字框還原」。"></textarea>
       </div>
@@ -6654,57 +6716,58 @@ Constraints:
       }
 
       function renderVocabSlotBar() {
-        const strip = $("vocab-slot-strip");
-        if (!strip) return;
+        const strip1 = $("challenge1-slot-strip");
+        const strip2 = $("challenge2-slot-strip");
+        if (!strip1 || !strip2) return;
         const info = getCurrentVocabSlot();
         const isArchive = state.quizMode === "archive";
-        const claimMap = isArchive ? (state.archiveVocabSlotClaims || {}) : (state.vocabSlotClaims || {});
-        const claimedArr = Array.isArray(claimMap[info.slotDate]) ? claimMap[info.slotDate] : [];
-        const claimedSet = new Set(claimedArr.map(Number));
-        const curClaimed = claimedSet.has(info.slotHour);
+
+        const c1Arr = Array.isArray((state.vocabSlotClaims || {})[info.slotDate]) ? state.vocabSlotClaims[info.slotDate] : [];
+        const c2Arr = Array.isArray((state.archiveVocabSlotClaims || {})[info.slotDate]) ? state.archiveVocabSlotClaims[info.slotDate] : [];
+        const c1Set = new Set(c1Arr.map(Number));
+        const c2Set = new Set(c2Arr.map(Number));
+
+        const buildStripHtml = (cSet) => VOCAB_SLOTS.map(sh => {
+          const isClaimed = cSet.has(sh);
+          const isCurrent = sh === info.slotHour;
+          const lbl = VOCAB_SLOT_LABELS[sh];
+          if (isClaimed) return `<div class="slot-pill claimed"><span>${lbl}</span><span class="slot-state">✅ 已領</span></div>`;
+          if (isCurrent) return `<div class="slot-pill active-unclaimed"><span>${lbl}</span><span class="slot-state">🎁 可領糖</span></div>`;
+          return `<div class="slot-pill"><span>${lbl}</span><span class="slot-state">待機</span></div>`;
+        }).join("");
+
+        strip1.innerHTML = buildStripHtml(c1Set);
+        strip2.innerHTML = buildStripHtml(c2Set);
+        if ($("c1-slot-label")) $("c1-slot-label").textContent = `🌱 挑戰 1 今日新字時段：${c1Set.size} / 8 檔`;
+        if ($("c2-slot-label")) $("c2-slot-label").textContent = `📚 挑戰 2 累積字庫時段：${c2Set.size} / 8 檔`;
 
         const hrs = Math.floor(info.minsLeft / 60);
         const mins = info.minsLeft % 60;
         const cdText = hrs > 0 ? `${hrs} 小時 ${mins} 分鐘` : `${mins} 分鐘`;
-
-        const c1Arr = Array.isArray((state.vocabSlotClaims || {})[info.slotDate]) ? state.vocabSlotClaims[info.slotDate] : [];
-        const c2Arr = Array.isArray((state.archiveVocabSlotClaims || {})[info.slotDate]) ? state.archiveVocabSlotClaims[info.slotDate] : [];
-        if ($("vocab-slot-title")) {
-          $("vocab-slot-title").innerHTML = `
-            <div class="dual-slot-summary">
-              <span class="dual-slot-pill">🌱 挑戰 1 今日新字時段：${c1Arr.length} / 8 檔</span>
-              <span class="dual-slot-pill track2">📚 挑戰 2 累積字庫時段：${c2Arr.length} / 8 檔</span>
-            </div>
-            <div style="font-size:0.78rem;color:var(--ink-muted);">兩軌獨立計數、互不佔用額度（目前檢視：${isArchive ? "挑戰 2 累積字庫" : "挑戰 1 今日新字"}）</div>
-          `;
-        }
         if ($("vocab-slot-countdown")) {
           $("vocab-slot-countdown").textContent = `下個領糖整點 ${pad2(info.nextSlotHour)}:00（還有 ${cdText}）`;
         }
 
-        strip.innerHTML = VOCAB_SLOTS.map(sh => {
-          const isClaimed = claimedSet.has(sh);
-          const isCurrent = sh === info.slotHour;
-          const lbl = VOCAB_SLOT_LABELS[sh];
-          if (isClaimed) {
-            return `<div class="slot-pill claimed"><span>${lbl}</span><span class="slot-state">✅ 已領</span></div>`;
-          }
-          if (isCurrent) {
-            return `<div class="slot-pill active-unclaimed"><span>${lbl}</span><span class="slot-state">🎁 可領糖</span></div>`;
-          }
-          return `<div class="slot-pill"><span>${lbl}</span><span class="slot-state">待機</span></div>`;
-        }).join("");
+        if ($("btn-mode-challenge1")) $("btn-mode-challenge1").classList.toggle("active", !isArchive && state.quizMode !== "error_drill");
+        if ($("btn-mode-challenge2")) $("btn-mode-challenge2").classList.toggle("active", isArchive);
 
+        const curClaimed = isArchive ? c2Set.has(info.slotHour) : c1Set.has(info.slotHour);
         const noteEl = $("vocab-slot-note");
         if (noteEl) {
-          if (curClaimed) {
+          if (curClaimed && state.quizMode !== "error_drill") {
             noteEl.style.display = "block";
-            noteEl.textContent = `💡 本時段（${pad2(info.slotHour)}:00 檔）糖果已領取，你仍可無限次自由練習（每次隨機換例句）；下一個領糖時段為 ${pad2(info.nextSlotHour)}:00 開始！`;
+            noteEl.textContent = `💡 目前軌道本時段（${pad2(info.slotHour)}:00 檔）已領取糖果，仍可無限次自由練習並輪換題型；下個時段為 ${pad2(info.nextSlotHour)}:00！`;
           } else {
             noteEl.style.display = "none";
           }
         }
       }
+
+      window.switchQuizTrack = function(mode) {
+        state.quizMode = mode === "archive" ? "archive" : "daily";
+        state.quizAttemptCounter = (state.quizAttemptCounter || 0) + 1;
+        buildMixedQuiz();
+      };
 
       function recordDailyQuizCompletion(correctCount) {
         markDailyStreakDay();
@@ -9608,9 +9671,44 @@ Return ONLY valid JSON:
           }
           if (!pickedEx) pickedEx = candidateList[0] || { en: item.example || fullInfo.example || "", zh: item.example_zh || fullInfo.example_zh || "" };
 
-          const blankSentence = pickedEx.en && regex.test(pickedEx.en)
+          // V37: 3D Zero-Hint Question Rotation (A: context/POS, B: English-English def/scene, C: synonym/collocation)
+          const slotHourSeed = getCurrentVocabSlot().slotHour || 0;
+          const attemptSeed = state.quizAttemptCounter || 0;
+          const dims = ["A", "B", "C"];
+          const wantedType = dims[(slotHourSeed + attemptSeed + idx) % 3];
+          const rawQItems = Array.isArray(fullInfo.quizItems) ? fullInfo.quizItems : (Array.isArray(item.quizItems) ? item.quizItems : []);
+          const matchedDim = rawQItems.find(qi => qi && String(qi.type || "").toUpperCase() === wantedType && qi.stem);
+
+          let qType = "A";
+          let qTypeLabel = "題型 A｜情境詞性填空";
+          let blankSentence = pickedEx.en && regex.test(pickedEx.en)
             ? pickedEx.en.replace(regex, "________")
-            : `選出符合「${item.meaning_zh || fullInfo.meaning_zh}」的單字：________`;
+            : `Choose the best word to complete: ________`;
+          let zhTrans = pickedEx.zh || item.example_zh || fullInfo.example_zh || "";
+          let gramHint = getShortGrammarTip(fullInfo, blankSentence);
+
+          if (matchedDim) {
+            qType = wantedType;
+            qTypeLabel = wantedType === "B" ? "題型 B｜英英釋義／情境推論" : wantedType === "C" ? "題型 C｜同義替換／固定搭配" : "題型 A｜情境詞性填空";
+            blankSentence = String(matchedDim.stem).trim();
+            zhTrans = String(matchedDim.zhTranslation || zhTrans).trim();
+            gramHint = String(matchedDim.grammarHint || gramHint).trim();
+          } else if (wantedType === "C" && fullInfo.collocation) {
+            // Smooth fallback for Type C using collocation when available
+            const collEn = String(fullInfo.collocation).replace(/[一-鿿]+/g, "").trim();
+            if (collEn && collEn.toLowerCase().includes(lowTarget)) {
+              qType = "C";
+              qTypeLabel = "題型 C｜固定搭配填空";
+              blankSentence = `Complete the natural phrase: ${collEn.replace(regex, "________")}`;
+              zhTrans = String(fullInfo.collocation).trim();
+            }
+          }
+          // Strictly strip accidental Chinese characters from stem so quiz stays zero-hint before answering
+          if (/[一-鿿]/.test(blankSentence) && pickedEx.en && regex.test(pickedEx.en)) {
+            qType = "A";
+            qTypeLabel = "題型 A｜情境詞性填空";
+            blankSentence = pickedEx.en.replace(regex, "________");
+          }
           usedQuestionTexts.add(blankSentence.toLowerCase());
 
           // Persist cross-attempt history (reset once all sentences for this word have been tested)
@@ -9632,9 +9730,11 @@ Return ONLY valid JSON:
             word: targetWord,
             pos: item.pos || fullInfo.pos || "詞彙",
             meaning_zh: item.meaning_zh || fullInfo.meaning_zh || "",
+            qType,
+            qTypeLabel,
             sentence: blankSentence,
-            sentence_zh: pickedEx.zh || item.example_zh || fullInfo.example_zh || "",
-            grammar_tip: getShortGrammarTip(fullInfo, blankSentence),
+            sentence_zh: zhTrans,
+            grammar_tip: gramHint,
             options,
             sourceType: item.sourceType,
             isOld: !todaySet.has(lowTarget)
@@ -9648,7 +9748,7 @@ Return ONLY valid JSON:
             ? "🎯 專屬錯題特訓（連續答對 2 次解除警告）"
             : isArchiveMode
               ? "📚 累積已學生字隨機挑戰（選字填空）"
-              : "🎯 每日混合小挑戰（選字填空）";
+              : "🌱 挑戰 1：今日 6 新字專題挑戰（6 題）";
         }
         if ($("btn-toggle-archive-quiz")) {
           $("btn-toggle-archive-quiz").textContent = isDrillMode
@@ -9662,10 +9762,8 @@ Return ONLY valid JSON:
           : isArchiveMode
             ? `從歷史已學生字庫隨機抽選 6 個不重複單字，例句自動輪換；每答對 1 題得 +5 顆糖，6/6 滿分加送免費 1 抽！`
             : pickedWeak.length > 0
-              ? `本回智能配題：${pickedNew.length} 題今日新字 + ${pickedWeak.length} 題 ⭐不熟弱點複習` + (pickedGeneralOld.length ? ` + ${pickedGeneralOld.length} 題舊字。` : "。")
-              : pickedGeneralOld.length > 0
-                ? `本回已自動混合：${pickedNew.length} 題今日新字 + ${pickedGeneralOld.length} 題過去已學舊字複習。`
-                : `目前尚無過去舊字，本回 6 題全數來自今日新字。`;
+              ? `100% 測驗今日生成的 6 個新生字（一字一題）；作答前零中文、零音標、不自動播音，本回自動輪換題型 A／B／C。`
+              : `100% 測驗今日生成的 6 個新生字（一字一題）；作答前零中文、零音標、不自動播音，本回自動輪換題型 A／B／C。`;
         renderVocabSlotBar();
         renderQuiz();
       }
@@ -9694,6 +9792,7 @@ Return ONLY valid JSON:
           div.innerHTML = `
             <div class="quiz-meta">
               <span style="font-size:0.78rem;font-weight:700;color:var(--ink-muted);">第 ${idx + 1} 題</span>
+              <span class="qtype-badge">${escapeHtml(q.qTypeLabel || "題型 A｜情境詞性填空")}</span>
               <span class="quiz-tag ${tagCls}">${tagText}</span>
             </div>
             <div class="quiz-q">${escapeHtml(q.sentence)}</div>
@@ -11624,7 +11723,7 @@ Return ONLY valid JSON:
             </div>
             <div style="display:flex;justify-content:flex-end;margin-top:6px;">
               <button type="button" class="apply-writing-btn" id="btn-w-s1-single-${idx}" onclick="window.checkSingleStep1(${idx})">
-                ${q.aiGraded ? "✅ 本題已即時檢討（+5 粒糖）" : "✨ 提交這句並即時檢討"}
+                ${q.aiGraded ? "✅ 本題已即時檢討（+5 粒糖）" : "✨ 提交這句並即時檢討（+5 粒糖）"}
               </button>
             </div>
             ${renderGoldenWritingFeedbackHtml(q)}
@@ -13140,7 +13239,10 @@ Student draft: "${text}"`
           });
         }
         if (typeof window.updateErrorBankBadge === "function") window.updateErrorBankBadge();
-        $("btn-retry-quiz").addEventListener("click", buildMixedQuiz);
+        $("btn-retry-quiz").addEventListener("click", () => {
+          state.quizAttemptCounter = (state.quizAttemptCounter || 0) + 1;
+          buildMixedQuiz();
+        });
 
         // Reading buttons (Main + Adult Social sub-page)
         $("btn-read-here").addEventListener("click", speakPassageKaraoke);
